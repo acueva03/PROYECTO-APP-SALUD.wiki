@@ -10,52 +10,19 @@
 
 * **Asignación de Roles:** Se definieron y estructuraron las responsabilidades del equipo bajo el marco Scrum (Product Owner, Scrum Master y Equipo de Desarrollo).
 
-
-* **Eventos Scrum:** Se estableció la dinámica de trabajo organizando las sesiones de *Sprint Planning*, reuniones rápidas de sincronización (Daily Scrum), y las sesiones finales de *Review & Retrospective*.
-
-
-### B. Infraestructura y Control de Versiones
-
-* **Repositorio en GitHub:** Se creó y configuró el repositorio del proyecto en GitHub para gestionar el código fuente, control de versiones y trabajo colaborativo del equipo.
+* **Eventos Scrum:** Se estableció la dinámica de trabajo organizando las sesiones de Sprint Planning, reuniones rápidas de sincronización (Daily Scrum), y las sesiones finales de Review & Retrospective.
 
 ### B. Infraestructura, Control de Versiones y Gestión en GitHub
 
 * **Configuración del Repositorio Central:**
-  * Se creó y configuró el repositorio remoto en GitHub para el proyecto Asistente de Bienestar Integral.
-  * Se definieron la estructura de ramas y el flujo de trabajo colaborativo (GitFlow), aislando el código estable de las ramas de desarrollo.
+  * Se creó y configuró el repositorio remoto en GitHub para el proyecto.
   * Se incorporaron archivos esenciales de configuración, como el archivo `README.md` con la descripción del proyecto.
 
 * **Gestión de Historias de Usuario en GitHub Issues:**
   * Se redactaron y registraron las Historias de Usuario en GitHub Issues, desglosando los requerimientos funcionales del proyecto.
-  * Se definieron los criterios de aceptación detallados para cada issue, priorizando las tareas correspondientes a la alta dificultad del Sprint 1 (mecanismos de SOS y panel en tiempo real).
   * Se etiquetaron las historias por áreas (backend, frontend, bug, documentation) y por Sprint para mantener una clara trazabilidad según el orden de dificultad decreciente.
 
 * **Organización e Integración con GitHub Projects:**
-  * Se configuró un tablero de trabajo (Kanban) en GitHub Projects para la gestión visual de las tareas del equipo.
-  * Se establecieron las columnas de estado (Product Backlog, Sprint Backlog, In Progress, In Review y Done) para supervisar el avance continuo durante las reuniones diarias (Daily Scrum).
-  * Se vincularon los *issues* creados al tablero y se asignaron responsables del Equipo de Desarrollo para cada tarea.
-
-### C. Historias de Usuario e Implementación Inicial (Conexión en Tiempo Real)
-
-Durante este Sprint se han sentado las bases para las siguientes funcionalidades de alta prioridad:
-
-* **Botón de Emergencia (SOS):** Configuración inicial para permitir que el usuario envíe una señal de auxilio inmediata desde la web hacia el servidor.
-
-
-* **Panel de Supervisión:** Diseño preliminar del panel interactivo para que los supervisores conozcan el estado de las alertas en tiempo real.
-
-
-* **Comunicación Servidor-Cliente:** Implementación de la infraestructura que envía peticiones web por internet al servidor de forma transparente.
-
-
-* **Gestión de Recursos:** Planificación de la gestión interna de memoria para evitar bloqueos del sistema a largo plazo.
-
----
-
-## 3. Próximos Pasos (Sprint 1)
-
-Una vez consolidados el repositorio, la planificación base y el núcleo de comunicación crítica, el equipo abordará en el **Sprint 2** el **Motor de Tiempo y Persistencia de Datos**:
-
-* Implementación del guardado permanente de datos en archivos.
-
-* Comparación continua de horas para alertas y comprobación de puertos de red específicos.
+  * Se configuró un tablero de trabajo en GitHub Projects para la gestión visual de las tareas del equipo.
+  * Se establecieron las columnas de estado (In Progress, In Review y Done) para supervisar el avance continuo durante las reuniones diarias (Daily Scrum).
+  * Se vincularon los issues creados al tablero y se asignaron responsables del Equipo de Desarrollo para cada tarea.
