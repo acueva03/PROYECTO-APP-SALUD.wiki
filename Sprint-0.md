@@ -2,7 +2,7 @@
 
 ## 1. Objetivos del Sprint 0
 
-* **Propósito Principal:** Planificar la estructura del proyecto, configurar la infraestructura de control de versiones en GitHub, establecer las bases del entorno tecnológico y abordar los mecanismos de **Conexión en Tiempo Real y Emergencias**.
+* **Propósito Principal:** Planificar la estructura del proyecto, configurar la infraestructura de control de versiones en GitHub, establecer las bases del entorno tecnológico y abordar los mecanismos de Conexión en Tiempo Real y Emergencias.
 
 ---
 
@@ -13,7 +13,7 @@
 * **Asignación de Roles:** Se definieron y estructuraron las responsabilidades del equipo bajo el marco Scrum (Product Owner, Scrum Master y Equipo de Desarrollo).
 
 
-* **Eventos Scrum:** Se estableció la dinámica de trabajo organizando las sesiones de *Sprint Planning*, reuniones rápidas de sincronización (*Daily Scrum*), y las sesiones finales de *Review & Retrospective*.
+* **Eventos Scrum:** Se estableció la dinámica de trabajo organizando las sesiones de *Sprint Planning*, reuniones rápidas de sincronización (Daily Scrum), y las sesiones finales de *Review & Retrospective*.
 
 
 
