@@ -18,11 +18,9 @@
   * Se creó y configuró el repositorio remoto en GitHub para el proyecto.
   * Se incorporaron archivos esenciales de configuración, como el archivo `README.md` con la descripción del proyecto.
 
-* **Gestión de Historias de Usuario en GitHub Issues:**
-  * Se redactaron y registraron las Historias de Usuario en GitHub Issues, desglosando los requerimientos funcionales del proyecto.
-  * Se etiquetaron las historias por áreas (backend, frontend, bug, documentation) y por Sprint para mantener una clara trazabilidad según el orden de dificultad decreciente.
+* **Gestión de Historias de Usuario:**
+  * Se redactaron y clasificaron las Historias de Usuario por áreas y por Sprint para mantener una clara trazabilidad según el orden de dificultad.
 
 * **Organización e Integración con GitHub Projects:**
   * Se configuró un tablero de trabajo en GitHub Projects para la gestión visual de las tareas del equipo.
   * Se establecieron las columnas de estado (In Progress, In Review y Done) para supervisar el avance continuo durante las reuniones diarias (Daily Scrum).
-  * Se vincularon los issues creados al tablero y se asignaron responsables del Equipo de Desarrollo para cada tarea.
