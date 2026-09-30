@@ -1,18 +1,12 @@
 # Resumen del Sprint 1: Proyecto Asistente de Bienestar Integral
 
-
-## 2. Objetivos del Sprint 1
-
-* **Estrategia Ágil:** Siguiendo la metodología de dificultad decreciente, este primer Sprint se centra en abordar los mayores retos técnicos de comunicación antes de pasar a módulos más sencillos.
-
+## 1. Objetivos del Sprint 0
 
 * **Propósito Principal:** Planificar la estructura del proyecto, configurar la infraestructura de control de versiones en GitHub, establecer las bases del entorno tecnológico y abordar los mecanismos de **Conexión en Tiempo Real y Emergencias**.
 
-
-
 ---
 
-## 3. Trabajo Realizado y Logros del Sprint
+## 2. Trabajo Realizado y Logros del Sprint
 
 ### A. Planificación y Organización Ágil
 
@@ -49,7 +43,7 @@ Durante este Sprint se han sentado las bases para las siguientes funcionalidades
 
 ---
 
-## 4. Próximos Pasos (Sprint 2)
+## 43. Próximos Pasos (Sprint 1)
 
 Una vez consolidados el repositorio, la planificación base y el núcleo de comunicación crítica, el equipo abordará en el **Sprint 2** el **Motor de Tiempo y Persistencia de Datos**:
 
