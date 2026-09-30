@@ -10,7 +10,7 @@
 
 * **Asignación de Roles:** Se definieron y estructuraron las responsabilidades del equipo bajo el marco Scrum (Product Owner, Scrum Master y Equipo de Desarrollo).
 
-* **Eventos Scrum:** Se estableció la dinámica de trabajo organizando las sesiones de Sprint Planning, reuniones rápidas de sincronización (Daily Scrum), y las sesiones finales de Review & Retrospective.
+* **Eventos Scrum:** Se estableció la dinámica de trabajo organizando las sesiones de Sprint Planning, reuniones rápidas de sincronización (Daily Scrum), y las sesiones finales de Review & Retrospective (por hacer todavía).
 
 ### B. Infraestructura, Control de Versiones y Gestión en GitHub
 
