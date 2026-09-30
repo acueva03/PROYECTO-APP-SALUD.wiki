@@ -1,32 +1,5 @@
 # Resumen del Sprint 1: Proyecto Asistente de Bienestar Integral
 
-**Asignatura:** Ingeniería del Software I
-
-**Proyecto:** Asistente de Bienestar Integral
-
-**Metodología:** Scrum (5 Sprints de 2 semanas, con un enfoque de dificultad decreciente)
-
----
-
-## 1. Visión General y Stack Tecnológico
-
-* **Propósito del Sistema:** La plataforma está concebida para supervisar la salud, administrar hábitos diarios y conectar a familiares dependientes con sus supervisores.
-
-
-* **Tecnologías Seleccionadas:**
-* **Backend:** Python con el *framework* Flask para la gestión de la lógica, cuentas y datos del servidor.
-
-
-* **Frontend:** HTML5, CSS3 y JavaScript para ofrecer una interfaz visual interactiva y accesible desde cualquier navegador.
-
-
-* **Entorno de Desarrollo:** Visual Studio Code como editor principal.
-
-
-
-
-
----
 
 ## 2. Objetivos del Sprint 1
 
