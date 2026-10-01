@@ -22,5 +22,5 @@
   * Se redactaron y clasificaron las Historias de Usuario por áreas y por Sprint para mantener una clara trazabilidad según el orden de dificultad.
 
 * **Organización e Integración con GitHub Projects:**
-  * Se configuró un tablero de trabajo en GitHub Projects para la gestión visual de las tareas del equipo.
+  * Se configuró un tablero de trabajo en GitHub Projects para la gestión visual de las tareas del equipo. En cada sprint iremos añadiendo y asignando las historias de usuario que desarrollaremos en el mismo.
   * Se establecieron las columnas de estado (In Progress, In Review y Done) para supervisar el avance continuo durante las reuniones diarias (Daily Scrum).
