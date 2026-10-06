@@ -41,13 +41,6 @@ Tamaño: 4/10
 
 Prioridad: ALTA
 
-Criterios de aceptación:
-* El usuario supervisor debe recibir una notificación si algún familiar manda alguna alerta. 
-* El usuario supervisor debe poder ver la ubicación del familiar.
-
-Tamaño: 8/10
-
-Prioridad: MUY ALTA
 
 ## Bloque B: Motor de Tiempo y Persistencia de Datos
 
@@ -67,6 +60,7 @@ Como usuario que teletrabaja, quiero configurar alertas que se repitan solas (co
 
 Como usuario supervisor, quiero vincular mi cuenta a la de un familiar dependiente para establecer un seguimiento constante de sus rutinas.
 
+
 ## Bloque D: Interfaz Visual Básica, Perfiles y Alertas
 
 Como usuario, quiero visualizar una pantalla de inicio clara y estática para entender rápidamente el diseño general y cómo usar la aplicación.
@@ -77,6 +71,7 @@ Como usuario, quiero crear una alarma sencilla especificando la hora y una descr
 
 Como usuario, quiero poder añadir varias de estas alertas a mi perfil para poder organizar toda mi rutina.
 
+
 ## Bloque E: Futuras Propuestas
 
 Como usuario, quiero poder exportar mis resúmenes de salud en un documento para presentarlos físicamente en mis consultas médicas.
@@ -86,6 +81,7 @@ Como usuario, quiero recibir logros visuales por cumplir mis hábitos durante va
 Como usuario, quiero recibir correos electrónicos automáticos de aviso cuando se active una alerta de SOS en la cuenta de mi familiar.
 
 Como usuario supervisor, quiero recibir una advertencia de seguridad si mi familiar dependiente pasa mucho tiempo sin interactuar con el sistema.
+
 
 ## Nuevas
 
