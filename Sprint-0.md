@@ -27,18 +27,18 @@
 
         * Como usuario supervisor, quiero ver un panel interactivo que se actualice en tiempo real para conocer el estado de las alertas de mi familiar al instante.
 
-       * Como usuario, quiero que mis acciones en la página web se envíen por internet al servidor de forma transparente para ejecutar órdenes a distancia.
-
-       * Como usuario, quiero que la aplicación gestione bien sus recursos internos de memoria para que el sistema no se quede bloqueado a largo plazo.
+       * Como usuario, quiero recibir una confirmación cuando mi señal SOS haya sido enviada correctamente para saber que mi petición de ayuda ha sido recibida.
+       * Como usuario supervisor, quiero poder marcar una alerta como atendida para indicar que ya he gestionado la situación.
 
 
   2. #### Bloque B: Motor de Tiempo y Persistencia de Datos
 
-      * Como usuario, quiero que la aplicación guarde toda mi información y configuración en archivos permanentes para no perder mis datos si el programa se reinicia.
+      * Como usuario, quiero que la aplicación guarde toda mi información y configuración para no perder mis datos si el programa se reinicia.
 
-     * Como usuario, quiero que el sistema compare continuamente la hora actual con mis alarmas para que me avise en el momento exacto.
+     * Como usuario, quiero que el sistema mande una alerta a la hora programada de la alarma para que me avise en el momento exacto.
 
-     * Como usuario, quiero que la plataforma pueda recibir mis peticiones web en un puerto de red específico para que la aplicación responda a mis clics.
+     *Como usuario, quiero poder activar y desactivar mis alarmas para decidir cuándo quiero recibir sus avisos.
+     *Como usuario, quiero poder consultar mis alarmas programadas para saber qué avisos tengo pendientes y a qué hora se producirán.
 
   3. #### Bloque C: Métricas de Salud y Enlaces Familiares
 
