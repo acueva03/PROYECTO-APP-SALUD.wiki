@@ -13,9 +13,41 @@ Prioridad: MUY ALTA
 
 **2. Como usuario supervisor, quiero ver un panel interactivo que se actualice en tiempo real para conocer el estado de las alertas de mi familiar al instante.**
 
-Como usuario, quiero recibir una confirmación cuando mi señal SOS haya sido enviada correctamente para saber que mi petición de ayuda ha sido recibida.
+Criterios de aceptación:
+* El usuario supervisor debe recibir una notificación si algún familiar manda alguna alerta. 
+* El usuario supervisor debe poder ver la ubicación del familiar.
 
-Como usuario supervisor, quiero poder marcar una alerta como atendida para indicar que ya he gestionado la situación.
+Tamaño: 8/10
+
+Prioridad: MUY ALTA
+
+**3. Como usuario, quiero recibir una confirmación cuando mi señal SOS haya sido enviada correctamente para saber que mi petición de ayuda ha sido recibida.**
+
+Criterios de aceptación:
+* La aplicación debe mandar una notificación si la alerta ha sido enviada correctamente. 
+* La aplicación debe mandar una notificación si la alerta ha sido recibida correctamente.
+
+Tamaño: 4/10
+
+Prioridad: ALTA
+
+**4. Como usuario supervisor, quiero poder marcar una alerta como atendida para indicar que ya he gestionado la situación.**
+
+Criterios de aceptación:
+* El supervisor debe ver una opción de "Marcar como atendida" y que el estado de la alerta pase inmediatamente a ser "Atendida". 
+* Se debe registrar la fecha y hora de la alerta.
+
+Tamaño: 4/10
+
+Prioridad: ALTA
+
+Criterios de aceptación:
+* El usuario supervisor debe recibir una notificación si algún familiar manda alguna alerta. 
+* El usuario supervisor debe poder ver la ubicación del familiar.
+
+Tamaño: 8/10
+
+Prioridad: MUY ALTA
 
 ## Bloque B: Motor de Tiempo y Persistencia de Datos
 
