@@ -37,8 +37,8 @@
 
      * Como usuario, quiero que el sistema mande una alerta a la hora programada de la alarma para que me avise en el momento exacto.
 
-     *Como usuario, quiero poder activar y desactivar mis alarmas para decidir cuándo quiero recibir sus avisos.
-     *Como usuario, quiero poder consultar mis alarmas programadas para saber qué avisos tengo pendientes y a qué hora se producirán.
+     * Como usuario, quiero poder activar y desactivar mis alarmas para decidir cuándo quiero recibir sus avisos.
+     * Como usuario, quiero poder consultar mis alarmas programadas para saber qué avisos tengo pendientes y a qué hora se producirán.
 
   3. #### Bloque C: Métricas de Salud y Enlaces Familiares
 
