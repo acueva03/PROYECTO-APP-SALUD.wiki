@@ -23,7 +23,7 @@
 
   1.  #### Bloque A: Sistema de Alertas y Conexión en Tiempo Real (Enfoque Sprint 1)
 
-        * Como usuario en situación de emergencia, quiero pulsar un botón SOS en la página web para enviar una señal de auxilio inmediata al sistema.
+        * Como usuario, en una situación de emergencia quiero pulsar un botón SOS en la página web para enviar una señal de auxilio inmediata al sistema.
 
         * Como usuario supervisor, quiero ver un panel interactivo que se actualice en tiempo real para conocer el estado de las alertas de mi familiar al instante.
 
