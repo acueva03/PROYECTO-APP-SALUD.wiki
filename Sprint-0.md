@@ -72,5 +72,7 @@
   * Se configuró un tablero de trabajo en GitHub Projects para la gestión visual de las tareas del equipo. En cada sprint iremos añadiendo y asignando las historias de usuario que desarrollaremos en el mismo.
   * Se establecieron las columnas de estado (In Progress, In Review y Done) para supervisar el avance continuo durante las reuniones diarias (Daily Scrum).
 
-## 3. Review
+## 3. Retrospective
 Tras este sprint 0, hemos tenido que modificar ciertas historias de usuario puesto que no eran cuantificables y no se podía medir correctamente si se habían completado correctamente o no. Además, vamos a reorganizar las tareas para seguir el método SCRUM.
+
+## 4. Review 
