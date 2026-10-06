@@ -31,10 +31,6 @@
 
        * Como usuario, quiero que la aplicación gestione bien sus recursos internos de memoria para que el sistema no se quede bloqueado a largo plazo.
 
-      (Notas para los desarrolladores, no son Historias de Usuario)
-      * Como desarrollador, quiero tener la estructura visual (HTML/CSS) del Botón SOS y del Panel del Supervisor separada de la lógica para poder avanzar en el diseño sin depender de Python.
-
-      * Como desarrollador, quiero tener un servidor básico en Flask funcionando para que sirva de puente entre la interfaz web y el motor interno.
 
   2. #### Bloque B: Motor de Tiempo y Persistencia de Datos
 
