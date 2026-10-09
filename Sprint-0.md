@@ -75,4 +75,5 @@
 ## 3. Retrospective
 Tras este sprint 0, hemos tenido que modificar ciertas historias de usuario puesto que no eran cuantificables y no se podía medir correctamente si se habían completado correctamente o no. Además, vamos a reorganizar las tareas para seguir el método SCRUM.
 
-## 4. Review 
+## 4. Review
+
