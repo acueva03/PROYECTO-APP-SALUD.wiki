@@ -7,7 +7,7 @@ Criterios de aceptación:
 * Debe funcionar en todo momento.
 * Debe enviar la geolocalización del usuario con un API.
 
-Tamaño: 8/10
+Tamaño: 7/10
 
 Prioridad: MUY ALTA
 
