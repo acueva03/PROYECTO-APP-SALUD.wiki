@@ -42,15 +42,33 @@ Tamaño: 4/10
 Prioridad: ALTA
 
 
+***
+
 ## Bloque B: Motor de Tiempo y Persistencia de Datos
 
-Como usuario, quiero que la aplicación guarde toda mi información y configuración para no perder mis datos si el programa se reinicia.
+**1. Como usuario, quiero que la aplicación guarde toda mi información y configuración para no perder mis datos si el programa se reinicia.**
 
-Como usuario, quiero que el sistema mande una alerta a la hora programada de la alarma para que me avise en el momento exacto.
+Criterios de aceptación:
+* Si se cierra la aplicación, no se deben perder los datos.
+* Se debe poder modificar la información personal por si hubiera algún cambio.
 
-Como usuario, quiero poder activar y desactivar mis alarmas para decidir cuándo quiero recibir sus avisos.
+Tamaño: 5/10
 
-Como usuario, quiero poder consultar mis alarmas programadas para saber qué avisos tengo pendientes y a qué hora se producirán.
+Prioridad: MUY ALTA
+
+**2. Como usuario, quiero que el sistema mande una alerta a la hora programada de la alarma para que me avise en el momento exacto.**
+
+Criterios de aceptación:
+* 
+* 
+
+Tamaño: /10
+
+Prioridad: 
+
+3. Como usuario, quiero poder activar y desactivar mis alarmas para decidir cuándo quiero recibir sus avisos.
+
+4. Como usuario, quiero poder consultar mis alarmas programadas para saber qué avisos tengo pendientes y a qué hora se producirán.
 
 ## Bloque C: Métricas de Salud y Enlaces Familiares
 
