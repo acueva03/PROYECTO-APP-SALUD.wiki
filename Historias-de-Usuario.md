@@ -7,7 +7,7 @@ Criterios de aceptación:
 * Debe funcionar en todo momento.
 * Debe enviar la geolocalización del usuario con un API.
 
-Tamaño: 7/10
+Tamaño: MEDIANO
 
 Prioridad: MUY ALTA
 
@@ -17,7 +17,7 @@ Criterios de aceptación:
 * El usuario supervisor debe recibir una notificación si algún familiar manda alguna alerta. 
 * El usuario supervisor debe poder ver la ubicación del familiar.
 
-Tamaño: 8/10
+Tamaño: MEDIANO
 
 Prioridad: MUY ALTA
 
@@ -27,7 +27,7 @@ Criterios de aceptación:
 * La aplicación debe mandar una notificación si la alerta ha sido enviada correctamente. 
 * La aplicación debe mandar una notificación si la alerta ha sido recibida correctamente.
 
-Tamaño: 4/10
+Tamaño: PEQUEÑO
 
 Prioridad: ALTA
 
@@ -37,7 +37,7 @@ Criterios de aceptación:
 * El supervisor debe ver una opción de "Marcar como atendida" y que el estado de la alerta pase inmediatamente a ser "Atendida". 
 * Se debe registrar la fecha y hora de la alerta.
 
-Tamaño: 4/10
+Tamaño: PEQUEÑO
 
 Prioridad: ALTA
 
@@ -52,23 +52,42 @@ Criterios de aceptación:
 * Si se cierra la aplicación, no se deben perder los datos.
 * Se debe poder modificar la información personal por si hubiera algún cambio.
 
-Tamaño: 5/10
+Tamaño: MEDIANO
 
 Prioridad: MUY ALTA
 
 **2. Como usuario, quiero que el sistema mande una alerta a la hora programada de la alarma para que me avise en el momento exacto.**
 
 Criterios de aceptación:
-* 
-* 
+* La alarma debería debería sonar aunque la aplicación estuviera cerrada, deberá solicitar permisos al dispositivo .
+* Debe ser una alarma vistosa y sonora.
 
-Tamaño: /10
+Tamaño: GRANDE
 
-Prioridad: 
+Prioridad: MEDIA
 
-3. Como usuario, quiero poder activar y desactivar mis alarmas para decidir cuándo quiero recibir sus avisos.
+**3. Como usuario, quiero poder activar y desactivar mis alarmas para decidir cuándo quiero recibir sus avisos.**
 
-4. Como usuario, quiero poder consultar mis alarmas programadas para saber qué avisos tengo pendientes y a qué hora se producirán.
+Criterios de aceptación:
+* Cada alarma tiene un interruptor que indica si está activa o inactiva.
+* El estado de la alarma se mantiene aunque se cierre la aplicación.
+
+Tamaño: MEDIO
+
+Prioridad: MEDIA
+
+**4. Como usuario, quiero poder consultar mis alarmas programadas para saber qué avisos tengo pendientes y a qué hora se producirán.**
+
+Criterios de aceptación:
+* La aplicación tiene un apartado de alarmas en la que aparece un listado de las alarmas del usuario.
+* En ese apartado, también se debe poder activar/desactivar las alarmas como se indica en la historia de usuario anterior.
+
+Tamaño: MEDIO
+
+Prioridad: MEDIA
+
+
+***
 
 ## Bloque C: Métricas de Salud y Enlaces Familiares
 
@@ -78,6 +97,8 @@ Como usuario que teletrabaja, quiero configurar alertas que se repitan solas (co
 
 Como usuario supervisor, quiero vincular mi cuenta a la de un familiar dependiente para establecer un seguimiento constante de sus rutinas.
 
+
+***
 
 ## Bloque D: Interfaz Visual Básica, Perfiles y Alertas
 
