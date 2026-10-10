@@ -6,6 +6,7 @@ Criterios de aceptación:
 * El botón SOS debe ser visible, de un color llamativo y accesible siempre. 
 * Debe funcionar en todo momento.
 * Debe enviar la geolocalización del usuario con un API.
+* Hay una opción de cancelación de la alerta de SOS durante 3 segundos.
 
 Tamaño: MEDIANO
 
@@ -46,7 +47,7 @@ Prioridad: ALTA
 
 ## Bloque B: Motor de Tiempo y Persistencia de Datos
 
-**1. Como usuario, quiero que la aplicación guarde toda mi información y configuración para no perder mis datos si el programa se reinicia.**
+**5. Como usuario, quiero que la aplicación guarde toda mi información y configuración para no perder mis datos si el programa se reinicia.**
 
 Criterios de aceptación:
 * Si se cierra la aplicación, no se deben perder los datos.
@@ -56,7 +57,7 @@ Tamaño: MEDIANO
 
 Prioridad: MUY ALTA
 
-**2. Como usuario, quiero que el sistema mande una alerta a la hora programada de la alarma para que me avise en el momento exacto.**
+**6. Como usuario, quiero que el sistema mande una alerta a la hora programada de la alarma para que me avise en el momento exacto.**
 
 Criterios de aceptación:
 * La alarma debería debería sonar aunque la aplicación estuviera cerrada, deberá solicitar permisos al dispositivo .
@@ -66,7 +67,7 @@ Tamaño: GRANDE
 
 Prioridad: MEDIA
 
-**3. Como usuario, quiero poder activar y desactivar mis alarmas para decidir cuándo quiero recibir sus avisos.**
+**7. Como usuario, quiero poder activar y desactivar mis alarmas para decidir cuándo quiero recibir sus avisos.**
 
 Criterios de aceptación:
 * Cada alarma tiene un interruptor que indica si está activa o inactiva.
@@ -76,7 +77,7 @@ Tamaño: MEDIO
 
 Prioridad: MEDIA
 
-**4. Como usuario, quiero poder consultar mis alarmas programadas para saber qué avisos tengo pendientes y a qué hora se producirán.**
+**8. Como usuario, quiero poder consultar mis alarmas programadas para saber qué avisos tengo pendientes y a qué hora se producirán.**
 
 Criterios de aceptación:
 * La aplicación tiene un apartado de alarmas en la que aparece un listado de las alarmas del usuario.
@@ -91,37 +92,32 @@ Prioridad: MEDIA
 
 ## Bloque C: Métricas de Salud y Enlaces Familiares
 
-Como usuario, quiero registrar métricas diarias (como mi peso, horas de sueño y estado de ánimo) para generar estadísticas básicas sobre mi evolución.
+9. Como usuario, quiero registrar métricas diarias (como mi peso, horas de sueño y estado de ánimo) para generar estadísticas básicas sobre mi evolución.
 
-Como usuario que teletrabaja, quiero configurar alertas que se repitan solas (como recordar beber agua cada 2 horas) para recibir avisos periódicos.
+10. Como usuario que teletrabaja, quiero configurar alertas que se repitan solas (como recordar beber agua cada 2 horas) para recibir avisos periódicos.
 
-Como usuario supervisor, quiero vincular mi cuenta a la de un familiar dependiente para establecer un seguimiento constante de sus rutinas.
+11. Como usuario supervisor, quiero vincular mi cuenta a la de un familiar dependiente para establecer un seguimiento constante de sus rutinas.
 
 
 ***
 
 ## Bloque D: Interfaz Visual Básica, Perfiles y Alertas
 
-Como usuario, quiero visualizar una pantalla de inicio clara y estática para entender rápidamente el diseño general y cómo usar la aplicación.
+12. Como usuario, quiero visualizar una pantalla de inicio clara y estática para entender rápidamente el diseño general y cómo usar la aplicación.
 
-Como usuario, quiero registrar mi perfil con datos básicos (nombre, edad, peso y tipo de cuenta) para disponer de un registro propio en el sistema.
+13. Como usuario, quiero registrar mi perfil con datos básicos (nombre, edad, peso y tipo de cuenta) para disponer de un registro propio en el sistema.
 
-Como usuario, quiero crear una alarma sencilla especificando la hora y una descripción para definir mis primeros recordatorios diarios.
+14. Como usuario, quiero crear una alarma sencilla especificando la hora y una descripción para definir mis primeros recordatorios diarios.
 
-Como usuario, quiero poder añadir varias de estas alertas a mi perfil para poder organizar toda mi rutina.
+15. Como usuario, quiero poder añadir varias de estas alertas a mi perfil para poder organizar toda mi rutina.
 
 
 ## Bloque E: Futuras Propuestas
 
-Como usuario, quiero poder exportar mis resúmenes de salud en un documento para presentarlos físicamente en mis consultas médicas.
+16. Como usuario, quiero poder exportar mis resúmenes de salud en un documento para presentarlos físicamente en mis consultas médicas.
 
-Como usuario, quiero recibir logros visuales por cumplir mis hábitos durante varios días seguidos para mantenerme motivado.
+17. Como usuario, quiero recibir logros visuales por cumplir mis hábitos durante varios días seguidos para mantenerme motivado.
 
-Como usuario, quiero recibir correos electrónicos automáticos de aviso cuando se active una alerta de SOS en la cuenta de mi familiar.
+18. Como usuario, quiero recibir correos electrónicos automáticos de aviso cuando se active una alerta de SOS en la cuenta de mi familiar.
 
-Como usuario supervisor, quiero recibir una advertencia de seguridad si mi familiar dependiente pasa mucho tiempo sin interactuar con el sistema.
-
-
-## Nuevas
-
-Como usuario, quiero tener una opción de cancelación de la alerta de SOS durante 3 segundos.
+19. Como usuario supervisor, quiero recibir una advertencia de seguridad si mi familiar dependiente pasa mucho tiempo sin interactuar con el sistema.
