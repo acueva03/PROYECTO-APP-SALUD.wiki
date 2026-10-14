@@ -11,8 +11,14 @@ Extrayendo los datos de la Matriz SQAS-SEI de la Fase 1, los 5 riesgos más inmi
 | **3.1** | (R01) Corte de red móvil al emitir el SOS. | **IN** |
 | **3.2** | (R02) Bloqueo de concurrencia en la BBDD (SQLite). | **IN** |
 | **3.3** | (R15) Error de zona horaria en la medicación. | **IN** |
-| **3.4** | (R18) El supervisor no se entera de la alerta visual. | **IN** |
-| **3.5** | (R14) Subestimación del tiempo del Sprint. | **H** |
+| **3.4** | (R17) El supervisor no se entera de la alerta visual. | **IN** |
+| **3.5** | (R04) Fuga de datos médicos cruzados. | **IN** |
+| **3.6** | (R14) Subestimación del tiempo del Sprint. | **H** |
+| **3.7** | (R03) Caída del hilo de alarmas. | **H** |
+| **3.8** | (R09) Cierre accidental del panel del supervisor. | **H** |
+| **3.9** | (R12) Pérdida de datos al reiniciar. | **H** |
+| **3.10** | (R16) Falta de pruebas con usuarios reales. | **H** |
+| **3.11** | (R23) Fallo de persistencia de alarmas. | **H** |
 
 ---
 
@@ -38,11 +44,40 @@ Extrayendo los datos de la Matriz SQAS-SEI de la Fase 1, los 5 riesgos más inmi
 * **3.4.2 Supervisión:** Verificar el comportamiento del panel en distintos navegadores (Chrome, Firefox, Safari) para asegurar que las políticas de auto-reproducción (autoplay) no bloqueen el sonido.
 * **3.4.3 Gestión:** Si el supervisor no interactúa con la alerta en 5 minutos, el servidor Flask podría programarse para enviar automáticamente un correo electrónico de emergencia.
 
-### Riesgo 3.5: Subestimación del tiempo de desarrollo
-* **3.5.1 Reducción:** Uso estricto del campo "Tamaño/Estimación" en el tablero de GitHub Projects, dividiendo las historias épicas en tareas de máximo 2 días.
-* **3.5.2 Supervisión:** Evaluación rápida diaria (Daily Standup) para comprobar si alguien se ha atascado más de 24h en una misma tarea.
-* **3.5.3 Gestión:** Si no llegamos a la fecha de entrega, aplicaremos "timeboxing": cortaremos el desarrollo de nuevas funciones y presentaremos al profesor una versión estable con las funciones críticas garantizadas.
+### Riesgo 3.5: Fuga de datos médicos cruzados
+* **3.5.1 Reducción:** Se eliminarán los IDs temporales (`USER_ID`) incrustados en el código y se implementará autenticación segura mediante `Flask-Session` para identificar unívocamente a cada paciente.
+* **3.5.2 Supervisión:** Se hará obligatoria la revisión de código por pares (Pull Requests) antes de aceptar cualquier cambio relacionado con la gestión de usuarios en la rama principal.
+* **3.5.3 Gestión:** Si se detecta una fuga en producción, se detendrá el servidor inmediatamente, se purgará la base de datos para proteger la privacidad y se restaurará una versión segura parchada.
 
+### Riesgo 3.6: Subestimación del tiempo de desarrollo
+* **3.6.1 Reducción:** Uso estricto del campo "Tamaño/Estimación" en el tablero de GitHub Projects, dividiendo las historias épicas en tareas de máximo 2 días.
+* **3.6.2 Supervisión:** Evaluación rápida diaria (Daily Standup) para comprobar si alguien se ha atascado más de 24h en una misma tarea.
+* **3.6.3 Gestión:** Si no llegamos a la fecha de entrega, aplicaremos "timeboxing": cortaremos el desarrollo de nuevas funciones y presentaremos al profesor una versión estable con las funciones críticas garantizadas.
+
+### Riesgo 3.7: Caída del hilo de alarmas
+* **3.7.1 Reducción:** Se envolverá el contenido del bucle `while True` en `app.py` dentro de un bloque `try-except` global para asegurar que el fallo en una alarma no destruya todo el proceso en segundo plano.
+* **3.7.2 Supervisión:** Se implementará una ruta interna oculta (`/api/health`) para que el sistema compruebe periódicamente si el subproceso sigue activo.
+* **3.7.3 Gestión:** Si el hilo se cae, el servidor registrará un error crítico y reiniciará automáticamente el proceso en la siguiente petición que reciba de cualquier cliente.
+
+### Riesgo 3.8: Cierre accidental del panel del supervisor
+* **3.8.1 Reducción:** Se programará un evento JavaScript (`window.onbeforeunload`) en la vista del supervisor que lance un diálogo de confirmación ("¿Seguro que quieres abandonar la página?") antes de permitir el cierre de la pestaña.
+* **3.8.2 Supervisión:** El equipo realizará pruebas de usabilidad provocando clics erróneos durante las fases de validación del frontend.
+* **3.8.3 Gestión:** Si el supervisor cierra la ventana y vuelve a entrar, el servidor Flask recargará instantáneamente desde SQLite todas las alertas cuyo estado sea "ACTIVA", evitando cualquier pérdida de avisos.
+
+### Riesgo 3.9: Pérdida de datos al reiniciar
+* **3.9.1 Reducción:** Se establecerá un protocolo para realizar copias de seguridad de `app_salud.db` antes de ejecutar cualquier despliegue o reinicio del entorno de producción.
+* **3.9.2 Supervisión:** Comprobación del tamaño y la fecha de modificación del archivo de base de datos antes de aplicar cambios estructurales.
+* **3.9.3 Gestión:** En caso de borrado accidental, se restaurará el último archivo `.db` válido y se solicitará a los supervisores que verifiquen el estado actual de sus dependientes.
+
+### Riesgo 3.10: Falta de pruebas con usuarios reales
+* **3.10.1 Reducción:** El equipo agendará sesiones de prueba de la interfaz con usuarios que representen a la tercera edad para garantizar que el tamaño y contraste del botón SOS son adecuados.
+* **3.10.2 Supervisión:** Recopilación sistemática de retroalimentación de usabilidad mediante cuestionarios verbales rápidos tras cada simulación.
+* **3.10.3 Gestión:** Si la interfaz resulta incomprensible, se priorizará un rediseño de emergencia modificando las variables CSS centrales para adaptar la visualización inmediatamente.
+
+### Riesgo 3.11: Fallo de persistencia de alarmas
+* **3.11.1 Reducción:** Todo guardado de alarmas exigirá una confirmación estricta de `db.session.commit()` antes de devolver un mensaje de éxito al frontend.
+* **3.11.2 Supervisión:** En las pruebas locales, se reiniciará intencionadamente el servidor para verificar que las alarmas programadas se recuperan al volver a iniciar la aplicación.
+* **3.11.3 Gestión:** Si un fallo de persistencia ocurre en vivo, la interfaz indicará un error advirtiendo al usuario que su alarma no se guardó y debe volver a configurarla.
 ---
 
 ## 4. Planificación Temporal
