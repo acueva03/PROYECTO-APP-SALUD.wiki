@@ -1,5 +1,3 @@
-# Análisis y Valoración de Riesgos del Proyecto
-
 ## 1. Fuentes de Información y Metodología
 Para realizar este análisis proactivo de riesgos, el equipo ha recopilado información de las siguientes fuentes:
 1. **Análisis del código:** Revisión de nuestro código actual (Flask, SQLite, JavaScript, HTML/CSS).
