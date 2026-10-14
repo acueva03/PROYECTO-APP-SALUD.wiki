@@ -1,5 +1,3 @@
-# Plan de Reducción, Supervisión y Gestión del Riesgo (RSGR)
-
 ## 1. Introducción
 Dado que nuestro software procesa emergencias de salud (alertas SOS), se requiere aplicar una estrategia **proactiva**. La gestión del riesgo es la actividad **prioritaria** del proyecto. Este documento establece los pasos exactos para prevenir y reaccionar ante los problemas más graves, minimizando su impacto en el paciente.
 
