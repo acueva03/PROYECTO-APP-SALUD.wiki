@@ -1,4 +1,4 @@
-# Fase 1: Análisis y Valoración de Riesgos del Proyecto
+# Análisis y Valoración de Riesgos del Proyecto
 
 ## 1. Fuentes de Información y Metodología
 Para realizar este análisis proactivo de riesgos, el equipo ha recopilado información de las siguientes fuentes:
