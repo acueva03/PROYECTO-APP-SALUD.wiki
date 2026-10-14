@@ -7,7 +7,7 @@ Para realizar este análisis proactivo de riesgos, el equipo ha recopilado infor
 3. **Consulta a IA y Casos de Estudio e-Health:** Análisis de riesgos comunes en aplicaciones médicas móviles (latencia de red, falsos positivos, accesibilidad para la tercera edad).
 
 ## 2. Identificación y Análisis de Riesgos (Matriz SQAS-SEI)
-Se han identificado 25 riesgos potenciales a lo largo de todo el ciclo de vida del proyecto. 
+Se han identificado varios riesgos potenciales a lo largo de todo el ciclo de vida del proyecto. 
 
 **Leyenda de Probabilidad:** (F) Frecuente, (P) Probable, (O) Ocasional, (R) Remoto, (I) Improbable.
 
