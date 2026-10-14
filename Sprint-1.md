@@ -45,7 +45,7 @@ Se han completado las cuatro historias de usuario del bloque:
 ## 3. Retrospectiva
 
 **Qué ha ido bien**
-- A diferencia del Sprint 0, ya tenemos un producto que funciona: el flujo completo paciente → servidor → supervisor.
+- A diferencia del Sprint 0, ya tenemos un producto que funciona y que el cliente puede ver.
 - El cambio de tecnologías decidido en el Sprint 0 ha permitido avanzar con más rapidez.
 - La separación entre interfaz (HTML/CSS), lógica del cliente (JS) y servidor (Flask) nos ha permitido trabajar en paralelo sin pisarnos.
 
@@ -53,7 +53,6 @@ Se han completado las cuatro historias de usuario del bloque:
 - Los usuarios están fijados provisionalmente en el código (`USER_ID` y `SUPERVISOR_ID`) porque aún no hay sistema de login.
 - El panel del supervisor consulta al servidor cada 3 segundos (polling) en lugar de recibir los avisos en tiempo real.
 - Parte del panel del supervisor sigue siendo texto estático (nombre del paciente, "Última conexión" y "Actividad reciente"), y aún no se alimenta de la base de datos.
-- Conviene definir criterios de aceptación medibles para cada historia, como ya se acordó en la retrospectiva anterior.
 
 ## 4. Review
 
