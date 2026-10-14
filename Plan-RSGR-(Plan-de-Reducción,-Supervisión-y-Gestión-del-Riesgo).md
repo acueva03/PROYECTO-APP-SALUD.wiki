@@ -25,7 +25,7 @@ Extrayendo los datos de la Matriz SQAS-SEI de la Fase 1, los 5 riesgos más inmi
 ## 3. Reducción, Supervisión y Gestión del Riesgo
 
 ### Riesgo 3.1: Corte de red al emitir el SOS
-* **3.1.1 Reducción:** Se programará en `conexion.js` un *timeout* estricto y un control de errores (bloque `try-catch`) para evitar que el navegador se quede cargando en bucle.
+* **3.1.1 Reducción:** Se programará en `conexion.js` un *timeout* estricto y un control de errores para evitar que el navegador se quede cargando en bucle.
 * **3.1.2 Supervisión:** Se realizarán pruebas de caja negra apagando el Wi-Fi del dispositivo justo en el momento de pulsar el botón SOS.
 * **3.1.3 Gestión:** Si el paquete no se entrega, se disparará un aviso de emergencia local en el móvil del paciente que diga: *"Error de conexión: LLAME AL 112"*.
 
@@ -36,7 +36,7 @@ Extrayendo los datos de la Matriz SQAS-SEI de la Fase 1, los 5 riesgos más inmi
 
 ### Riesgo 3.3: Error de zona horaria en la medicación
 * **3.3.1 Reducción:** En `models.py`, forzar a que todos los registros de `datetime` se guarden en formato estandarizado (UTC) usando la función `timezone.utc`.
-* **3.3.2 Supervisión:** En las pruebas unitarias del Sprint 2, se modificarán manualmente las horas del servidor para forzar el disparo de alarmas en diferentes regiones.
+* **3.3.2 Supervisión:** En las pruebas se modificarán manualmente las horas del servidor para forzar el disparo de alarmas en diferentes regiones.
 * **3.3.3 Gestión:** Si falla el cronómetro, la aplicación incluirá una lista visible en la pantalla del paciente con su medicación del día para que pueda consultarla manualmente.
 
 ### Riesgo 3.4: El supervisor no percibe la alerta
@@ -46,13 +46,13 @@ Extrayendo los datos de la Matriz SQAS-SEI de la Fase 1, los 5 riesgos más inmi
 
 ### Riesgo 3.5: Fuga de datos médicos cruzados
 * **3.5.1 Reducción:** Se eliminarán los IDs temporales (`USER_ID`) incrustados en el código y se implementará autenticación segura mediante `Flask-Session` para identificar unívocamente a cada paciente.
-* **3.5.2 Supervisión:** Se hará obligatoria la revisión de código por pares (Pull Requests) antes de aceptar cualquier cambio relacionado con la gestión de usuarios en la rama principal.
+* **3.5.2 Supervisión:** Antes de subir cualquier modificación relacionada con la gestión de usuarios al repositorio compartido de GitHub, será obligatoria una revisión conjunta del código por parte de un segundo miembro del equipo para asegurar que no se ha quedado ningún ID fijo sin borrar.
 * **3.5.3 Gestión:** Si se detecta una fuga en producción, se detendrá el servidor inmediatamente, se purgará la base de datos para proteger la privacidad y se restaurará una versión segura parchada.
 
 ### Riesgo 3.6: Subestimación del tiempo de desarrollo
-* **3.6.1 Reducción:** Uso estricto del campo "Tamaño/Estimación" en el tablero de GitHub Projects, dividiendo las historias épicas en tareas de máximo 2 días.
-* **3.6.2 Supervisión:** Evaluación rápida diaria (Daily Standup) para comprobar si alguien se ha atascado más de 24h en una misma tarea.
-* **3.6.3 Gestión:** Si no llegamos a la fecha de entrega, aplicaremos "timeboxing": cortaremos el desarrollo de nuevas funciones y presentaremos al profesor una versión estable con las funciones críticas garantizadas.
+* **3.6.1 Reducción:** Uso estricto del campo "Tamaño/Estimación" en el tablero de GitHub Projects, dividiendo las historias en tareas de máximo 2 días.
+* **3.6.2 Supervisión:** Evaluación rápida diaria para comprobar si alguien se ha atascado más de 24h en una misma tarea.
+* **3.6.3 Gestión:** Si no llegamos a la fecha de entrega, cortaremos el desarrollo de nuevas funciones y presentaremos al profesor una versión estable con las funciones críticas garantizadas.
 
 ### Riesgo 3.7: Caída del hilo de alarmas
 * **3.7.1 Reducción:** Se envolverá el contenido del bucle `while True` en `app.py` dentro de un bloque `try-except` global para asegurar que el fallo en una alarma no destruya todo el proceso en segundo plano.
