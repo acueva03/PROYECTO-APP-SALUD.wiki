@@ -92,20 +92,58 @@ Prioridad: MEDIA
 
 ## Bloque C: Métricas de Salud y Enlaces Familiares
 
-9. Como usuario, quiero registrar métricas diarias (como mi peso, horas de sueño y estado de ánimo) para generar estadísticas básicas sobre mi evolución.
+**9. Como usuario, quiero registrar métricas diarias (como mi peso, horas de sueño y estado de ánimo) para generar estadísticas básicas sobre mi evolución.**
+
+Criterios de aceptación:
+* Hay un apartado de registros de métricas diarias al que el usuario puede acceder con facilidad, pudiendo modificarlo a lo largo del día.
+* Las estadísticas generadas deben ser visuales.
+* Debe saltar una notificación para que el usuario recuerde registrar dichas métricas.
+
+Tamaño: MEDIO
+
+Prioridad: MEDIA
 
 10. Como usuario que teletrabaja, quiero configurar alertas que se repitan solas (como recordar beber agua cada 2 horas) para recibir avisos periódicos.
+                       (ES UNA HISTORIA DE USUARIO PARECIDA A LA DE LAS ALARMAS)
 
-11. Como usuario supervisor, quiero vincular mi cuenta a la de un familiar dependiente para establecer un seguimiento constante de sus rutinas.
+
+**11. Como usuario supervisor, quiero vincular mi cuenta a la de un familiar dependiente para establecer un seguimiento constante de sus rutinas.**
+
+Criterios de aceptación:
+* El usuario supervisor puede enviar una solicitud de vinculación (con un código único, vía email, etc).
+* El familiar dependiente debe poder aceptar/rechazar la solicitud.
+
+Tamaño: MEDIO
+
+Prioridad: ALTA
 
 
 ***
 
 ## Bloque D: Interfaz Visual Básica, Perfiles y Alertas
 
-12. Como usuario, quiero visualizar una pantalla de inicio clara y estática para entender rápidamente el diseño general y cómo usar la aplicación.
+**12. Como usuario, quiero visualizar una pantalla de inicio clara y estática para entender rápidamente el diseño general y cómo usar la aplicación.**
 
-13. Como usuario, quiero registrar mi perfil con datos básicos (nombre, edad, peso y tipo de cuenta) para disponer de un registro propio en el sistema.
+Criterios de aceptación:
+* El panel de inicio debe ser visual y desde él, el usuario puede acceder a todas las partes de la aplicación mediante botones directos.
+* La pantalla de inicio debe ser fija. 
+
+Tamaño: PEQUEÑO
+
+Prioridad: MEDIA
+
+**13. Como usuario, quiero registrar mi perfil con datos básicos (nombre, edad, peso y tipo de cuenta) para disponer de un registro propio en el sistema.**
+
+Criterios de aceptación:
+* Al abrir la aplicación por primera vez, el usuario debe poder ingresar sus datos básicos en un formulario.
+* La información no se debe reiniciar si se cierra la aplicación.
+* El usuario puede consultar y actualizar dichos datos.
+
+Tamaño: PEQUEÑO
+
+Prioridad: MUY ALTA
+
+12. Como usuario, quiero visualizar una pantalla de inicio clara y estática para entender rápidamente el diseño general y cómo usar la aplicación.
 
 14. Como usuario, quiero crear una alarma sencilla especificando la hora y una descripción para definir mis primeros recordatorios diarios.
 
