@@ -44,19 +44,29 @@ Se han completado las cuatro historias de usuario del bloque:
 
 ## 3. Retrospectiva
 
-**Qué ha ido bien**
-- A diferencia del Sprint 0, ya tenemos un producto que funciona y que el cliente puede ver.
-- El cambio de tecnologías decidido en el Sprint 0 ha permitido avanzar con más rapidez.
-- La separación entre interfaz (HTML/CSS), lógica del cliente (JS) y servidor (Flask) nos ha permitido trabajar en paralelo sin pisarnos.
+En el Sprint 0, nos organizamos un poco dividiendo el trabajo entre los integrantes, asignando una tarea diferente a cada uno. No obstante, nos dimos cuenta de que esa organización no seguía el método SCRUM. Por lo tanto, en este Sprint hemos tenido una organización mucho más centralizada en la que cada uno ha ido avanzando en todos los aspectos.
 
-**Qué hay que mejorar**
-- Los usuarios están fijados provisionalmente en el código (`USER_ID` y `SUPERVISOR_ID`) porque aún no hay sistema de login.
-- El panel del supervisor consulta al servidor cada 3 segundos (polling) en lugar de recibir los avisos en tiempo real.
-- Parte del panel del supervisor sigue siendo texto estático (nombre del paciente, "Última conexión" y "Actividad reciente"), y aún no se alimenta de la base de datos.
+Además, tratamos de hacer un daily scrum en el que hablamos de los avances que ha hecho cada persona y nos informamos de algunos errores o nuevos riesgos que hayan podido surgir. Nos hemos dado cuenta de que nos ayuda mucho saber exactamente por dónde avanza cada uno para poder revisar y ser conscientes de las partes nuevas del proyecto, que luego serán revisadas por el resto.
+
+En general, hemos visto un gran cambio en la organización que ha sido muy positivo.
 
 ## 4. Review
 
-Al final del sprint, el paciente puede pulsar el botón SOS y recibir confirmación. El supervisor ve la alerta en su panel en pocos segundos y puede marcarla como atendida. Toda la información se guarda en la base de datos y sobrevive a reinicios de la aplicación.
+Hemos decidido dividir el review entre las cosas que hemos hecho correctamente y aquellas que habría que mejorar:
+
+**Qué ha ido bien**
+A diferencia del Sprint 0, ya tenemos un producto que funciona y que el cliente puede ver. Se trata de una página web en la que el paciente puede pulsar el botón SOS y recibir confirmación. El supervisor ve la alerta en su panel en pocos segundos y puede marcarla como atendida. De esta forma, el cliente puede valorar y, si fuera necesario, redirigir nuestro trabajo
+
+Por otro lado, el cambio de tecnologías decidido en el Sprint 0 ha permitido avanzar con más rapidez, pues hemos elegido trabajar principalmente con Python (y, para ciertos archivos, Java Script) puesto que es un lenguaje de programación más frecuentado en las páginas web por su sintaxis sencilla, entre otras cosas.
+
+Por último, la separación entre interfaz (HTML/CSS), lógica del cliente (JS) y servidor (Flask) nos ha permitido trabajar en paralelo sin pisarnos.
+
+**Qué hay que mejorar**
+Primero, los usuarios están fijados provisionalmente en el código (`USER_ID` y `SUPERVISOR_ID`) porque aún no hay sistema de login.
+
+Segundo, el panel del supervisor consulta al servidor cada 3 segundos (polling) en lugar de recibir los avisos en tiempo real.
+
+En tercer lugar, la parte del panel del supervisor sigue siendo texto estático (nombre del paciente, "Última conexión" y "Actividad reciente"), y aún no se alimenta de la base de datos.
 
 **Objetivos para el siguiente sprint:**
 - Interfaz del paciente para crear, consultar, activar y desactivar alarmas.
