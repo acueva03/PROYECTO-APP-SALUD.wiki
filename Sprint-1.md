@@ -55,6 +55,7 @@ En general, hemos visto un gran cambio en la organización que ha sido muy posit
 Hemos decidido dividir el review entre las cosas que hemos hecho correctamente y aquellas que habría que mejorar:
 
 **Qué ha ido bien**
+
 A diferencia del Sprint 0, ya tenemos un producto que funciona y que el cliente puede ver. Se trata de una página web en la que el paciente puede pulsar el botón SOS y recibir confirmación. El supervisor ve la alerta en su panel en pocos segundos y puede marcarla como atendida. De esta forma, el cliente puede valorar y, si fuera necesario, redirigir nuestro trabajo
 
 Por otro lado, el cambio de tecnologías decidido en el Sprint 0 ha permitido avanzar con más rapidez, pues hemos elegido trabajar principalmente con Python (y, para ciertos archivos, Java Script) puesto que es un lenguaje de programación más frecuentado en las páginas web por su sintaxis sencilla, entre otras cosas.
@@ -62,11 +63,12 @@ Por otro lado, el cambio de tecnologías decidido en el Sprint 0 ha permitido av
 Por último, la separación entre interfaz (HTML/CSS), lógica del cliente (JS) y servidor (Flask) nos ha permitido trabajar en paralelo sin pisarnos.
 
 **Qué hay que mejorar**
-Primero, los usuarios están fijados provisionalmente en el código (`USER_ID` y `SUPERVISOR_ID`) porque aún no hay sistema de login.
 
-Segundo, el panel del supervisor consulta al servidor cada 3 segundos (polling) en lugar de recibir los avisos en tiempo real.
+Primero, los usuarios están fijados provisionalmente en el código (`USER_ID` y `SUPERVISOR_ID`) porque aún no hay sistema de login. Se trata de un error que es muy importante de arreglar puesto que si no, nuestra aplicación carece de sentido. No obstante, como este Sprint 1 hemos estado adaptándonos a las nuevas tecnologías y sistemas de conexión, decidimos dejarlo para el Sprint 2 porque no nos iba a dar tiempo a terminarlo.
 
-En tercer lugar, la parte del panel del supervisor sigue siendo texto estático (nombre del paciente, "Última conexión" y "Actividad reciente"), y aún no se alimenta de la base de datos.
+Segundo, el panel del supervisor consulta al servidor cada 3 segundos (polling) en lugar de recibir los avisos en tiempo real. Para que nuestra aplicación sea más eficaz, en el próximo Sprint trataremos de cambiarlo a un sistema de avisos al instante en el que la pantalla se actualizará en el momento exacto en que ocurra.
+
+En tercer lugar, la parte del panel del supervisor sigue siendo texto estático (nombre del paciente, "Última conexión" y "Actividad reciente"), y aún no se alimenta de la base de datos. Para mejorarlo, deberemos conectar la pantalla con la base de datos real.
 
 **Objetivos para el siguiente sprint:**
 - Interfaz del paciente para crear, consultar, activar y desactivar alarmas.
