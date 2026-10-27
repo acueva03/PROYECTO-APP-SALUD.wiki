@@ -21,7 +21,7 @@ Descripción: Esta historia de usuario contempla la función de usuario supervis
 
 Criterios de aceptación:
 * El usuario supervisor debe recibir una notificación si algún familiar manda alguna alerta. 
-* El usuario debe poder marcar una alerta como atendida.
+* El usuario supervisor debe ser avisado con una alarma sonora y con una interfaz visual en caso de recibir una alerta.
 
 Tamaño: MEDIANO (La utilización de la hora y fecha en tiempo real son aspectos completamente nuevos para nosotros y, además, debe estar conectado con la aplicación del familiar)
 
@@ -45,16 +45,17 @@ Cumplimiento del Criterio INVEST: ??
 
 **4. Como usuario supervisor, quiero poder marcar una alerta como atendida para indicar que ya he gestionado la situación.**
 
-Descripción: Esta historia de usuario 
+Descripción: Esta historia de usuario contempla la gestión y resolución de emergencias por parte del supervisor, de manera que pueda cambiar el estado de una alerta a "Atendida" en caso de que la situación ya se haya arreglado.
 
 Criterios de aceptación:
 * El supervisor debe ver una opción de "Marcar como atendida" y que el estado de la alerta pase inmediatamente a ser "Atendida". 
 * Se debe registrar la fecha y hora de la alerta.
 
-Tamaño: PEQUEÑO
+Tamaño: PEQUEÑO (Solo requiere modificar el estado de la alerta en el sistema y guardar el tiempo en que se realiza el cambio)
 
-Prioridad: ALTA
+Prioridad: ALTA (Se trata de una medida vital para coordinar la gestión de emergencias por parte del usuario supervisor, evitando así la duplicidad de trabajo entre supervisores y manteneniendo un historial organizado)
 
+Cumplimiento del criterio INVEST: ??
 
 ***
 
