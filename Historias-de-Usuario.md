@@ -2,37 +2,50 @@
 
 **1. Como usuario, en una situación de emergencia quiero pulsar un botón SOS en la página web para enviar una señal de auxilio inmediata al sistema.**
 
+Descripción: Esta historia de usuario hace referencia a la función principal de auxilio de nuestra aplicación, de modo que una persona en riesgo pueda solicitar ayuda inmediata gracias a un botón SOS accesible en todo momento. 
+
 Criterios de aceptación:
 * El botón SOS debe ser visible, de un color llamativo y accesible siempre. 
 * Debe funcionar en todo momento.
-* Debe enviar la geolocalización del usuario con un API.
 * Hay una opción de cancelación de la alerta de SOS durante 3 segundos.
 
-Tamaño: MEDIANO
+Tamaño: MEDIANO (Su mayor complejidad reside en el envío de la señal al backend y la gestión de un sistema de cancelación en 3 segundos; sin embargo, la parte visual no es tan complicada)
 
-Prioridad: MUY ALTA
+Prioridad: MUY ALTA (Ya que se trata de una aplicación de salud, es vital que tenga un sistema de llamada de emergencia por si se diera una situación en la que el usuario necesita auxilio)
+
+Cumplimiento del Criterio INVEST: ??
 
 **2. Como usuario supervisor, quiero ver un panel interactivo que se actualice en tiempo real para conocer el estado de las alertas de mi familiar al instante.**
 
+Descripción: Esta historia de usuario contempla la función de usuario supervisor que recibe una señal en caso de que su familiar pulse el botón SOS para poder socorrer a dicha persona.
+
 Criterios de aceptación:
 * El usuario supervisor debe recibir una notificación si algún familiar manda alguna alerta. 
-* El usuario supervisor debe poder ver la ubicación del familiar.
+* El usuario debe poder marcar una alerta como atendida.
 
-Tamaño: MEDIANO
+Tamaño: MEDIANO (La utilización de la hora y fecha en tiempo real son aspectos completamente nuevos para nosotros y, además, debe estar conectado con la aplicación del familiar)
 
-Prioridad: MUY ALTA
+Prioridad: MUY ALTA (La historia de usuario anterior no tiene sentido sin esta segunda historia de usuario, puesto que de nada sirve mandar una alerta de emergencia si nadie la recibe. Por lo tanto, es vital su implementación)
+
+Cumplimiento del Criterio INVEST: ??
 
 **3. Como usuario, quiero recibir una confirmación cuando mi señal SOS haya sido enviada correctamente para saber que mi petición de ayuda ha sido recibida.**
 
+Descripción: Esta historia de usuario contempla la verificación de que el aviso de emergencia de un usuario ha sido enviado correctamente, asegurando de forma clara e inmediata que se ha procesado con éxito.
+
 Criterios de aceptación:
-* La aplicación debe mandar una notificación si la alerta ha sido enviada correctamente. 
-* La aplicación debe mandar una notificación si la alerta ha sido recibida correctamente.
+* La aplicación debe mandar una notificación si la alerta ha sido enviada correctamente o no. 
+* La aplicación debe mandar una notificación si la alerta ha sido recibida correctamente o no.
 
-Tamaño: PEQUEÑO
+Tamaño: PEQUEÑO (Su complejidad es reducida, ya que se limita a mostrar un mensaje o notificación en la interfaz del cliente al recibir la respuesta afirmativa)
 
-Prioridad: ALTA
+Prioridad: ALTA (Esta historia de usuario es importante pues proporciona certeza e información al usuario en un momento de crisis es fundamental para confirmar que la ayuda está en camino y evitar que vuelva a accionar el botón por incertidumbre)
+
+Cumplimiento del Criterio INVEST: ??
 
 **4. Como usuario supervisor, quiero poder marcar una alerta como atendida para indicar que ya he gestionado la situación.**
+
+Descripción: Esta historia de usuario 
 
 Criterios de aceptación:
 * El supervisor debe ver una opción de "Marcar como atendida" y que el estado de la alerta pase inmediatamente a ser "Atendida". 
