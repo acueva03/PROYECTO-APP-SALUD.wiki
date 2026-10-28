@@ -1,5 +1,3 @@
-# Pruebas Unitarias Automáticas
-
 ## 1. Introducción
 Siguiendo los principios de las **Estrategias de pruebas orientadas a objetos**, el objetivo principal de nuestras pruebas es encontrar el mayor número posible de errores aplicando una cantidad razonable de esfuerzo. En nuestro entorno ágil, la construcción de software exige que verifiquemos continuamente la fiabilidad de nuestro código.
 
