@@ -1,6 +1,6 @@
 ##  Bloque A: Sistema de Alertas y Conexión en Tiempo Real (Enfoque Sprint 1)
 
-**1. Como usuario, en una situación de emergencia quiero pulsar un botón SOS en la página web para enviar una señal de auxilio inmediata al sistema.**
+**[COMPLETADA] 1. Como usuario, en una situación de emergencia quiero pulsar un botón SOS en la página web para enviar una señal de auxilio inmediata al sistema.**
 
 Descripción: Esta historia de usuario hace referencia a la función principal de auxilio de nuestra aplicación, de modo que una persona en riesgo pueda solicitar ayuda inmediata gracias a un botón SOS accesible en todo momento. 
 
@@ -15,7 +15,7 @@ Prioridad: MUY ALTA (Ya que se trata de una aplicación de salud, es vital que t
 
 Cumplimiento del Criterio INVEST: ??
 
-**2. Como usuario supervisor, quiero ver un panel interactivo que se actualice en tiempo real para conocer el estado de las alertas de mi familiar al instante.**
+**[COMPLETADA] 2. Como usuario supervisor, quiero ver un panel interactivo que se actualice en tiempo real para conocer el estado de las alertas de mi familiar al instante.**
 
 Descripción: Esta historia de usuario contempla la función de usuario supervisor que recibe una señal en caso de que su familiar pulse el botón SOS para poder socorrer a dicha persona.
 
@@ -29,7 +29,7 @@ Prioridad: MUY ALTA (La historia de usuario anterior no tiene sentido sin esta s
 
 Cumplimiento del Criterio INVEST: ??
 
-**3. Como usuario, quiero recibir una confirmación cuando mi señal SOS haya sido enviada correctamente para saber que mi petición de ayuda ha sido recibida.**
+**[COMPLETADA] 3. Como usuario, quiero recibir una confirmación cuando mi señal SOS haya sido enviada correctamente para saber que mi petición de ayuda ha sido recibida.**
 
 Descripción: Esta historia de usuario contempla la verificación de que el aviso de emergencia de un usuario ha sido enviado correctamente, asegurando de forma clara e inmediata que se ha procesado con éxito.
 
@@ -43,7 +43,7 @@ Prioridad: ALTA (Esta historia de usuario es importante pues proporciona certeza
 
 Cumplimiento del Criterio INVEST: ??
 
-**4. Como usuario supervisor, quiero poder marcar una alerta como atendida para indicar que ya he gestionado la situación.**
+**[COMPLETADA] 4. Como usuario supervisor, quiero poder marcar una alerta como atendida para indicar que ya he gestionado la situación.**
 
 Descripción: Esta historia de usuario contempla la gestión y resolución de emergencias por parte del supervisor, de manera que pueda cambiar el estado de una alerta a "Atendida" en caso de que la situación ya se haya arreglado.
 
@@ -61,7 +61,7 @@ Cumplimiento del criterio INVEST: ??
 
 ## Bloque B: Motor de Tiempo y Persistencia de Datos
 
-**5. Como usuario, quiero que la aplicación guarde toda mi información y configuración para no perder mis datos si el programa se reinicia.**
+**[COMPLETADA] 5. Como usuario, quiero que la aplicación guarde toda mi información y configuración para no perder mis datos si el programa se reinicia.**
 
 Criterios de aceptación:
 * Si se cierra la aplicación, no se deben perder los datos.
@@ -71,7 +71,7 @@ Tamaño: MEDIANO
 
 Prioridad: MUY ALTA
 
-**6. Como usuario, quiero que el sistema mande una alerta a la hora programada de la alarma para que me avise en el momento exacto.**
+**[COMPLETADA] 6. Como usuario, quiero que el sistema mande una alerta a la hora programada de la alarma para que me avise en el momento exacto.**
 
 Criterios de aceptación:
 * La alarma debería debería sonar aunque la aplicación estuviera cerrada, deberá solicitar permisos al dispositivo .
@@ -81,7 +81,7 @@ Tamaño: GRANDE
 
 Prioridad: MEDIA
 
-**7. Como usuario, quiero poder activar y desactivar mis alarmas para decidir cuándo quiero recibir sus avisos.**
+**[COMPLETADA] 7. Como usuario, quiero poder activar y desactivar mis alarmas para decidir cuándo quiero recibir sus avisos.**
 
 Criterios de aceptación:
 * Cada alarma tiene un interruptor que indica si está activa o inactiva.
@@ -91,7 +91,7 @@ Tamaño: MEDIO
 
 Prioridad: MEDIA
 
-**8. Como usuario, quiero poder consultar mis alarmas programadas para saber qué avisos tengo pendientes y a qué hora se producirán.**
+**[COMPLETADA] 8. Como usuario, quiero poder consultar mis alarmas programadas para saber qué avisos tengo pendientes y a qué hora se producirán.**
 
 Criterios de aceptación:
 * La aplicación tiene un apartado de alarmas en la que aparece un listado de las alarmas del usuario.
@@ -106,7 +106,7 @@ Prioridad: MEDIA
 
 ## Bloque C: Métricas de Salud y Enlaces Familiares
 
-**9. Como usuario, quiero registrar métricas diarias (como mi peso, horas de sueño y estado de ánimo) para generar estadísticas básicas sobre mi evolución.**
+**[COMPLETADA] 9. Como usuario, quiero registrar métricas diarias (como mi peso, horas de sueño y estado de ánimo) para generar estadísticas básicas sobre mi evolución.**
 
 Criterios de aceptación:
 * Hay un apartado de registros de métricas diarias al que el usuario puede acceder con facilidad, pudiendo modificarlo a lo largo del día.
@@ -117,10 +117,10 @@ Tamaño: MEDIO
 
 Prioridad: MEDIA
 
-**10. Como usuario que teletrabaja, quiero configurar alertas que se repitan solas (como recordar beber agua cada 2 horas) para recibir avisos periódicos.**
+**[COMPLETADA] 10. Como usuario, quiero configurar alertas que se repitan solas (como recordar beber agua cada 2 horas) para recibir avisos periódicos.**
 
 
-**11. Como usuario supervisor, quiero vincular mi cuenta a la de un familiar dependiente para establecer un seguimiento constante de sus rutinas.**
+**[COMPLETADA] 11. Como usuario supervisor, quiero vincular mi cuenta a la de un familiar dependiente para establecer un seguimiento constante de sus rutinas.**
 
 Criterios de aceptación:
 * El usuario supervisor puede enviar una solicitud de vinculación (con un código único, vía email, etc).
@@ -130,12 +130,15 @@ Tamaño: MEDIO
 
 Prioridad: ALTA
 
+**[COMPLETADA] 12. Como usuario dependiente, quiero poder confirmar la toma de mi medicación tras una alarma para que quede registrada.**
+
+**[COMPLETADA] 13. Como usuario y supervisor, quiero visualizar un historial y una gráfica de adherencia de los últimos 14 días para comprobar si se está cumpliendo correctamente con la medicación.**
 
 ***
 
 ## Bloque D: Interfaz Visual Básica, Perfiles y Alertas
 
-**12. Como usuario, quiero visualizar una pantalla de inicio clara y estática para entender rápidamente el diseño general y cómo usar la aplicación.**
+**[COMPLETADA] 14. Como usuario, quiero visualizar una pantalla de inicio clara y estática para entender rápidamente el diseño general y cómo usar la aplicación.**
 
 Criterios de aceptación:
 * El panel de inicio debe ser visual y desde él, el usuario puede acceder a todas las partes de la aplicación mediante botones directos.
@@ -145,7 +148,7 @@ Tamaño: PEQUEÑO
 
 Prioridad: MEDIA
 
-**13. Como usuario, quiero registrar mi perfil con datos básicos (nombre, edad, peso y tipo de cuenta) para disponer de un registro propio en el sistema.**
+**[COMPLETADA] 15. Como usuario, quiero registrar mi perfil con datos básicos (nombre, edad, peso y tipo de cuenta) para disponer de un registro propio en el sistema.**
 
 Criterios de aceptación:
 * Al abrir la aplicación por primera vez, el usuario debe poder ingresar sus datos básicos en un formulario.
@@ -156,15 +159,16 @@ Tamaño: PEQUEÑO
 
 Prioridad: MUY ALTA
 
-**14. Como usuario, quiero crear una alarma sencilla especificando la hora y una descripción para definir mis primeros recordatorios diarios.**
+**[COMPLETADA] 16. Como usuario, quiero crear una alarma sencilla especificando la hora y una descripción para definir mis primeros recordatorios diarios.**
 
+**[COMPLETADA] 17. Como usuario, quiero iniciar sesión de forma segura utilizando una contraseña para asegurar que mi perfil y mis datos médicos son privados y no se cruzan con los de otros pacientes.**
 
 ## Bloque E: Futuras Propuestas
 
-**15. Como usuario, quiero poder exportar mis resúmenes de salud en un documento para presentarlos físicamente en mis consultas médicas.**
+**18. Como usuario, quiero poder exportar mis resúmenes de salud en un documento para presentarlos físicamente en mis consultas médicas.**
 
-**16. Como usuario, quiero recibir logros visuales por cumplir mis hábitos durante varios días seguidos para mantenerme motivado.**
+**19. Como usuario, quiero recibir logros visuales por cumplir mis hábitos durante varios días seguidos para mantenerme motivado.**
 
-**17. Como usuario, quiero recibir correos electrónicos automáticos de aviso cuando se active una alerta de SOS en la cuenta de mi familiar.**
+**20. Como usuario, quiero recibir correos electrónicos automáticos de aviso cuando se active una alerta de SOS en la cuenta de mi familiar.**
 
-**18. Como usuario supervisor, quiero recibir una advertencia de seguridad si mi familiar dependiente pasa mucho tiempo sin interactuar con el sistema.**
+**21. Como usuario supervisor, quiero recibir una advertencia de seguridad si mi familiar dependiente pasa mucho tiempo sin interactuar con el sistema.**
