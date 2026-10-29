@@ -63,13 +63,17 @@ Cumplimiento del criterio INVEST: ??
 
 **[COMPLETADA] 5. Como usuario, quiero que la aplicación guarde toda mi información y configuración para no perder mis datos si el programa se reinicia.**
 
+Descripción: Esta historia de usuario hace referencia a la persistencia de datos, de modo que garantiza que la información del perfil, preferencias y ajustes del usuario se almacenen de forma segura y permanezcan intactos tras un cierre o reinicio de la aplicación.
+
 Criterios de aceptación:
 * Si se cierra la aplicación, no se deben perder los datos.
 * Se debe poder modificar la información personal por si hubiera algún cambio.
 
-Tamaño: MEDIANO
+Tamaño: MEDIANO (La parte compleja es la creación de una base de datos que no cambie aunque la aplicación se cierre)
 
-Prioridad: MUY ALTA
+Prioridad: MUY ALTA (Es fundamental para que un usuario pueda utilizar la aplicación, pues en caso contrario, no se guardarían los datos personales y, además, se perdería información crucial)
+
+Cumplimiento del criterio INVEST: ??
 
 **[COMPLETADA] 6. Como usuario, quiero que el sistema mande una alerta a la hora programada de la alarma para que me avise en el momento exacto.**
 
