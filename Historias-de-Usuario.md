@@ -15,6 +15,9 @@ Prioridad: MUY ALTA (Ya que se trata de una aplicación de salud, es vital que t
 
 Cumplimiento del Criterio INVEST: ??
 
+***
+
+
 **[COMPLETADA] 2. Como usuario supervisor, quiero ver un panel interactivo que se actualice en tiempo real para conocer el estado de las alertas de mi familiar al instante.**
 
 Descripción: Esta historia de usuario contempla la función de usuario supervisor que recibe una señal en caso de que su familiar pulse el botón SOS para poder socorrer a dicha persona.
@@ -29,6 +32,8 @@ Prioridad: MUY ALTA (La historia de usuario anterior no tiene sentido sin esta s
 
 Cumplimiento del Criterio INVEST: ??
 
+***
+
 **[COMPLETADA] 3. Como usuario, quiero recibir una confirmación cuando mi señal SOS haya sido enviada correctamente para saber que mi petición de ayuda ha sido recibida.**
 
 Descripción: Esta historia de usuario contempla la verificación de que el aviso de emergencia de un usuario ha sido enviado correctamente, asegurando de forma clara e inmediata que se ha procesado con éxito.
@@ -42,6 +47,8 @@ Tamaño: PEQUEÑO (Su complejidad es reducida, ya que se limita a mostrar un men
 Prioridad: ALTA (Esta historia de usuario es importante pues proporciona certeza e información al usuario en un momento de crisis es fundamental para confirmar que la ayuda está en camino y evitar que vuelva a accionar el botón por incertidumbre)
 
 Cumplimiento del Criterio INVEST: ??
+
+***
 
 **[COMPLETADA] 4. Como usuario supervisor, quiero poder marcar una alerta como atendida para indicar que ya he gestionado la situación.**
 
@@ -75,6 +82,8 @@ Prioridad: MUY ALTA (Es fundamental para que un usuario pueda utilizar la aplica
 
 Cumplimiento del criterio INVEST: ??
 
+***
+
 **[COMPLETADA] 6. Como usuario, quiero que el sistema mande una alerta a la hora programada de la alarma para que me avise en el momento exacto.**
 
 Criterios de aceptación:
@@ -85,6 +94,8 @@ Tamaño: GRANDE
 
 Prioridad: MEDIA
 
+***
+
 **[COMPLETADA] 7. Como usuario, quiero poder activar y desactivar mis alarmas para decidir cuándo quiero recibir sus avisos.**
 
 Criterios de aceptación:
@@ -94,6 +105,8 @@ Criterios de aceptación:
 Tamaño: MEDIO
 
 Prioridad: MEDIA
+
+***
 
 **[COMPLETADA] 8. Como usuario, quiero poder consultar mis alarmas programadas para saber qué avisos tengo pendientes y a qué hora se producirán.**
 
