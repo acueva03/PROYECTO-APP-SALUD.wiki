@@ -1,8 +1,10 @@
+En este apartado de la Wiki, se recogen las historias de usuario de nuestro proyecto. Cada historia de usuario cuenta con una descripción que justifica que sigue el criterio INVEST, los criterios de aceptación, el tamaño y la prioridad.
+
 ##  Bloque A: Sistema de Alertas y Conexión en Tiempo Real (Enfoque Sprint 1)
 
 **[COMPLETADA] 1. Como usuario, en una situación de emergencia quiero pulsar un botón SOS en la página web para enviar una señal de auxilio inmediata al sistema.**
 
-Descripción: Esta historia de usuario hace referencia a la función principal de auxilio de nuestra aplicación, de modo que una persona en riesgo pueda solicitar ayuda inmediata gracias a un botón SOS accesible en todo momento. 
+Descripción: Esta historia de usuario hace referencia a la función principal de auxilio de nuestra aplicación, de modo que una persona en riesgo pueda solicitar ayuda inmediata gracias a un botón SOS accesible en todo momento. Se desarrolla de manera independiente al resto de funcionalidades de la aplicación. Es estimable puesto que se puede verificar que la alerta se transmitan después de la cuenta atrás.
 
 Criterios de aceptación:
 * El botón SOS debe ser visible, de un color llamativo y accesible siempre. 
@@ -13,14 +15,12 @@ Tamaño: MEDIANO (Su mayor complejidad reside en el envío de la señal al backe
 
 Prioridad: MUY ALTA (Ya que se trata de una aplicación de salud, es vital que tenga un sistema de llamada de emergencia por si se diera una situación en la que el usuario necesita auxilio)
 
-Cumplimiento del Criterio INVEST: ??
-
 ***
 
 
 **[COMPLETADA] 2. Como usuario supervisor, quiero ver un panel interactivo que se actualice en tiempo real para conocer el estado de las alertas de mi familiar al instante.**
 
-Descripción: Esta historia de usuario contempla la función de usuario supervisor que recibe una señal en caso de que su familiar pulse el botón SOS para poder socorrer a dicha persona.
+Descripción: Esta historia contempla el desarrollo del monitoreo activo del supervisor como un módulo autónomo, donde la apariencia visual y la tecnología en tiempo real se pueden consensuar según las necesidades del equipo. Aporta el beneficio clave de permitir una intervención inmediata ante emergencias, con notificaciones e indicadores sonoros y permite comprobar su funcionamiento simulando el envío de señales.
 
 Criterios de aceptación:
 * El usuario supervisor debe recibir una notificación si algún familiar manda alguna alerta. 
@@ -30,13 +30,11 @@ Tamaño: MEDIANO (La utilización de la hora y fecha en tiempo real son aspectos
 
 Prioridad: MUY ALTA (La historia de usuario anterior no tiene sentido sin esta segunda historia de usuario, puesto que de nada sirve mandar una alerta de emergencia si nadie la recibe. Por lo tanto, es vital su implementación)
 
-Cumplimiento del Criterio INVEST: ??
-
 ***
 
 **[COMPLETADA] 3. Como usuario, quiero recibir una confirmación cuando mi señal SOS haya sido enviada correctamente para saber que mi petición de ayuda ha sido recibida.**
 
-Descripción: Esta historia de usuario contempla la verificación de que el aviso de emergencia de un usuario ha sido enviado correctamente, asegurando de forma clara e inmediata que se ha procesado con éxito.
+Descripción: Esta historia define la respuesta del sistema tras activar el auxilio, permitiendo adaptar la forma gráfica en que se muestra el mensaje en pantalla. Aporta tranquilidad inmediata en momentos de crisis sin interferir con otros componentes de la aplicación y, además, se valida directamente forzando respuestas de éxito o error desde el servidor.
 
 Criterios de aceptación:
 * La aplicación debe mandar una notificación si la alerta ha sido enviada correctamente o no. 
@@ -46,13 +44,13 @@ Tamaño: PEQUEÑO (Su complejidad es reducida, ya que se limita a mostrar un men
 
 Prioridad: ALTA (Esta historia de usuario es importante pues proporciona certeza e información al usuario en un momento de crisis es fundamental para confirmar que la ayuda está en camino y evitar que vuelva a accionar el botón por incertidumbre)
 
-Cumplimiento del Criterio INVEST: ??
-
 ***
 
 **[COMPLETADA] 4. Como usuario supervisor, quiero poder marcar una alerta como atendida para indicar que ya he gestionado la situación.**
 
 Descripción: Esta historia de usuario contempla la gestión y resolución de emergencias por parte del supervisor, de manera que pueda cambiar el estado de una alerta a "Atendida" en caso de que la situación ya se haya arreglado.
+
+Esta historia gestiona el cambio de estado de las alertas de forma independiente. Evita el trabajo duplicado y genera un historial claro, limitando su complejidad a la actualización de un registro y su marca de tiempo, lo cual se verifica comprobando la actualización instantánea en la pantalla y en la base de datos.
 
 Criterios de aceptación:
 * El supervisor debe ver una opción de "Marcar como atendida" y que el estado de la alerta pase inmediatamente a ser "Atendida". 
@@ -62,15 +60,13 @@ Tamaño: PEQUEÑO (Solo requiere modificar el estado de la alerta en el sistema 
 
 Prioridad: ALTA (Se trata de una medida vital para coordinar la gestión de emergencias por parte del usuario supervisor, evitando así la duplicidad de trabajo entre supervisores y manteneniendo un historial organizado)
 
-Cumplimiento del criterio INVEST: ??
-
 ***
 
 ## Bloque B: Motor de Tiempo y Persistencia de Datos
 
 **[COMPLETADA] 5. Como usuario, quiero que la aplicación guarde toda mi información y configuración para no perder mis datos si el programa se reinicia.**
 
-Descripción: Esta historia de usuario hace referencia a la persistencia de datos, de modo que garantiza que la información del perfil, preferencias y ajustes del usuario se almacenen de forma segura y permanezcan intactos tras un cierre o reinicio de la aplicación.
+Descripción: Esta historia aborda el almacenamiento seguro del perfil y preferencias sin acoplarse a la parte visual de la interfaz. Evita que el usuario tenga que reintroducir sus datos constantemente. Asimismo, se puede probar modificando información, cerrando la app y verificando su recuperación.
 
 Criterios de aceptación:
 * Si se cierra la aplicación, no se deben perder los datos.
@@ -80,13 +76,11 @@ Tamaño: MEDIANO (La parte compleja es la creación de una base de datos que no 
 
 Prioridad: MUY ALTA (Es fundamental para que un usuario pueda utilizar la aplicación, pues en caso contrario, no se guardarían los datos personales y, además, se perdería información crucial)
 
-Cumplimiento del criterio INVEST: ??
-
 ***
 
 **[COMPLETADA] 6. Como usuario, quiero que el sistema mande una alerta a la hora programada de la alarma para que me avise en el momento exacto.**
 
-Descripción: Esta historia de usuario trata la gestión y emisión de alertas temporizadas, asegurando que el usuario sea avisado.
+Descripción: Esta historia establece un mecanismo de tiempo que actúa en segundo plano para asegurar el cumplimiento de rutinas médicas o avisos importantes. Aporta un valor práctico diario mediante una lógica centrada en la activación del reloj del dispositivo, de manera que se puede verificar su correcto disparo programando un aviso a una hora concreta.
 
 Criterios de aceptación:
 * La alarma debería debería sonar aunque la aplicación estuviera cerrada, deberá solicitar permisos al dispositivo .
@@ -96,13 +90,11 @@ Tamaño: GRANDE (Lo más complicado es la gestión del reloj del sistema y la ac
 
 Prioridad: MEDIA (Se trata de una funcionalidad importante, pues recuerda a los usuarios acciones vitales como la ingesta de medicamentos, citas médicas, ect. No obstante, no es la funcionalidad más importante)
 
-Cumplimiento del criterio INVEST: ?? 
-
 ***
 
 **[COMPLETADA] 7. Como usuario, quiero poder activar y desactivar mis alarmas para decidir cuándo quiero recibir sus avisos.**
 
-Descripción: Esta historia de usuario contempla la gestión del estado de las alarmas, permitiendo al usuario controlar de forma flexible cuáles se activan o pausan según sus necesidades temporales, de forma que los cambios persistan en el tiempo.
+Descripción: Esta historia controla el estado de las alarmas de manera aislada respecto al resto de funciones de la app. Aporta al usuario la flexibilidad de pausar recordatorios sin perder la configuración previa. Además, se comprueba cambiando una alarma y reabriendo el programa.
 
 Criterios de aceptación:
 * Cada alarma tiene un interruptor que indica si está activa o inactiva.
@@ -112,13 +104,11 @@ Tamaño: MEDIO (La parte más compleja es la actualización y conservación de l
 
 Prioridad: MEDIA (Aporta flexibilidad y comodidad al usuario)
 
-Cumplimiento del criterio INVEST: ?? 
-
 ***
 
 **[COMPLETADA] 8. Como usuario, quiero poder consultar mis alarmas programadas para saber qué avisos tengo pendientes y a qué hora se producirán.**
 
-Descripción: Esta historia de usuario se refiere a la visualización de alarmas ya programadas de manera que se puedan organizar las alarmas ya presentes con posibles nuevas alarmas.
+Descripción: Esta historia implementa una pantalla de consulta independiente. Permite al usuario revisar sus avisos programados para evitar duplicidades y mantener el control de sus horarios, basándose en una lectura de los datos guardados y cuya verificación consiste en comprobar que el listado se despliegue correctamente en la interfaz.
 
 Criterios de aceptación:
 * La aplicación tiene un apartado de alarmas en la que aparece un listado de las alarmas del usuario.
@@ -127,8 +117,6 @@ Criterios de aceptación:
 Tamaño: PEQUEÑO (Solo se tiene que mostrar en la interfaz las alarmas ya guardadas de cada usuario en la base de datos)
 
 Prioridad: MEDIA (Aporta cierta organización para revisar los avisos pendientes y no duplicar ciertas alarmas)
-
-Cumplimiento del criterio INVEST: ?? 
 
 ***
 
