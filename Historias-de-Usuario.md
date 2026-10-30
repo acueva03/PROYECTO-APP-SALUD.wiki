@@ -86,38 +86,49 @@ Cumplimiento del criterio INVEST: ??
 
 **[COMPLETADA] 6. Como usuario, quiero que el sistema mande una alerta a la hora programada de la alarma para que me avise en el momento exacto.**
 
+Descripción: Esta historia de usuario trata la gestión y emisión de alertas temporizadas, asegurando que el usuario sea avisado.
+
 Criterios de aceptación:
 * La alarma debería debería sonar aunque la aplicación estuviera cerrada, deberá solicitar permisos al dispositivo .
 * Debe ser una alarma vistosa y sonora.
 
-Tamaño: GRANDE
+Tamaño: GRANDE (Lo más complicado es la gestión del reloj del sistema y la activación de notificaciones/sonidos a la hora precisa)
 
-Prioridad: MEDIA
+Prioridad: MEDIA (Se trata de una funcionalidad importante, pues recuerda a los usuarios acciones vitales como la ingesta de medicamentos, citas médicas, ect. No obstante, no es la funcionalidad más importante)
+
+Cumplimiento del criterio INVEST: ?? 
 
 ***
 
 **[COMPLETADA] 7. Como usuario, quiero poder activar y desactivar mis alarmas para decidir cuándo quiero recibir sus avisos.**
 
+Descripción: Esta historia de usuario contempla la gestión del estado de las alarmas, permitiendo al usuario controlar de forma flexible cuáles se activan o pausan según sus necesidades temporales, de forma que los cambios persistan en el tiempo.
+
 Criterios de aceptación:
 * Cada alarma tiene un interruptor que indica si está activa o inactiva.
 * El estado de la alarma se mantiene aunque se cierre la aplicación.
 
-Tamaño: MEDIO
+Tamaño: MEDIO (La parte más compleja es la actualización y conservación de la información de manera que se garantice que las alarmas no cambian aunque se cierre la aplicación)
 
-Prioridad: MEDIA
+Prioridad: MEDIA (Aporta flexibilidad y comodidad al usuario)
+
+Cumplimiento del criterio INVEST: ?? 
 
 ***
 
 **[COMPLETADA] 8. Como usuario, quiero poder consultar mis alarmas programadas para saber qué avisos tengo pendientes y a qué hora se producirán.**
 
+Descripción: Esta historia de usuario se refiere a la visualización de alarmas ya programadas de manera que se puedan organizar las alarmas ya presentes con posibles nuevas alarmas.
+
 Criterios de aceptación:
 * La aplicación tiene un apartado de alarmas en la que aparece un listado de las alarmas del usuario.
 * En ese apartado, también se debe poder activar/desactivar las alarmas como se indica en la historia de usuario anterior.
 
-Tamaño: MEDIO
+Tamaño: PEQUEÑO (Solo se tiene que mostrar en la interfaz las alarmas ya guardadas de cada usuario en la base de datos)
 
-Prioridad: MEDIA
+Prioridad: MEDIA (Aporta cierta organización para revisar los avisos pendientes y no duplicar ciertas alarmas)
 
+Cumplimiento del criterio INVEST: ?? 
 
 ***
 
