@@ -135,6 +135,21 @@ Prioridad: MEDIA
 
 **[COMPLETADA] 10. Como usuario, quiero configurar alertas que se repitan solas (como recordar beber agua cada 2 horas) para recibir avisos periódicos.**
 
+Descripción: Esta historia de usuario tiene como objetivo facilitar que el usuario mantenga sus rutinas sin tener que crear constantemente nuevos recordatorios. Se trata de una funcionalidad independiente que aporta un valor claro y cuyo funcionamiento puede delimitarse mediante la configuración de un intervalo de repetición. Además, permite cierta flexibilidad, ya que el usuario puede elegir la frecuencia de los avisos, y su correcto funcionamiento puede comprobarse fácilmente verificando que las notificaciones se generan en los momentos establecidos.
+
+Criterios de aceptación:
+
+* El usuario debe poder crear una alerta indicando su descripción y el intervalo de tiempo con el que desea que se repita.
+
+* La aplicación debe generar automáticamente un aviso cada vez que se cumpla el intervalo configurado.
+
+* El usuario debe poder consultar las alertas periódicas que ha creado.
+
+* El usuario debe poder activar y desactivar estas alertas para controlar cuándo desea recibir los avisos.
+
+Tamaño: MEDIANO (Aunque crear una alerta es relativamente sencillo, su repetición automática requiere gestionar intervalos de tiempo y controlar que los avisos se generen correctamente mientras la alerta esté activa).
+
+Prioridad: ALTA (Esta funcionalidad permite establecer rutinas y mantener hábitos saludables de forma constante, evitando que el usuario tenga que recordar manualmente cuándo debe realizar cada actividad).
 
 **[COMPLETADA] 11. Como usuario supervisor, quiero vincular mi cuenta a la de un familiar dependiente para establecer un seguimiento constante de sus rutinas.**
 
