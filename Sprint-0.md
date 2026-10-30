@@ -73,7 +73,28 @@
   * Se establecieron las columnas de estado (In Progress, In Review y Done) para supervisar el avance continuo durante las reuniones diarias (Daily Scrum).
 
 ## 3. Retrospectiva
-Tras este sprint 0, hemos tenido que modificar tanto la planificación del proyecto, que estaba basada en lenguajes que presentarían mas dificultades y también ciertas historias de usuario puesto que no eran cuantificables y no se podía medir correctamente si se habían completado correctamente o no. Además, vamos a reorganizar las tareas para seguir el método SCRUM. Para evitar que ninguno se especialice en partes concretas del proyecto.
+Durante el Sprint 0 comenzamos a organizar el trabajo del equipo siguiendo las bases del método SCRUM. En un primer momento, repartimos las tareas entre los integrantes, asignando a cada uno responsabilidades diferentes en función de lo que había que preparar. Esto nos permitió avanzar de forma ordenada en Github y la planificación de las historias de usuario.
+
+Sin embargo, al finalizar esta primera etapa, nos dimos cuenta de que esta forma de organizarnos podía provocar que cada integrante solo entendiese la parte del proyecto en la que había trabajado. Además, algunas de las historias de usuario iniciales eran demasiado generales y no permitían comprobar de forma objetiva si se habían completado correctamente.
+
+En general, el Sprint 0 nos ha servido para establecer las bases del proyecto y, sobre todo, para identificar algunos aspectos de nuestra organización que debíamos mejorar. De cara al siguiente sprint, intentaremos fomentar una participación más compartida, mejorar la comunicación entre los integrantes y organizar las tareas de manera que todos podamos conocer y revisar las distintas partes del proyecto.
 
 ## 4. Review
-De momento, en este sprint no hemos llegado a crear nada de cara al proyecto, este es otro aspecto a mejorar a futuro. En el siguiente sprint desarrollaremos la interfaz principal inicial de la aplicación y algunas de las funciones básicas.
+Hemos decidido dividir el review entre las cosas que hemos hecho correctamente y aquellas que habría que mejorar:
+
+**Qué ha ido bien**
+
+Durante este Sprint 0 conseguimos establecer una buena base de organización para comenzar el desarrollo del proyecto. En primer lugar, definimos los roles y las responsabilidades de los integrantes del equipo, lo que nos permitió tener más claro quién debía encargarse de cada aspecto de la planificación. También creamos el repositorio central en GitHub y configuramos el tablero de GitHub Projects, herramientas que nos facilitarán el trabajo durante los siguientes sprints.
+
+Por otro lado, conseguimos redactar y organizar las primeras historias de usuario en diferentes bloques. Esto nos permitió tener una visión general de los aspectos que queremos desarrollar y establecer el orden de prioridades. Además, desde el principio intentamos mantener una comunicación constante entre los integrantes para compartir ideas, resolver dudas y tomar decisiones conjuntamente.
+
+**Qué hay que mejorar**
+
+Aunque conseguimos completar las tareas de planificación, nos dimos cuenta de que nuestra organización todavía tenia cosas que mejorar. En primer lugar, al repartir las tareas de forma demasiado individual, cada integrante podía acabar especializándose en una parte concreta del proyecto, dificultando que todos entendiésemos el funcionamiento de la aplicación. Por ello, en los siguientes sprints intentaremos trabajar de una forma más colaborativa, revisando el trabajo de los demás y participando en diferentes partes del desarrollo.
+
+Además, algunas de las historias de usuario que redactamos inicialmente eran demasiado generales y no tenían criterios suficientemente claros para determinar cuándo podían considerarse terminadas. Por tanto, deberemos concretarlas mejor y establecer objetivos que sean medibles y verificables. 
+
+**Objetivos para el siguiente sprint:**
+* Aplicar de forma más efectiva la metodología Scrum, fomentando la colaboración y la participación de todos los integrantes.
+* Mejorar la definición de las historias de usuario, estableciendo objetivos más concretos y medibles.
+* Comenzar a desarrollar una primera versión funcional de la aplicación, utilizando las herramientas y la organización realizadas durante este sprint.
