@@ -1,6 +1,6 @@
 En este apartado de la Wiki, se recogen las historias de usuario de nuestro proyecto. Cada historia de usuario cuenta con una descripción que justifica que sigue el criterio INVEST, los criterios de aceptación, el tamaño y la prioridad.
 
-##  Bloque A: Sistema de Alertas y Conexión en Tiempo Real (Enfoque Sprint 1)
+##  Bloque A: Sistema de Alertas y Conexión en Tiempo Real
 
 **[COMPLETADA] 1. Como usuario, en una situación de emergencia quiero pulsar un botón SOS en la página web para enviar una señal de auxilio inmediata al sistema.**
 
