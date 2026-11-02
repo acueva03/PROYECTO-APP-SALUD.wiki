@@ -41,7 +41,7 @@ A continuación, se documentan las 6 pruebas unitarias implementadas en `backend
     *   Si un "supervisor" intenta ejecutar un POST a `/api/sos`, la API le deniega la acción devolviendo un HTTP `400 Bad Request`.
 
 ### 2.5. `test_registro_peso_limites` (Validación de Métricas)
-*   **Objetivo:** Comprobar la robustez del endpoint de registro de peso, asegurando que los datos médicos guardados sean realistas.
+*   **Objetivo:** Comprobar la robustez del registro de peso, asegurando que los datos médicos guardados sean realistas.
 *   **Justificación como prueba unitaria:** Aplica pruebas de validación de límites de caja blanca sobre la conversión de tipos (strings a floats) y rangos matemáticos (20 kg - 300 kg).
 *   **Salida Esperada (Éxito):** Registrar un peso normal (ej. 65 kg) en la fecha actual devuelve un `201 Created`.
 *   **Salida Alternativa (Fallo forzado):** Introducir un peso irreal (ej. 10 kg) o asignar el registro a una fecha del futuro devuelve un `400 Bad Request`.
