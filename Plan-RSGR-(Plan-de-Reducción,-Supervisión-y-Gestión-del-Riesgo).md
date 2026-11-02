@@ -85,6 +85,51 @@ Extrayendo los datos de la Matriz SQAS-SEI de la Fase 1, los 5 riesgos más inmi
 * **3.11.1 Reducción:** Todo guardado de alarmas exigirá una confirmación estricta de `db.session.commit()` antes de devolver un mensaje de éxito al frontend.
 * **3.11.2 Supervisión:** En las pruebas locales, se reiniciará intencionadamente el servidor para verificar que las alarmas programadas se recuperan al volver a iniciar la aplicación.
 * **3.11.3 Gestión:** Si un fallo de persistencia ocurre en vivo, la interfaz indicará un error advirtiendo al usuario que su alarma no se guardó y debe volver a configurarla.
+
+### Riesgo 3.12: Alarmas que solo suenan con la pestaña abierta
+* **3.12.1 Reducción:** Se mostrará junto al botón de sonido un aviso fijo: «Mantén esta pantalla abierta y con el volumen subido». Se usará la *Screen Wake Lock API* (`navigator.wakeLock.request('screen')`) para que el móvil no apague la pantalla mientras la página esté visible, y se volverá a pedir al recuperar la visibilidad (`visibilitychange`). Al volver a primer plano, `comprobarAlarmas()` ya marca las alarmas atrasadas como «perdida».
+* **3.12.2 Supervisión:** Pruebas en un móvil real: bloquear la pantalla, minimizar el navegador y cambiar de aplicación con una alarma programada a los 2 minutos. Se anotará si suena, cuándo, y qué ve el paciente al volver.
+* **3.12.3 Gestión:** Como una alarma que nunca sonó no crea `RegistroToma`, el servidor no la ve. Se añadirá una consulta que detecte alarmas activas cuya hora pasó hace más de 15 minutos sin `ultima_vez_sono`, y el panel del supervisor las mostrará como «sin confirmar» para que pueda llamar al paciente.
+
+### Riesgo 3.13: Reloj del dispositivo y fechas de alarmas repetitivas
+* **3.13.1 Reducción:** El servidor dejará de fiarse por completo de la fecha del navegador: en `alarma_sonada` rechazará una `fecha_local` que difiera más de un día de su propia fecha. Se fijará la zona horaria del servidor (`zoneinfo`, Europe/Madrid) en lugar de depender del sistema. El paciente verá en pantalla la fecha y hora de su dispositivo.
+* **3.13.2 Supervisión:** Se añadirán tests en `test_app.py` para `siguiente_fecha()` y `primera_fecha_valida()` con cambio de día, fin de semana, alarma de domingo a lunes y el cambio de hora de octubre. También se probará cambiando manualmente la hora del móvil.
+* **3.13.3 Gestión:** Si la hora del navegador y la del servidor (cabecera `Date` de la respuesta) difieren más de 5 minutos, aparecerá un banner «La hora de tu móvil no coincide, revisa fecha y hora» y se avisará al supervisor.
+
+### Riesgo 3.14: Borrado accidental de una alarma de medicación
+* **3.14.1 Reducción:** El `confirm()` del navegador se sustituirá por un diálogo propio con botones grandes y el nombre y la dosis en el texto («Vas a eliminar la alarma de Paracetamol 500 mg»). Para alarmas con dosis, «Desactivar» será la acción destacada y «Eliminar» quedará en segundo plano. En el servidor se pasará a **borrado lógico** (columna `eliminada`), de modo que se pueda recuperar. La columna se añadirá en `models.py` y en `actualizar_columnas()` en el mismo cambio (ver 3.19).
+* **3.14.2 Supervisión:** Prueba con usuarios de la tercera edad (ligada al riesgo 3.10) pidiéndoles eliminar y recuperar una alarma. Un test comprobará que un usuario no puede borrar la alarma de otro (debe dar 403).
+* **3.14.3 Gestión:** Cuando el paciente elimine una alarma de medicación, el supervisor verá en su panel «Alarma X eliminada por el paciente» y podrá restaurarla desde la papelera.
+
+### Riesgo 3.15: Secretos y credenciales débiles en el código
+* **3.15.1 Reducción:** `SECRET_KEY` se leerá de una variable de entorno (`os.environ`) y el fichero `.env` irá en `.gitignore`. Se activarán `SESSION_COOKIE_SAMESITE = 'Lax'` y, en producción, `SESSION_COOKIE_SECURE`. El login limitará los intentos (por ejemplo, 5 fallos y espera de 1 minuto). La contraseña `1234` quedará documentada como solo para pruebas y se cambiará antes de cualquier despliegue.
+* **3.15.2 Supervisión:** Antes de cada *merge* se buscará con `git grep -i "secret\|password"` que no quede ninguna clave en el código, y un segundo miembro revisará el cambio (igual que en 3.5.2). Se probará que tras 5 fallos el login se bloquea.
+* **3.15.3 Gestión:** Si se sospecha que la clave se ha filtrado, se cambia: eso invalida todas las sesiones abiertas. Después se renuevan las contraseñas y se limpia el historial de Git.
+
+### Riesgo 3.16: Confirmación en bloque de tomas
+* **3.16.1 Reducción:** Cada aviso tendrá sus propios botones «Ya lo hice» y «Posponer», en una lista, en lugar de una sola frase unida con « · ». El aviso mostrará también la dosis, que ya se guarda en la alarma.
+* **3.16.2 Supervisión:** Prueba con dos alarmas a la misma hora: al confirmar una, la otra debe seguir `PENDIENTE` en la BD y en el panel del supervisor. Test sobre `/api/tomas/<id>/confirmar`.
+* **3.16.3 Gestión:** Tras confirmar habrá un botón «Deshacer» durante un minuto que devuelve la toma a `PENDIENTE`. El supervisor ya ve la hora real de confirmación (`confirmada_en`) para detectar confirmaciones sospechosas.
+
+### Riesgo 3.17: Sesión caducada tratada como «sin conexión»
+* **3.17.1 Reducción:** En `conexion.js`, cualquier respuesta 401 mostrará el banner «Tu sesión ha caducado, pulsa para entrar de nuevo» y redirigirá a `/login`, en vez de marcar «Sin conexión con el servidor». En el login se usará `session.permanent = True` con una duración larga (`PERMANENT_SESSION_LIFETIME`, por ejemplo 30 días) para que el paciente no tenga que entrar cada día.
+* **3.17.2 Supervisión:** Pruebas borrando la cookie de sesión y reiniciando el servidor con otra clave, comprobando que aparece el mensaje correcto y no el de conexión.
+* **3.17.3 Gestión:** Al volver a entrar, `cargarTomasPendientes()` ya muestra las tomas pendientes de las últimas 6 horas, y el supervisor ve las de las últimas 24 horas.
+
+### Riesgo 3.18: Errores de JavaScript ocultos por catch genéricos
+* **3.18.1 Reducción:** Ningún `catch` quedará vacío ni genérico: todos harán `console.error(error)` y distinguirán fallo de red (`TypeError` de `fetch` o `AbortError`) de error de código. El cuerpo de cada petición se construirá fuera del `try` de red. Se añadirá `window.addEventListener('error', ...)` con un aviso visible. Además, el botón SOS pasará a su propio archivo (`sos.js`) para que un fallo en las alarmas nunca pueda afectarlo.
+* **3.18.2 Supervisión:** ESLint con la regla `no-undef` en cada cambio (habría detectado `inputTitulo`) y una lista de prueba manual antes de subir: crear alarma (una vez, diaria y por días), eliminarla, y pulsar SOS.
+* **3.18.3 Gestión:** Si falla en uso real, el mensaje debe decir qué ha fallado y el paciente debe poder seguir usando el SOS, que ya no depende del resto de la pantalla.
+
+### Riesgo 3.19: Desajuste entre modelo y base de datos
+* **3.19.1 Reducción:** Regla de equipo: toda columna nueva se añade en `models.py` y en `actualizar_columnas()` **en el mismo commit**. A medio plazo se adoptará *Flask-Migrate* (Alembic), que genera las migraciones a partir de los modelos. Antes de cualquier cambio de esquema se ejecutará `python backup_bd.py` (medida 3.9.1).
+* **3.19.2 Supervisión:** Un test creará una alarma por días (`POST /api/alarmas` con `repeticion: 'dias'`) y comprobará el 201 y que `GET /api/mis-alarmas` devuelve los días. Al arrancar, una función `comprobar_esquema()` comparará las columnas del modelo con las de la BD y avisará por consola de las que falten.
+* **3.19.3 Gestión:** Si un cambio de esquema rompe el arranque, se restaura la última copia con `python backup_bd.py --restaurar` y se revierte el cambio hasta corregirlo.
+
+### Riesgo 3.20: Datos médicos en GitHub
+* **3.20.1 Reducción:** `.gitignore` con `*.db`, `backups/`, `*.antes_de_restaurar` y `.env`. Los datos de prueba se regenerarán con `seed.py`, sin subir la base de datos.
+* **3.20.2 Supervisión:** En cada revisión de código se comprobará `git ls-files | grep -E "\.db|backups"`, que no debe devolver nada. Se valorará un *pre-commit hook* que rechace archivos `.db`.
+* **3.20.3 Gestión:** Si se sube un `.db` con datos reales, se elimina del historial (`git rm --cached` y, si hace falta, `git filter-repo`), se cambian la `SECRET_KEY` y las contraseñas, y se avisa a las personas afectadas.
 ---
 
 ## 4. Planificación Temporal
