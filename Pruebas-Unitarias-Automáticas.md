@@ -7,7 +7,7 @@ Para ello, hemos implementado **Pruebas de Unidad**, que representan la forma m�
 *   Cumplen con propiedades estrictas: son **automáticas, repetibles, independientes, completas y profesionales**.
 *   Evalúan diferentes caminos independientes, el manejo de errores y, muy importante, las **condiciones límite**.
 
-Para ejecutar esta suite, utilizamos el framework estándar `unittest` de Python, que nos permite instanciar un *Test Fixture* (una base de datos SQLite en memoria que se crea y destruye en cada prueba) para asegurar la total independencia de los casos de prueba (*Test Cases*).
+Para ejecutarlas, utilizamos el framework estándar `unittest` de Python, que nos permite instanciar un *Test Fixture* (una base de datos SQLite en memoria que se crea y destruye en cada prueba) para asegurar la total independencia de los casos de prueba (*Test Cases*).
 
 ---
 
