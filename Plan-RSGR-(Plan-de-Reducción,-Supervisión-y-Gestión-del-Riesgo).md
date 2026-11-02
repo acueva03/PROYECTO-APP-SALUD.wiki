@@ -17,6 +17,15 @@ Extrayendo los datos de la Matriz SQAS-SEI de la Fase 1, los 5 riesgos más inmi
 | **3.9** | (R12) Pérdida de datos al reiniciar. | **H** |
 | **3.10** | (R16) Falta de pruebas con usuarios reales. | **H** |
 | **3.11** | (R23) Fallo de persistencia de alarmas. | **H** |
+| **3.12** | (R24) Alarmas que solo suenan con la pestaña abierta. | **IN** |
+| **3.13** | (R28) Reloj del dispositivo y fechas de alarmas repetitivas. | **IN** |
+| **3.14** | (R29) Borrado accidental de una alarma de medicación. | **IN** |
+| **3.15** | (R30) Secretos y credenciales débiles en el código. | **IN** |
+| **3.16** | (R32) Confirmación en bloque de tomas. | **IN** |
+| **3.17** | (R25) Sesión caducada tratada como «sin conexión». | **H** |
+| **3.18** | (R26) Errores de JavaScript ocultos por `catch` genéricos. | **H** |
+| **3.19** | (R27) Desajuste entre modelo y base de datos. | **H** |
+| **3.20** | (R31) Datos médicos en GitHub. | **H** |
 
 ---
 
