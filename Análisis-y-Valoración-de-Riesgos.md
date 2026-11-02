@@ -17,7 +17,7 @@ Se han identificado varios riesgos potenciales a lo largo de todo el ciclo de vi
 |---|---|---|---|---|---|---|
 | **R01** | **Corte de red móvil al emitir SOS.** El `fetch` falla y el servidor no recibe la alerta. | Técnico | IA / e-Health | F | Cat | **IN** |
 | **R02** | **Bloqueo de SQLite.** Concurrencia entre el usuario y el hilo de alarmas. | Técnico | Análisis `app.py` | P | Cri | **IN** |
-| **R03** | **Caída del hilo de alarmas.** Un error detiene la función de las alrmas y no suenan los avisos. | Técnico | Análisis `app.py` | O | Cat | **H** |
+| **R03** | **Fallo del comprobador de alarmas en el navegador (pestaña cerrada o suspendida)**. La alarma no suena a su hora.”. | Técnico | Análisis `app.py` | O | Cat | **H** |
 | **R04** | **Fuga de datos médicos.** No borrar los IDs temporales y que un paciente vea otra ficha. | Técnico | IA / Código | P | Cri | **IN** |
 | **R05** | **Fallo de accesibilidad web.** El CSS del botón SOS se descoloca en móviles antiguos. | Técnico | Problemas UI/UX | O | Ser | **M** |
 | **R06** | **Baja de un miembro clave.** Enfermedad o abandono de un desarrollador. | Proyecto | Boehm Top 10 | O | Ser | **M** |
