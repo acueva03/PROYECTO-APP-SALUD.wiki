@@ -140,11 +140,8 @@ Descripción: Esta historia de usuario tiene como objetivo facilitar que el usua
 Criterios de aceptación:
 
 * El usuario debe poder crear una alerta indicando su descripción y el intervalo de tiempo con el que desea que se repita.
-
 * La aplicación debe generar automáticamente un aviso cada vez que se cumpla el intervalo configurado.
-
 * El usuario debe poder consultar las alertas periódicas que ha creado.
-
 * El usuario debe poder activar y desactivar estas alertas para controlar cuándo desea recibir los avisos.
 
 Tamaño: MEDIANO (Aunque crear una alerta es relativamente sencillo, su repetición automática requiere gestionar intervalos de tiempo y controlar que los avisos se generen correctamente mientras la alerta esté activa).
