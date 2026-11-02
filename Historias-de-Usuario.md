@@ -121,6 +121,8 @@ Prioridad: MEDIA (Aporta cierta organización para revisar los avisos pendientes
 ***
 
 ## Bloque C: Métricas de Salud y Enlaces Familiares
+***
+
 
 **[COMPLETADA] 9. Como usuario, quiero registrar métricas diarias (como mi peso, horas de sueño y estado de ánimo) para generar estadísticas básicas sobre mi evolución.**
 
@@ -135,6 +137,8 @@ Criterios de aceptación:
 Tamaño: MEDIANO (El registro de datos es relativamente sencillo, pero también es necesario almacenarlos correctamente, generar gráficas y configurar las notificaciones recordatorias. Por tanto, requiere trabajar tanto en la interfaz como en la base de datos).
 
 Prioridad: MEDIA (Es una funcionalidad que aporta valor al permitir al usuario conocer su evolución y realizar un seguimiento de su salud. Sin embargo, no es imprescindible para el funcionamiento de las funciones principales de la aplicación, por lo que puede desarrollarse en una fase posterior).
+
+***
 
 **[COMPLETADA] 10. Como usuario, quiero configurar alertas que se repitan solas (como recordar beber agua cada 2 horas) para recibir avisos periódicos.**
 
@@ -151,6 +155,8 @@ Tamaño: MEDIANO (Aunque crear una alerta es relativamente sencillo, su repetici
 
 Prioridad: ALTA (Esta funcionalidad permite establecer rutinas y mantener hábitos saludables de forma constante, evitando que el usuario tenga que recordar manualmente cuándo debe realizar cada actividad).
 
+***
+
 **[COMPLETADA] 11. Como usuario supervisor, quiero vincular mi cuenta a la de un familiar dependiente para establecer un seguimiento constante de sus rutinas.**
 
 Descripción: Esta historia de usuario permite establecer una conexión entre el supervisor y su familiar dependiente, algo fundamental para el funcionamiento de las características de seguimiento de la aplicación. Tiene un objetivo concreto y aporta valor a ambos usuarios, respetando la privacidad del dependiente mediante su autorización. Además, puede dividirse en tareas sencillas, como generar una solicitud, aceptarla o rechazarla y guardar la vinculación, por lo que su desarrollo y comprobación son asumibles.
@@ -164,6 +170,8 @@ Criterios de aceptación:
 Tamaño: MEDIANO (Es necesario generar y validar códigos únicos, gestionar las solicitudes y almacenar correctamente las relaciones entre las cuentas en la base de datos. Aunque requiere conectar varias partes de la aplicación, su complejidad es asumible).
 
 Prioridad: ALTA (Es una funcionalidad fundamental para el propósito de la aplicación, ya que permite conectar las cuentas de los familiares y hace posible que el supervisor reciba alertas y realice un seguimiento del dependiente. Sin esta vinculación, muchas de las funciones del supervisor no tendrían utilidad).
+
+***
 
 **[COMPLETADA] 12. Como usuario dependiente, quiero poder confirmar la toma de mi medicación tras una alarma para que quede registrada.**
 
@@ -182,6 +190,8 @@ Prioridad: MUY ALTA (Es una funcionalidad fundamental para controlar el cumplimi
 
 **13. Como usuario supervisor, quiero visualizar un historial y una gráfica de adherencia de los últimos 14 días para comprobar si se está cumpliendo correctamente con la medicación.**
 
+***
+
 Descripción: Esta historia de usuario busca facilitar al supervisor el seguimiento del tratamiento médico de su familiar mediante información clara y organizada. Su alcance está definido al limitar la consulta a los últimos 14 días, lo que permite estimar el trabajo necesario y dividirlo en tareas concretas, como recuperar los registros, calcular los porcentajes y generar la gráfica. Además, aporta un valor directo al supervisor, ya que podrá identificar posibles problemas de adherencia, y su resultado será verificable comparando la información representada con los registros almacenados. Esta historia depende de que previamente se hayan implementado las confirmaciones de medicación, por lo que ambas funcionalidades deberán coordinarse.
 
 Criterios de aceptación:
@@ -197,6 +207,7 @@ Prioridad: ALTA (Esta funcionalidad permite al supervisor realizar un seguimient
 ***
 
 ## Bloque D: Interfaz Visual Básica, Perfiles y Alertas
+***
 
 **[COMPLETADA] 14. Como usuario, quiero visualizar una pantalla de inicio clara y estática para entender rápidamente el diseño general y cómo usar la aplicación.**
 
@@ -211,7 +222,7 @@ Tamaño: PEQUEÑO (La pantalla de inicio consiste principalmente en organizar vi
 
 Prioridad: MEDIA (Es importante para facilitar la navegación y mejorar la experiencia del usuario, pero no es imprescindible para el funcionamiento de las características principales, como el envío de alertas SOS o la gestión de alarmas).
 
----
+***
 
 **[COMPLETADA] 15. Como usuario, quiero registrar mi perfil con datos básicos (nombre, edad, peso y tipo de cuenta) para disponer de un registro propio en el sistema.**
 
@@ -226,7 +237,7 @@ Tamaño: PEQUEÑO (El registro de un perfil requiere un formulario sencillo y el
 
 Prioridad: MUY ALTA (Es una funcionalidad esencial para identificar a cada usuario y personalizar la aplicación según su tipo de cuenta. Además, constituye la base para otras funcionalidades, como la creación de alarmas, el registro de métricas y la vinculación entre supervisores y dependientes).
 
----
+***
 
 **[COMPLETADA] 16. Como usuario, quiero crear una alarma sencilla especificando la hora y una descripción para definir mis primeros recordatorios diarios.**
 
@@ -241,7 +252,7 @@ Tamaño: PEQUEÑO (Se trata de una funcionalidad relativamente sencilla, ya que 
 
 Prioridad: MUY ALTA (La creación de alarmas constituye una de las funciones principales de la aplicación, ya que permite al usuario organizar sus actividades y establecer recordatorios personalizados. También sirve como base para funcionalidades posteriores, como las alarmas de medicación y los avisos periódicos).
 
----
+***
 
 **[COMPLETADA] 17. Como usuario, quiero iniciar sesión de forma segura utilizando una contraseña para asegurar que mi perfil y mis datos médicos son privados y no se cruzan con los de otros pacientes.**
 
