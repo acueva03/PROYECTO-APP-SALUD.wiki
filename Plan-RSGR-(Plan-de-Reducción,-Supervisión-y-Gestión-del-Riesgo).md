@@ -61,10 +61,10 @@ Extrayendo los datos de la Matriz SQAS-SEI de la Fase 1, los 5 riesgos más inmi
 * **3.6.2 Supervisión:** Evaluación rápida diaria para comprobar si alguien se ha atascado más de 24h en una misma tarea.
 * **3.6.3 Gestión:** Si no llegamos a la fecha de entrega, cortaremos el desarrollo de nuevas funciones y presentaremos al profesor una versión estable con las funciones críticas garantizadas.
 
-### Riesgo 3.7: Caída del hilo de alarmas
-* **3.7.1 Reducción:** Se envolverá el contenido del bucle `while True` en `app.py` dentro de un bloque `try-except` global para asegurar que el fallo en una alarma no destruya todo el proceso en segundo plano.
-* **3.7.2 Supervisión:** Se implementará una ruta interna oculta (`/api/health`) para que el sistema compruebe periódicamente si el subproceso sigue activo.
-* **3.7.3 Gestión:** Si el hilo se cae, el servidor registrará un error crítico y reiniciará automáticamente el proceso en la siguiente petición que reciba de cualquier cliente.
+### Riesgo 3.7: Fallo del sistema de comprobación de alarmas
+* **3.7.1 Reducción:** Las alarmas se comprueban en el navegador del paciente (`comprobarAlarmas` en `conexion.js`, cada segundo), sin depender de un proceso en segundo plano del servidor. Si el aviso no llega al servidor, `registrarSonada` reintenta hasta 10 veces.
+* **3.7.2 Supervisión:** El panel del supervisor muestra los recordatorios sin confirmar y los marca en rojo cuando llevan 15 minutos o más. Además, el equipo prueba las alarmas en cada Sprint.
+* **3.7.3 Gestión:** Si la alarma no sonó (por ejemplo, la página estaba cerrada), al volver a abrirla `cargarTomasPendientes` recupera las tomas pendientes de las últimas 6 horas y las muestra como "perdida: era el…".
 
 ### Riesgo 3.8: Cierre accidental del panel del supervisor
 * **3.8.1 Reducción:** Se programará un evento JavaScript (`window.onbeforeunload`) en la vista del supervisor que lance un diálogo de confirmación ("¿Seguro que quieres abandonar la página?") antes de permitir el cierre de la pestaña.
