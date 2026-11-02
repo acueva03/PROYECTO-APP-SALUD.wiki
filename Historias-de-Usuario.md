@@ -124,14 +124,17 @@ Prioridad: MEDIA (Aporta cierta organización para revisar los avisos pendientes
 
 **[COMPLETADA] 9. Como usuario, quiero registrar métricas diarias (como mi peso, horas de sueño y estado de ánimo) para generar estadísticas básicas sobre mi evolución.**
 
+Descripción: Esta historia de usuario permite al usuario realizar un seguimiento de su estado de salud y observar su evolución a lo largo del tiempo. Tiene un alcance definido al centrarse en tres métricas concretas y aporta un valor directo al usuario. Además, puede desarrollarse y probarse de forma independiente, comprobando que los datos se guardan correctamente y que las estadísticas se generan a partir de ellos.
+
 Criterios de aceptación:
-* Hay un apartado de registros de métricas diarias al que el usuario puede acceder con facilidad, pudiendo modificarlo a lo largo del día.
-* Las estadísticas generadas deben ser visuales.
-* Debe saltar una notificación para que el usuario recuerde registrar dichas métricas.
 
-Tamaño: MEDIO
+* El usuario debe disponer de un apartado donde registrar y modificar diariamente su peso, horas de sueño y estado de ánimo.
+* La aplicación debe generar estadísticas visuales a partir de los datos registrados.
+* El sistema debe mostrar una notificación diaria para recordar al usuario que registre sus métricas.
 
-Prioridad: MEDIA
+Tamaño: MEDIANO (El registro de datos es relativamente sencillo, pero también es necesario almacenarlos correctamente, generar gráficas y configurar las notificaciones recordatorias. Por tanto, requiere trabajar tanto en la interfaz como en la base de datos).
+
+Prioridad: MEDIA (Es una funcionalidad que aporta valor al permitir al usuario conocer su evolución y realizar un seguimiento de su salud. Sin embargo, no es imprescindible para el funcionamiento de las funciones principales de la aplicación, por lo que puede desarrollarse en una fase posterior).
 
 **[COMPLETADA] 10. Como usuario, quiero configurar alertas que se repitan solas (como recordar beber agua cada 2 horas) para recibir avisos periódicos.**
 
@@ -150,17 +153,46 @@ Prioridad: ALTA (Esta funcionalidad permite establecer rutinas y mantener hábit
 
 **[COMPLETADA] 11. Como usuario supervisor, quiero vincular mi cuenta a la de un familiar dependiente para establecer un seguimiento constante de sus rutinas.**
 
+Descripción: Esta historia de usuario permite establecer una conexión entre el supervisor y su familiar dependiente, algo fundamental para el funcionamiento de las características de seguimiento de la aplicación. Tiene un objetivo concreto y aporta valor a ambos usuarios, respetando la privacidad del dependiente mediante su autorización. Además, puede dividirse en tareas sencillas, como generar una solicitud, aceptarla o rechazarla y guardar la vinculación, por lo que su desarrollo y comprobación son asumibles.
+
 Criterios de aceptación:
-* El usuario supervisor puede enviar una solicitud de vinculación (con un código único, vía email, etc).
-* El familiar dependiente debe poder aceptar/rechazar la solicitud.
 
-Tamaño: MEDIO
+* El usuario supervisor debe poder generar una solicitud de vinculación mediante un código único que pueda compartir con su familiar.
+* El familiar dependiente debe poder aceptar o rechazar la solicitud recibida.
+* Si el familiar acepta la solicitud, el sistema debe guardar la vinculación y permitir al supervisor acceder a la información autorizada. Si la rechaza, no debe establecerse ninguna vinculación.
 
-Prioridad: ALTA
+Tamaño: MEDIANO (Es necesario generar y validar códigos únicos, gestionar las solicitudes y almacenar correctamente las relaciones entre las cuentas en la base de datos. Aunque requiere conectar varias partes de la aplicación, su complejidad es asumible).
+
+Prioridad: ALTA (Es una funcionalidad fundamental para el propósito de la aplicación, ya que permite conectar las cuentas de los familiares y hace posible que el supervisor reciba alertas y realice un seguimiento del dependiente. Sin esta vinculación, muchas de las funciones del supervisor no tendrían utilidad).
 
 **[COMPLETADA] 12. Como usuario dependiente, quiero poder confirmar la toma de mi medicación tras una alarma para que quede registrada.**
 
+Descripción: Esta historia de usuario responde a una necesidad concreta del usuario dependiente y tiene un objetivo claramente delimitado: registrar si una toma de medicación se ha realizado. Su implementación aporta un valor importante tanto al paciente como al supervisor, ya que permite disponer de información fiable sobre el cumplimiento del tratamiento. Además, puede desarrollarse y probarse de manera independiente una vez esté disponible el sistema de alarmas, comprobando que cada confirmación queda almacenada correctamente junto con su fecha y hora.
+
+Criterios de aceptación:
+* Cuando se active una alarma de medicación, el usuario debe poder visualizar un botón para confirmar que ha tomado la medicación.
+* Al pulsar el botón de confirmación, la aplicación debe registrar correctamente la toma de la medicación.
+* El sistema debe guardar la fecha y la hora en la que se ha confirmado la toma.
+* La aplicación debe mostrar al usuario una confirmación de que el registro se ha guardado correctamente.
+* El sistema no debe registrar una toma como confirmada si el usuario no ha realizado la acción correspondiente.
+
+Tamaño: MEDIANO (La interfaz de confirmación es sencilla, pero es necesario conectar esta acción con el sistema de alarmas y la base de datos para almacenar correctamente la información de cada toma, incluyendo su fecha y hora).
+
+Prioridad: MUY ALTA (Es una funcionalidad fundamental para controlar el cumplimiento de los tratamientos médicos. Además, proporciona la información necesaria para que posteriormente el supervisor pueda consultar si el usuario está siguiendo correctamente su medicación).
+
 **13. Como usuario supervisor, quiero visualizar un historial y una gráfica de adherencia de los últimos 14 días para comprobar si se está cumpliendo correctamente con la medicación.**
+
+Descripción: Esta historia de usuario busca facilitar al supervisor el seguimiento del tratamiento médico de su familiar mediante información clara y organizada. Su alcance está definido al limitar la consulta a los últimos 14 días, lo que permite estimar el trabajo necesario y dividirlo en tareas concretas, como recuperar los registros, calcular los porcentajes y generar la gráfica. Además, aporta un valor directo al supervisor, ya que podrá identificar posibles problemas de adherencia, y su resultado será verificable comparando la información representada con los registros almacenados. Esta historia depende de que previamente se hayan implementado las confirmaciones de medicación, por lo que ambas funcionalidades deberán coordinarse.
+
+Criterios de aceptación:
+* El usuario supervisor debe poder consultar el historial de medicación del familiar dependiente que tenga vinculado a su cuenta.
+* El sistema debe mostrar los registros correspondientes a los últimos 14 días.
+* Cada registro debe indicar la fecha, la hora y el estado de la toma (confirmada o sin confirmar).
+* La aplicación debe mostrar una gráfica que represente la evolución diaria de la adherencia a la medicación.
+
+Tamaño: GRANDE (Es necesario recuperar y organizar los datos históricos de la base de datos, calcular los porcentajes de adherencia y representar los resultados mediante una gráfica. Además, toda esta información debe estar conectada con los registros de medicación del usuario dependiente).
+
+Prioridad: ALTA (Esta funcionalidad permite al supervisor realizar un seguimiento más completo del tratamiento médico de su familiar. Gracias al historial y a la representación gráfica, podrá detectar posibles irregularidades y conocer la evolución de la adherencia a la medicación).
 
 ***
 
@@ -168,28 +200,63 @@ Prioridad: ALTA
 
 **[COMPLETADA] 14. Como usuario, quiero visualizar una pantalla de inicio clara y estática para entender rápidamente el diseño general y cómo usar la aplicación.**
 
+Descripción: Esta historia de usuario busca facilitar la navegación por la aplicación mediante una interfaz sencilla e intuitiva. Tiene un alcance concreto, ya que se centra en la creación de una pantalla de inicio con accesos directos a las diferentes secciones, y aporta un valor inmediato al usuario al permitirle comprender rápidamente cómo utilizar la aplicación. Además, es una funcionalidad independiente, fácil de estimar y cuyo resultado puede comprobarse verificando que los botones permiten acceder correctamente a las distintas partes de la aplicación.
+
 Criterios de aceptación:
-* El panel de inicio debe ser visual y desde él, el usuario puede acceder a todas las partes de la aplicación mediante botones directos.
-* La pantalla de inicio debe ser fija. 
+* El panel de inicio debe ser visual y permitir al usuario acceder a las diferentes partes de la aplicación mediante botones directos.
+* La pantalla de inicio debe mantener una estructura fija, sin cambios dinámicos en su contenido principal.
+* La interfaz debe ser clara, intuitiva y adaptarse correctamente a los distintos tamaños de pantalla.
 
-Tamaño: PEQUEÑO
+Tamaño: PEQUEÑO (La pantalla de inicio consiste principalmente en organizar visualmente los elementos y crear accesos directos a las diferentes secciones. No requiere una lógica compleja ni una conexión específica con la base de datos).
 
-Prioridad: MEDIA
+Prioridad: MEDIA (Es importante para facilitar la navegación y mejorar la experiencia del usuario, pero no es imprescindible para el funcionamiento de las características principales, como el envío de alertas SOS o la gestión de alarmas).
+
+---
 
 **[COMPLETADA] 15. Como usuario, quiero registrar mi perfil con datos básicos (nombre, edad, peso y tipo de cuenta) para disponer de un registro propio en el sistema.**
 
+Descripción: Esta historia de usuario permite que cada persona disponga de un perfil propio dentro de la aplicación, facilitando la personalización de sus funcionalidades. Su alcance está claramente definido al centrarse en un conjunto concreto de datos personales y aporta un valor fundamental para identificar a los usuarios y diferenciar sus permisos. Además, es una funcionalidad estimable y comprobable, ya que se puede verificar que los datos se almacenan correctamente, se mantienen al cerrar la aplicación y pueden actualizarse posteriormente.
+
 Criterios de aceptación:
-* Al abrir la aplicación por primera vez, el usuario debe poder ingresar sus datos básicos en un formulario.
-* La información no se debe reiniciar si se cierra la aplicación.
-* El usuario puede consultar y actualizar dichos datos.
+* Al acceder por primera vez a la aplicación, el usuario debe poder introducir sus datos básicos mediante un formulario.
+* La información del perfil debe guardarse en la base de datos y mantenerse disponible aunque se cierre o reinicie la aplicación.
+* El usuario debe poder consultar y actualizar sus datos personales.
 
-Tamaño: PEQUEÑO
+Tamaño: PEQUEÑO (El registro de un perfil requiere un formulario sencillo y el almacenamiento de los datos en la base de datos. Además, el modelo de usuarios ya está preparado, por lo que su implementación no presenta una complejidad elevada).
 
-Prioridad: MUY ALTA
+Prioridad: MUY ALTA (Es una funcionalidad esencial para identificar a cada usuario y personalizar la aplicación según su tipo de cuenta. Además, constituye la base para otras funcionalidades, como la creación de alarmas, el registro de métricas y la vinculación entre supervisores y dependientes).
+
+---
 
 **[COMPLETADA] 16. Como usuario, quiero crear una alarma sencilla especificando la hora y una descripción para definir mis primeros recordatorios diarios.**
 
+Descripción: Esta historia de usuario cubre una necesidad básica de la aplicación y constituye una funcionalidad independiente, con un alcance muy concreto: permitir crear una alarma indicando únicamente una hora y una descripción. Su utilidad para el usuario es inmediata, ya que le permite organizar sus actividades y recordatorios diarios. Además, es una historia sencilla de estimar y desarrollar, cuyos resultados pueden comprobarse verificando que los datos introducidos se guardan correctamente y aparecen en el listado de alarmas.
+
+Criterios de aceptación:
+* El usuario debe poder acceder a un apartado desde el que crear nuevas alarmas.
+* La aplicación debe permitir introducir una hora y una descripción para cada alarma.
+* Las alarmas creadas deben quedar guardadas en la base de datos y aparecer en el listado de alarmas del usuario.
+
+Tamaño: PEQUEÑO (Se trata de una funcionalidad relativamente sencilla, ya que consiste en introducir dos datos, validarlos y almacenarlos en la base de datos. Además, el modelo de datos necesario para gestionar las alarmas ya está preparado).
+
+Prioridad: MUY ALTA (La creación de alarmas constituye una de las funciones principales de la aplicación, ya que permite al usuario organizar sus actividades y establecer recordatorios personalizados. También sirve como base para funcionalidades posteriores, como las alarmas de medicación y los avisos periódicos).
+
+---
+
 **[COMPLETADA] 17. Como usuario, quiero iniciar sesión de forma segura utilizando una contraseña para asegurar que mi perfil y mis datos médicos son privados y no se cruzan con los de otros pacientes.**
+
+Descripción: Esta historia de usuario responde a una necesidad imprescindible para garantizar la privacidad de los usuarios y proteger sus datos personales y médicos. Su objetivo está claramente definido: permitir el acceso a cada cuenta mediante credenciales personales y limitar la información visible según los permisos correspondientes. Aunque requiere varios elementos técnicos, puede dividirse en tareas más pequeñas, como la validación de credenciales, la gestión de sesiones y el control de permisos. Además, su correcto funcionamiento puede comprobarse mediante pruebas de acceso con credenciales válidas e incorrectas y verificando que los usuarios no pueden consultar datos ajenos.
+
+Criterios de aceptación:
+* La aplicación debe disponer de una pantalla de inicio de sesión en la que el usuario pueda introducir su identificador de cuenta y contraseña.
+* El sistema debe comprobar que las credenciales introducidas son correctas antes de permitir el acceso.
+* Las contraseñas deben almacenarse de forma segura mediante un sistema de hash y cada usuario debe poder acceder únicamente a la información que le corresponde según su cuenta y sus permisos.
+
+Tamaño: GRANDE (La implementación de un sistema de autenticación requiere gestionar las credenciales, validar las contraseñas, mantener las sesiones de los usuarios y establecer controles de acceso. Además, es necesario adaptar las diferentes funcionalidades de la aplicación para que trabajen con el usuario que ha iniciado sesión, en lugar de utilizar identificadores fijados directamente en el código).
+
+Prioridad: MUY ALTA (Es una funcionalidad imprescindible para garantizar la privacidad y seguridad de los datos personales y médicos de los usuarios. Sin un sistema de autenticación, cualquier persona podría acceder a información que no le corresponde y la aplicación no podría ofrecer un servicio de seguimiento personalizado de forma segura).
+
+***
 
 ## Bloque E: Futuras Propuestas
 
