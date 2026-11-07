@@ -2,30 +2,37 @@
 Dado que nuestro software procesa emergencias de salud (alertas SOS), se requiere aplicar una estrategia **proactiva**. La gestión del riesgo es la actividad **prioritaria** del proyecto. Este documento establece los pasos exactos para prevenir y reaccionar ante los problemas más graves, minimizando su impacto en el paciente.
 
 ## 2. Priorización de Riesgos del Proyecto
-Extrayendo los datos de la Matriz SQAS-SEI de la Fase 1, los 5 riesgos más inminentes e intolerables en los que se concentrará el equipo son:
+Extrayendo los datos de la Matriz SQAS-SEI de la Fase 1, los riesgos más inminentes e intolerables (**IN**) y los de nivel alto (**H**) en los que se concentrará el equipo son los siguientes. La columna *Estado* refleja la situación a 07/11/2026 y se revisa en cada Sprint Planning.
 
-| ID | Riesgo Priorizado | Nivel |
-|---|---|---|
-| **3.1** | (R01) Corte de red móvil al emitir el SOS. | **IN** |
-| **3.2** | (R02) Bloqueo de concurrencia en la BBDD (SQLite). | **IN** |
-| **3.3** | (R15) Error de zona horaria en la medicación. | **IN** |
-| **3.4** | (R17) El supervisor no se entera de la alerta visual. | **IN** |
-| **3.5** | (R04) Fuga de datos médicos cruzados. | **IN** |
-| **3.6** | (R14) Subestimación del tiempo del Sprint. | **H** |
-| **3.7** | (R03) Caída del hilo de alarmas. | **H** |
-| **3.8** | (R09) Cierre accidental del panel del supervisor. | **H** |
-| **3.9** | (R12) Pérdida de datos al reiniciar. | **H** |
-| **3.10** | (R16) Falta de pruebas con usuarios reales. | **H** |
-| **3.11** | (R23) Fallo de persistencia de alarmas. | **H** |
-| **3.12** | (R24) Alarmas que solo suenan con la pestaña abierta. | **IN** |
-| **3.13** | (R28) Reloj del dispositivo y fechas de alarmas repetitivas. | **IN** |
-| **3.14** | (R29) Borrado accidental de una alarma de medicación. | **IN** |
-| **3.15** | (R30) Secretos y credenciales débiles en el código. | **IN** |
-| **3.16** | (R32) Confirmación en bloque de tomas. | **IN** |
-| **3.17** | (R25) Sesión caducada tratada como «sin conexión». | **H** |
-| **3.18** | (R26) Errores de JavaScript ocultos por `catch` genéricos. | **H** |
-| **3.19** | (R27) Desajuste entre modelo y base de datos. | **H** |
-| **3.20** | (R31) Datos médicos en GitHub. | **H** |
+| ID | Riesgo Priorizado | Nivel | Estado |
+|---|---|---|---|
+| **3.1** | (R01) Corte de red móvil al emitir el SOS. | **IN** | Implementado |
+| **3.2** | (R02) Bloqueo de concurrencia en la BBDD (SQLite). | **IN** | Implementado |
+| **3.3** | (R15) Error de zona horaria en la medicación. | **IN** | Implementado (UTC en `models.py`) |
+| **3.4** | (R17) El supervisor no se entera de la alerta visual. | **IN** | Implementado, salvo 3.4.3 (correo) |
+| **3.5** | (R04) Fuga de datos médicos cruzados. | **IN** | Implementado (3.5.3 corregido) |
+| **3.6** | (R14) Subestimación del tiempo del Sprint. | **H** | Continuo (proceso del equipo) |
+| **3.7** | (R03) Caída del hilo de alarmas. | **H** | Implementado |
+| **3.8** | (R09) Cierre accidental del panel del supervisor. | **H** | Implementado |
+| **3.9** | (R12) Pérdida de datos al reiniciar. | **H** | Implementado |
+| **3.10** | (R16) Falta de pruebas con usuarios reales. | **H** | Pendiente (sesión al final del Sprint) |
+| **3.11** | (R23) Fallo de persistencia de alarmas. | **H** | Implementado |
+| **3.12** | (R24) Alarmas que solo suenan con la pestaña abierta. | **IN** | Pendiente |
+| **3.13** | (R28) Reloj del dispositivo y fechas de alarmas repetitivas. | **IN** | Parcial (en curso) |
+| **3.14** | (R29) Borrado accidental de una alarma de medicación. | **IN** | Pendiente |
+| **3.15** | (R30) Secretos y credenciales débiles en el código. | **IN** | En curso |
+| **3.16** | (R32) Confirmación en bloque de tomas. | **IN** | Pendiente |
+| **3.17** | (R25) Sesión caducada tratada como «sin conexión». | **H** | Parcial (redirige en 401, sin banner) |
+| **3.18** | (R26) Errores de JavaScript ocultos por `catch` genéricos. | **H** | Parcial (ESLint en CI; faltan los `catch` y `sos.js`) |
+| **3.19** | (R27) Desajuste entre modelo y base de datos. | **H** | Implementado |
+| **3.20** | (R31) Datos médicos en GitHub. | **H** | Implementado |
+| **3.21** | (R33) Fuerza bruta del código de vinculación. | **IN** | En curso |
+| **3.22** | (R34) Supervisor no autorizado accede a datos de un paciente. | **IN** | En curso |
+| **3.23** | (R35) Fallo de la cámara o del escáner QR. | **H** | En curso |
+| **3.24** | (R36) Incumplimiento del RGPD (datos de salud). | **IN** | En curso |
+| **3.25** | (R37) Accesibilidad insuficiente para personas mayores. | **H** | Pendiente |
+| **3.26** | (R38) Pérdida de datos al migrar el esquema. | **H** | Implementado |
+| **3.27** | (R39) Tests que destruyen la base de datos real. | **IN** | Implementado |
 
 ---
 
@@ -54,7 +61,7 @@ Extrayendo los datos de la Matriz SQAS-SEI de la Fase 1, los 5 riesgos más inmi
 ### Riesgo 3.5: Fuga de datos médicos cruzados
 * **3.5.1 Reducción:** Se eliminarán los IDs temporales (`USER_ID`) incrustados en el código y se implementará autenticación segura mediante `Flask-Session` para identificar unívocamente a cada paciente.
 * **3.5.2 Supervisión:** Antes de subir cualquier modificación relacionada con la gestión de usuarios al repositorio compartido de GitHub, será obligatoria una revisión conjunta del código por parte de un segundo miembro del equipo para asegurar que no se ha quedado ningún ID fijo sin borrar.
-* **3.5.3 Gestión:** Si se detecta una fuga en producción, se detendrá el servidor inmediatamente, se purgará la base de datos para proteger la privacidad y se restaurará una versión segura parchada.
+* **3.5.3 Gestión:** Si se detecta una fuga en producción, se aislará el servidor inmediatamente (apagándolo o bloqueando el acceso) **sin borrar la base de datos**: purgarla destruiría los datos de los pacientes y contradiría el protocolo de copias de seguridad del riesgo 3.9. Después se restaurará la última copia sana de la BD, se cambiará la `SECRET_KEY` (lo que invalida todas las sesiones abiertas) y se notificará a las personas afectadas y a la AEPD en un máximo de 72 horas. Se desplegará una versión parcheada una vez corregida la causa.
 
 ### Riesgo 3.6: Subestimación del tiempo de desarrollo
 * **3.6.1 Reducción:** Uso estricto del campo "Tamaño/Estimación" en el tablero de GitHub Projects, dividiendo las historias en tareas de máximo 2 días.
@@ -93,22 +100,22 @@ Extrayendo los datos de la Matriz SQAS-SEI de la Fase 1, los 5 riesgos más inmi
 
 ### Riesgo 3.13: Reloj del dispositivo y fechas de alarmas repetitivas
 * **3.13.1 Reducción:** El servidor dejará de fiarse por completo de la fecha del navegador: en `alarma_sonada` rechazará una `fecha_local` que difiera más de un día de su propia fecha. Se fijará la zona horaria del servidor (`zoneinfo`, Europe/Madrid) en lugar de depender del sistema. El paciente verá en pantalla la fecha y hora de su dispositivo.
-* **3.13.2 Supervisión:** Se añadirán tests en `test_app.py` para `siguiente_fecha()` y `primera_fecha_valida()` con cambio de día, fin de semana, alarma de domingo a lunes y el cambio de hora de octubre. También se probará cambiando manualmente la hora del móvil.
+* **3.13.2 Supervisión:** Los tests de `siguiente_fecha()` y `primera_fecha_valida()` (cambio de día, fin de semana, alarma de domingo a lunes y cambio de hora de octubre) están en `test_p5.py` (clase `TestFechas`), y los de la zona horaria en `test_reloj.py`. También se probará cambiando manualmente la hora del móvil.
 * **3.13.3 Gestión:** Si la hora del navegador y la del servidor (cabecera `Date` de la respuesta) difieren más de 5 minutos, aparecerá un banner «La hora de tu móvil no coincide, revisa fecha y hora» y se avisará al supervisor.
 
 ### Riesgo 3.14: Borrado accidental de una alarma de medicación
 * **3.14.1 Reducción:** El `confirm()` del navegador se sustituirá por un diálogo propio con botones grandes y el nombre y la dosis en el texto («Vas a eliminar la alarma de Paracetamol 500 mg»). Para alarmas con dosis, «Desactivar» será la acción destacada y «Eliminar» quedará en segundo plano. En el servidor se pasará a **borrado lógico** (columna `eliminada`), de modo que se pueda recuperar. La columna se añadirá en `models.py` y en `actualizar_columnas()` en el mismo cambio (ver 3.19).
-* **3.14.2 Supervisión:** Prueba con usuarios de la tercera edad (ligada al riesgo 3.10) pidiéndoles eliminar y recuperar una alarma. Un test comprobará que un usuario no puede borrar la alarma de otro (debe dar 403).
+* **3.14.2 Supervisión:** Prueba con usuarios de la tercera edad (ligada al riesgo 3.10) pidiéndoles eliminar y recuperar una alarma. Un test comprobará que un usuario no puede borrar la alarma de otro (debe dar 403); ya existe en `test_p5.py` (`test_alarma_ajena_403`).
 * **3.14.3 Gestión:** Cuando el paciente elimine una alarma de medicación, el supervisor verá en su panel «Alarma X eliminada por el paciente» y podrá restaurarla desde la papelera.
 
 ### Riesgo 3.15: Secretos y credenciales débiles en el código
-* **3.15.1 Reducción:** `SECRET_KEY` se leerá de una variable de entorno (`os.environ`) y el fichero `.env` irá en `.gitignore`. Se activarán `SESSION_COOKIE_SAMESITE = 'Lax'` y, en producción, `SESSION_COOKIE_SECURE`. El login limitará los intentos (por ejemplo, 5 fallos y espera de 1 minuto). La contraseña `1234` quedará documentada como solo para pruebas y se cambiará antes de cualquier despliegue.
+* **3.15.1 Reducción:** `SECRET_KEY` se leerá de una variable de entorno (`os.environ`) y el fichero `.env` irá en `.gitignore` (ya incluido). Se activarán `SESSION_COOKIE_SAMESITE = 'Lax'` y, en producción, `SESSION_COOKIE_SECURE`. El login limitará los intentos (por ejemplo, 5 fallos y espera de 1 minuto). La contraseña `1234` quedará documentada como solo para pruebas (`seed.py`) y se cambiará antes de cualquier despliegue.
 * **3.15.2 Supervisión:** Antes de cada *merge* se buscará con `git grep -i "secret\|password"` que no quede ninguna clave en el código, y un segundo miembro revisará el cambio (igual que en 3.5.2). Se probará que tras 5 fallos el login se bloquea.
 * **3.15.3 Gestión:** Si se sospecha que la clave se ha filtrado, se cambia: eso invalida todas las sesiones abiertas. Después se renuevan las contraseñas y se limpia el historial de Git.
 
 ### Riesgo 3.16: Confirmación en bloque de tomas
 * **3.16.1 Reducción:** Cada aviso tendrá sus propios botones «Ya lo hice» y «Posponer», en una lista, en lugar de una sola frase unida con « · ». El aviso mostrará también la dosis, que ya se guarda en la alarma.
-* **3.16.2 Supervisión:** Prueba con dos alarmas a la misma hora: al confirmar una, la otra debe seguir `PENDIENTE` en la BD y en el panel del supervisor. Test sobre `/api/tomas/<id>/confirmar`.
+* **3.16.2 Supervisión:** Prueba con dos alarmas a la misma hora: al confirmar una, la otra debe seguir `PENDIENTE` en la BD y en el panel del supervisor. Test sobre `/api/tomas/<id>/confirmar`. Ya existe en `test_p5.py` un test de dos alarmas a la misma hora que comprueba que se crean dos tomas distintas.
 * **3.16.3 Gestión:** Tras confirmar habrá un botón «Deshacer» durante un minuto que devuelve la toma a `PENDIENTE`. El supervisor ya ve la hora real de confirmación (`confirmada_en`) para detectar confirmaciones sospechosas.
 
 ### Riesgo 3.17: Sesión caducada tratada como «sin conexión»
@@ -118,18 +125,53 @@ Extrayendo los datos de la Matriz SQAS-SEI de la Fase 1, los 5 riesgos más inmi
 
 ### Riesgo 3.18: Errores de JavaScript ocultos por catch genéricos
 * **3.18.1 Reducción:** Ningún `catch` quedará vacío ni genérico: todos harán `console.error(error)` y distinguirán fallo de red (`TypeError` de `fetch` o `AbortError`) de error de código. El cuerpo de cada petición se construirá fuera del `try` de red. Se añadirá `window.addEventListener('error', ...)` con un aviso visible. Además, el botón SOS pasará a su propio archivo (`sos.js`) para que un fallo en las alarmas nunca pueda afectarlo.
-* **3.18.2 Supervisión:** ESLint con la regla `no-undef` en cada cambio (habría detectado `inputTitulo`) y una lista de prueba manual antes de subir: crear alarma (una vez, diaria y por días), eliminarla, y pulsar SOS.
+* **3.18.2 Supervisión:** ESLint (`eslint.config.js`) con la regla `no-undef` como error se ejecuta en cada *push* mediante GitHub Actions (habría detectado `inputTitulo`). La regla `no-empty` está como aviso y pasará a error cuando se eliminen los `catch` vacíos. Además, se usa la lista de prueba manual (`doc/PRUEBAS_MANUALES.md`) antes de cada entrega: crear alarma (una vez, diaria y por días), eliminarla, y pulsar SOS.
 * **3.18.3 Gestión:** Si falla en uso real, el mensaje debe decir qué ha fallado y el paciente debe poder seguir usando el SOS, que ya no depende del resto de la pantalla.
 
 ### Riesgo 3.19: Desajuste entre modelo y base de datos
-* **3.19.1 Reducción:** Regla de equipo: toda columna nueva se añade en `models.py` y en `actualizar_columnas()` **en el mismo commit**. A medio plazo se adoptará *Flask-Migrate* (Alembic), que genera las migraciones a partir de los modelos. Antes de cualquier cambio de esquema se ejecutará `python backup_bd.py` (medida 3.9.1).
-* **3.19.2 Supervisión:** Un test creará una alarma por días (`POST /api/alarmas` con `repeticion: 'dias'`) y comprobará el 201 y que `GET /api/mis-alarmas` devuelve los días. Al arrancar, una función `comprobar_esquema()` comparará las columnas del modelo con las de la BD y avisará por consola de las que falten.
+* **3.19.1 Reducción:** Regla de equipo: toda columna nueva se añade en `models.py` y en `actualizar_columnas()` **en el mismo commit**. Se ha evaluado *Flask-Migrate* (Alembic) y, por el tamaño del proyecto y el uso de SQLite, no se adopta de momento; se reconsiderará si el esquema crece. Antes de cualquier cambio de esquema se ejecutará `python backup_bd.py` (medida 3.9.1).
+* **3.19.2 Supervisión:** Al arrancar, la función `comprobar_esquema()` (`esquema.py`) compara las tablas y columnas del modelo con las de la BD y detiene el arranque con un mensaje claro si falta alguna. Los tests de `test_esquema.py` comprueban que detecta una columna que falta. Un test adicional crea una alarma por días (`POST /api/alarmas` con `repeticion: 'dias'`) y comprueba el 201 y que `GET /api/mis-alarmas` devuelve los días.
 * **3.19.3 Gestión:** Si un cambio de esquema rompe el arranque, se restaura la última copia con `python backup_bd.py --restaurar` y se revierte el cambio hasta corregirlo.
 
 ### Riesgo 3.20: Datos médicos en GitHub
-* **3.20.1 Reducción:** `.gitignore` con `*.db`, `backups/`, `*.antes_de_restaurar` y `.env`. Los datos de prueba se regenerarán con `seed.py`, sin subir la base de datos.
-* **3.20.2 Supervisión:** En cada revisión de código se comprobará `git ls-files | grep -E "\.db|backups"`, que no debe devolver nada. Se valorará un *pre-commit hook* que rechace archivos `.db`.
+* **3.20.1 Reducción:** `.gitignore` con `*.db`, `backups/`, `*.db.antes_de_restaurar`, `.env`, `node_modules/` y similares. Los datos de prueba se regenerarán con `seed.py`, sin subir la base de datos.
+* **3.20.2 Supervisión:** Un *pre-commit hook* (`.githooks/pre-commit`) rechaza automáticamente los commits que incluyan archivos `.db`, `.sqlite`, `.env` o `backups/`. Cada miembro lo activa una vez con `git config core.hooksPath .githooks`. Además, en cada revisión de código se comprobará `git ls-files | grep -E "\.db|backups"`, que no debe devolver nada.
 * **3.20.3 Gestión:** Si se sube un `.db` con datos reales, se elimina del historial (`git rm --cached` y, si hace falta, `git filter-repo`), se cambian la `SECRET_KEY` y las contraseñas, y se avisa a las personas afectadas.
+
+### Riesgo 3.21: Fuerza bruta del código de vinculación
+* **3.21.1 Reducción:** El código de vinculación tiene 8 caracteres generados con `secrets.choice` y sin caracteres ambiguos (0/O, 1/I), caduca a los 10 minutos y es de un solo uso. En la base de datos solo se guarda su hash (SHA-256), nunca el código. El canje limita los fallos (5 cada 10 minutos por cuenta e IP) y devuelve siempre un mensaje de error genérico, sin indicar si el código no existió, caducó o ya se usó.
+* **3.21.2 Supervisión:** Tests en `test_vinculos.py` de caducidad, de un solo uso y de bloqueo tras 5 fallos. Revisión periódica de la tabla de intentos fallidos para detectar patrones sospechosos.
+* **3.21.3 Gestión:** Si se detecta un ataque, se invalidan todos los códigos activos, se regeneran los necesarios y se avisa al paciente afectado de los supervisores que tiene vinculados.
+
+### Riesgo 3.22: Supervisor no autorizado accede a datos de un paciente
+* **3.22.1 Reducción:** Principio de diseño: crear una cuenta de supervisor no da acceso a ningún dato. El acceso solo existe mediante un vínculo autorizado por el paciente. Cada endpoint de supervisor comprobará, mediante un único helper reutilizable (`paciente_supervisado_o_403`), que el paciente consultado pertenece a los dependientes de ese supervisor. Los vínculos pueden revocarse por ambas partes y quedan registrados en un historial con fecha y acción.
+* **3.22.2 Supervisión:** Tests de que un supervisor ajeno recibe 403 al ver o atender datos de otro paciente (`test_atender_alerta_permisos` en `test_p5.py`) y de que un supervisor recién registrado no ve ningún dato (`test_supervisor_nuevo_no_ve_ningun_dato` en `test_registro.py`). Revisión por un segundo miembro de cualquier endpoint nuevo.
+* **3.22.3 Gestión:** Si se detecta un acceso indebido, se revoca el vínculo, se cambia la contraseña de la cuenta implicada, se avisa al paciente y se conserva el historial de vínculos como evidencia.
+
+### Riesgo 3.23: Fallo de la cámara o del escáner QR
+* **3.23.1 Reducción:** El escáner QR (librería `html5-qrcode`) solo funciona con HTTPS o `localhost`, y exige el permiso de cámara. Por eso el supervisor siempre podrá escribir el código a mano como alternativa, y si se deniega el permiso aparecerá un mensaje claro que lo explique.
+* **3.23.2 Supervisión:** Prueba manual en móviles reales (Chrome en Android y Safari en iOS) con el permiso concedido y denegado, y en un entorno sin HTTPS.
+* **3.23.3 Gestión:** Si la cámara no funciona, se usa el código escrito. Como alternativa, el familiar puede crear la cuenta del paciente con él delante, en el móvil del paciente, usando el mismo flujo.
+
+### Riesgo 3.24: Incumplimiento del RGPD (datos de salud)
+* **3.24.1 Reducción:** Los datos de salud son una categoría especial. La aplicación recoge solo los datos necesarios, guarda las contraseñas cifradas (hash), exige el vínculo autorizado por el paciente para que un supervisor vea sus datos, permite revocarlo por ambas partes y mantiene un historial de vínculos. Además, no se suben datos reales al repositorio (riesgo 3.20).
+* **3.24.2 Supervisión:** Antes de cada entrega se comprobará con una lista de revisión que cada dato de salud solo es visible para el propio paciente y para sus supervisores vinculados.
+* **3.24.3 Gestión:** Ante una brecha de seguridad se aplica el protocolo del riesgo 3.5.3: aislar, restaurar una copia sana, cambiar la `SECRET_KEY` y notificar a los afectados y a la AEPD en un máximo de 72 horas. Se atenderán las solicitudes de acceso o supresión de datos de los usuarios.
+
+### Riesgo 3.25: Accesibilidad insuficiente para personas mayores
+* **3.25.1 Reducción:** Se añadirá un panel de «Ajustes de visualización» con tamaño de letra, alto contraste, modo oscuro y opción de reducir animaciones (aprovechando las variables CSS de `base.css`). El aviso de alarma se leerá en voz alta (`speechSynthesis`), se usarán regiones `aria-live` y etiquetas en todos los campos, los estados no dependerán solo del color y los botones pequeños tendrán un tamaño táctil mínimo de 44×44 px.
+* **3.25.2 Supervisión:** Se pasarán Lighthouse y axe DevTools antes y después de los cambios, y se documentarán los resultados. Las sesiones con usuarios de la tercera edad (riesgo 3.10) servirán también para validar la accesibilidad.
+* **3.25.3 Gestión:** Los fallos graves de accesibilidad detectados se corregirán en el siguiente Sprint, empezando por el botón SOS y el aviso de alarma. Los cambios de tamaño y contraste se pueden aplicar rápidamente modificando las variables CSS centrales.
+
+### Riesgo 3.26: Pérdida de datos al migrar el esquema
+* **3.26.1 Reducción:** Antes de cualquier cambio de esquema se hace una copia con `python backup_bd.py`. Las columnas nuevas se añaden con `ALTER TABLE ... ADD COLUMN` desde `actualizar_columnas()`, que nunca borra tablas ni columnas existentes.
+* **3.26.2 Supervisión:** Se comprueba el tamaño y la fecha de modificación de `app_salud.db` antes y después de cada cambio de esquema. Al arrancar, `comprobar_esquema()` detiene la aplicación si el esquema no coincide con los modelos.
+* **3.26.3 Gestión:** Si una migración daña los datos, se detiene la aplicación, se restaura la última copia (`python backup_bd.py --restaurar`) y se revierte el cambio hasta corregirlo.
+
+### Riesgo 3.27: Tests que destruyen la base de datos real
+* **3.27.1 Reducción:** Los tests fijan `DATABASE_URL` en `sqlite:///:memory:` **antes** de importar `app`, de modo que nunca tocan `app_salud.db`. Los tests nuevos heredan de `BaseTest` (`base_tests.py`), que se niega a arrancar si la base de datos no es la de memoria.
+* **3.27.2 Supervisión:** Los tests se ejecutan en GitHub Actions en cada *push*, con una base de datos en memoria. Antes de ejecutarlos en local se hace una copia con `python backup_bd.py`, y después se comprueba que el tamaño y la fecha de `app_salud.db` no han cambiado.
+* **3.27.3 Gestión:** Si un test destruye la base de datos, se restaura la última copia con `python backup_bd.py --restaurar` y se corrige el test antes de volver a ejecutarlo.
 ---
 
 ## 4. Planificación Temporal
