@@ -120,9 +120,37 @@ Prioridad: MEDIA (Aporta cierta organización para revisar los avisos pendientes
 
 ***
 
-## Bloque C: Métricas de Salud y Enlaces Familiares
+**[COMPLETADA] 22. Como usuario, quiero que mis datos de salud, alarmas y configuración estén respaldados periódicamente para no perder mi historial médico ni mis rutinas en caso de un fallo crítico del sistema.**
+
+Descripción: Esta historia nace para mitigar el Riesgo 3.9 (Pérdida de datos) enfocándose en la resiliencia del servicio para el usuario. Cumple el criterio INVEST ya que aporta un gran valor de seguridad y confianza, es totalmente independiente de la interfaz, es estimable y su funcionalidad es verificable restaurando los datos.
+
+Criterios de aceptación:
+* El sistema debe crear copias de seguridad de la información sin interrumpir el funcionamiento de la aplicación.
+* El sistema limitará el almacenamiento a las últimas 20 copias para asegurar eficiencia.
+* Los datos deben poder restaurarse al estado exacto anterior al fallo.
+
+Tamaño: PEQUEÑO (Se basa en la implementación de un script interno de gestión de archivos locales).
+
+Prioridad: ALTA (Crucial para garantizar que los pacientes no pierdan sus rutinas médicas ante cualquier caída del servidor).
+
 ***
 
+**[COMPLETADA] 23. Como usuario dependiente, quiero recibir una advertencia visual si el reloj de mi dispositivo está desajustado respecto a la hora real, para evitar que mis alarmas suenen a horas incorrectas.**
+
+Descripción: Funcionalidad orientada a resolver el Riesgo 3.13 protegiendo la rutina médica del paciente. Cumple INVEST al ser una historia valiosa, pequeña, independiente y fácilmente testeable forzando una hora incorrecta en el cliente.
+
+Criterios de aceptación:
+* La aplicación debe consultar periódicamente la hora oficial del servidor (zona Europe/Madrid).
+* Si existe un desfase mayor a 5 minutos, debe aparecer un banner de advertencia destacado en la pantalla principal.
+
+Tamaño: PEQUEÑO (Consiste en una lógica matemática simple para comparar timestamps y mostrar un aviso condicional).
+
+Prioridad: ALTA (Garantiza la fiabilidad absoluta del motor de tiempo, evitando tomas dobles u olvidadas de medicamentos).
+
+***
+
+## Bloque C: Métricas de Salud y Enlaces Familiares
+***
 
 **[COMPLETADA] 9. Como usuario, quiero registrar métricas diarias (como mi peso, horas de sueño y estado de ánimo) para generar estadísticas básicas sobre mi evolución.**
 
@@ -188,9 +216,9 @@ Tamaño: MEDIANO (La interfaz de confirmación es sencilla, pero es necesario co
 
 Prioridad: MUY ALTA (Es una funcionalidad fundamental para controlar el cumplimiento de los tratamientos médicos. Además, proporciona la información necesaria para que posteriormente el supervisor pueda consultar si el usuario está siguiendo correctamente su medicación).
 
-**[COMPLETADA] 13. Como usuario supervisor, quiero visualizar un historial y una gráfica de adherencia de los últimos 14 días para comprobar si se está cumpliendo correctamente con la medicación.**
-
 ***
+
+**[COMPLETADA] 13. Como usuario supervisor, quiero visualizar un historial y una gráfica de adherencia de los últimos 14 días para comprobar si se está cumpliendo correctamente con la medicación.**
 
 Descripción: Esta historia de usuario busca facilitar al supervisor el seguimiento del tratamiento médico de su familiar mediante información clara y organizada. Su alcance está definido al limitar la consulta a los últimos 14 días, lo que permite estimar el trabajo necesario y dividirlo en tareas concretas, como recuperar los registros, calcular los porcentajes y generar la gráfica. Además, aporta un valor directo al supervisor, ya que podrá identificar posibles problemas de adherencia, y su resultado será verificable comparando la información representada con los registros almacenados. Esta historia depende de que previamente se hayan implementado las confirmaciones de medicación, por lo que ambas funcionalidades deberán coordinarse.
 
@@ -203,6 +231,49 @@ Criterios de aceptación:
 Tamaño: GRANDE (Es necesario recuperar y organizar los datos históricos de la base de datos, calcular los porcentajes de adherencia y representar los resultados mediante una gráfica. Además, toda esta información debe estar conectada con los registros de medicación del usuario dependiente).
 
 Prioridad: ALTA (Esta funcionalidad permite al supervisor realizar un seguimiento más completo del tratamiento médico de su familiar. Gracias al historial y a la representación gráfica, podrá detectar posibles irregularidades y conocer la evolución de la adherencia a la medicación).
+
+***
+**[COMPLETADA] 24. Como usuario dependiente, quiero poder generar un código seguro o mostrar un código QR de un solo uso para que mi supervisor se vincule a mí, garantizando que nadie más acceda a mis datos.**
+
+Descripción: Expande la historia original de vinculación detallando los requisitos de privacidad (Riesgo 3.15). Cumple INVEST porque su valor reside en blindar la información del usuario, es independiente y testeable forzando ataques de adivinación.
+
+Criterios de aceptación:
+* El código generado debe tener 8 caracteres y omitir letras ambiguas (O/0, I/1) para facilitar su lectura.
+* El código y el QR deben caducar automáticamente a los 10 minutos y ser válidos para una sola vinculación.
+* Si una persona introduce un código erróneo 5 veces seguidas, se bloqueará temporalmente su capacidad de intentar vincularse.
+
+Tamaño: MEDIANO (Implica criptografía de datos, control asíncrono de tiempos, integración visual de un QR y lógica anti-fuerza bruta).
+
+Prioridad: MUY ALTA (Protege la privacidad médica, un requisito legal y funcional indispensable en aplicaciones de salud).
+
+***
+
+**[COMPLETADA] 25. Como usuario, quiero que mi supervisor solo pueda consultar mis gráficas y datos de salud en modo lectura, sin capacidad para modificarlos, para evitar que mi historial se altere por accidente.**
+
+Descripción: Refuerza la privacidad médica definiendo un límite de permisos claro para el rol del supervisor. Cumple INVEST al ser un incremento concreto, testeable a nivel de backend y muy valioso para la integridad de los datos.
+
+Criterios de aceptación:
+* El supervisor dispondrá de una pestaña específica de "Salud" del familiar.
+* Solo podrá visualizar las gráficas de peso y adherencia, además de alergias y grupo sanguíneo.
+* El sistema bloqueará cualquier intento de modificación de peso o métricas que provenga de una cuenta de supervisor.
+
+Tamaño: MEDIANO (Requiere estructurar reglas de autorización cruzadas en el servidor y construir vistas aisladas con la librería Chart.js).
+
+Prioridad: ALTA (Previene la corrupción de datos médicos por interacciones no autorizadas).
+
+***
+
+**26. Como usuario supervisor, quiero vincular y gestionar a varios familiares dependientes a la vez, organizándolos por pestañas en mi panel para supervisarlos simultáneamente de forma cómoda.**
+
+Descripción: Requisito fundamental de escalabilidad (Bloque P3). Cumple INVEST porque soluciona el problema de familias con varios mayores a cargo, siendo estimable y testeable visualmente.
+
+Criterios de aceptación:
+* El panel debe mostrar pestañas o elementos de navegación separados por cada paciente vinculado.****
+* Si cualquier paciente emite un SOS (aunque no sea el de la pestaña actualmente activa), el panel debe hacer sonar la alarma y mostrar un aviso global ineludible.
+
+Tamaño: GRANDE (Afecta transversalmente a la arquitectura de la base de datos, las consultas a la API y la renderización dinámica de componentes visuales en el panel del supervisor).
+
+Prioridad: MEDIA (Actualmente la aplicación es plenamente funcional para el seguimiento 1-a-1; la multigestión es el siguiente paso evolutivo).
 
 ***
 
@@ -269,12 +340,16 @@ Prioridad: MUY ALTA (Es una funcionalidad imprescindible para garantizar la priv
 
 ***
 
-## Bloque E: Futuras Propuestas
+**27. Como usuario dependiente con dificultades de visión, quiero que los avisos de mis alarmas se lean en voz alta y tener un modo de alto contraste para poder utilizar la aplicación de forma autónoma.**
 
-**18. Como usuario, quiero poder exportar mis resúmenes de salud en un documento para presentarlos físicamente en mis consultas médicas.**
+Descripción: Requisito de accesibilidad (Bloque P1). Aporta un valor inmenso al público objetivo principal de la aplicación (personas mayores o dependientes), cumpliendo el criterio INVEST de forma clara e independiente.
 
-**19. Como usuario, quiero recibir logros visuales por cumplir mis hábitos durante varios días seguidos para mantenerme motivado.**
+Criterios de aceptación:
+* La aplicación contará con un panel de ajustes para modificar el tamaño de letra y los contrastes cromáticos.
+* Al activarse una alarma o recordatorio, el sistema utilizará síntesis de voz para leer el contenido del aviso en voz alta.
 
-**20. Como usuario, quiero recibir correos electrónicos automáticos de aviso cuando se active una alerta de SOS en la cuenta de mi familiar.**
+Tamaño: MEDIANO (Conlleva integrar y gestionar las Web Speech APIs nativas del navegador, además de persistir las preferencias de visualización).
 
-**21. Como usuario supervisor, quiero recibir una advertencia de seguridad si mi familiar dependiente pasa mucho tiempo sin interactuar con el sistema.**
+Prioridad: ALTA (La eficacia del sistema de salud disminuye drásticamente si el paciente objetivo es incapaz de leer o interactuar con los avisos).
+
+***
