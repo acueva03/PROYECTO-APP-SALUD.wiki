@@ -12,108 +12,147 @@ Para ejecutarlas, utilizamos el framework estándar `unittest` de Python, que no
 ---
 
 ## 2. Casos de Prueba (Test Cases)
+
 ### 1. Archivo: `backend/test_app.py`
+
 Este archivo concentra las pruebas relativas al núcleo de la aplicación: seguridad de sesión, autorización por roles, validación de métricas y el ciclo de vida de las alarmas.
 
 #### 1.1. `test_encriptacion_password` (Seguridad de Modelos)
-* **Objetivo:** Verificar que las contraseñas de los usuarios se encriptan correctamente y que el sistema es capaz de validar coincidencias. Mitiga el Riesgo 3.5.
-* **Justificación:** Es una prueba pura de caja blanca sobre la unidad más pequeña posible: los métodos `set_password` y `check_password` de la clase `User`. No requiere interacción con rutas de red.
-* **Salida Esperada (Éxito):** La función `check_password` debe devolver `True` si se introduce la contraseña correcta, y el hash almacenado no debe coincidir jamás con la contraseña en texto plano.
-* **Salida Alternativa (Fallo forzado):** Si se introduce una contraseña incorrecta (ej. "clave_incorrecta"), el método debe devolver `False`.
+
+- **Objetivo:** Verificar que las contraseñas de los usuarios se encriptan correctamente y que el sistema es capaz de validar coincidencias. Mitiga el Riesgo 3.5.
+- **Justificación:** Es una prueba pura de caja blanca sobre la unidad más pequeña posible: los métodos `set_password` y `check_password` de la clase `User`. No requiere interacción con rutas de red.
+- **Salida esperada (éxito):** La función `check_password` debe devolver `True` si se introduce la contraseña correcta, y el hash almacenado no debe coincidir jamás con la contraseña en texto plano.
+- **Salida alternativa (fallo forzado):** Si se introduce una contraseña incorrecta (ej. `"clave_incorrecta"`), el método debe devolver `False`.
 
 #### 1.2. `test_emision_sos_seguridad` (Control de Sesión)
-* **Objetivo:** Garantizar que el botón de emergencias (SOS) está protegido y que registra correctamente la alerta en la base de datos si el usuario es legítimo.
-* **Justificación:** Comprueba el camino de manejo de errores de la ruta `/api/sos` analizando la respuesta de la API dependiendo del estado de la sesión (Test Fixture).
-* **Salida Esperada (Éxito):** Con una sesión iniciada de un usuario "dependiente", la API devuelve un código HTTP 201 Created, y la alerta se almacena en la tabla `AlertSOS` con estado ACTIVA.
-* **Salida Alternativa (Fallo forzado):** Si se lanza una petición sin haber iniciado sesión, el sistema intercepta el intento y devuelve un código HTTP 401 Unauthorized.
+
+- **Objetivo:** Garantizar que el botón de emergencias (SOS) está protegido y que registra correctamente la alerta en la base de datos si el usuario es legítimo.
+- **Justificación:** Comprueba el camino de manejo de errores de la ruta `/api/sos` analizando la respuesta de la API dependiendo del estado de la sesión (Test Fixture).
+- **Salida esperada (éxito):** Con una sesión iniciada de un usuario "dependiente", la API devuelve un código HTTP 201 Created, y la alerta se almacena en la tabla `AlertSOS` con estado `ACTIVA`.
+- **Salida alternativa (fallo forzado):** Si se lanza una petición sin haber iniciado sesión, el sistema intercepta el intento y devuelve un código HTTP 401 Unauthorized.
 
 #### 1.3. `test_crear_alarma_limites` (Análisis de Valores Límite)
-* **Objetivo:** Validar que el servidor rechaza datos ilógicos al programar una alarma, protegiendo la integridad del sistema de recordatorios.
-* **Justificación:** Aplica la técnica de pruebas de condiciones límite, verificando que el código que procesa las fechas y horas rechaza valores fuera de rango antes de tocar la base de datos.
-* **Salida Esperada (Éxito):** Con formato de hora válido y una fecha en el futuro, se devuelve un 201 Created y la alarma se guarda.
-* **Salida Alternativa (Fallo forzado):** Si la hora tiene un formato inválido (ej. "25:99") o si la fecha pertenece al pasado, el servidor aborta la operación devolviendo un 400 Bad Request.
+
+- **Objetivo:** Validar que el servidor rechaza datos ilógicos al programar una alarma, protegiendo la integridad del sistema de recordatorios.
+- **Justificación:** Aplica la técnica de pruebas de condiciones límite, verificando que el código que procesa las fechas y horas rechaza valores fuera de rango antes de tocar la base de datos.
+- **Salida esperada (éxito):** Con formato de hora válido y una fecha en el futuro, se devuelve un 201 Created y la alarma se guarda.
+- **Salida alternativa (fallo forzado):** Si la hora tiene un formato inválido (ej. `"25:99"`) o si la fecha pertenece al pasado, el servidor aborta la operación devolviendo un 400 Bad Request.
 
 #### 1.4. `test_control_roles_autorizacion` (Autorización)
-* **Objetivo:** Asegurar que los perfiles "supervisor" y "dependiente" están estrictamente aislados y no pueden ejecutar acciones del otro perfil.
-* **Justificación:** Evalúa los caminos independientes lógicos (las bifurcaciones `if usuario.rol != 'X'`) dentro de los controladores de las rutas de Flask.
-* **Salidas Esperadas (Fallo forzado bloqueado):**
-  * Si un "dependiente" intenta acceder al panel web `/supervisor`, es expulsado y el sistema devuelve un HTTP 302 Found (Redirección al login).
-  * Si un "supervisor" intenta ejecutar un POST a `/api/sos`, la API le deniega la acción devolviendo un HTTP 400 Bad Request.
+
+- **Objetivo:** Asegurar que los perfiles "supervisor" y "dependiente" están estrictamente aislados y no pueden ejecutar acciones del otro perfil.
+- **Justificación:** Evalúa los caminos independientes lógicos (las bifurcaciones `if usuario.rol != 'X'`) dentro de los controladores de las rutas de Flask.
+- **Salidas esperadas (fallo forzado bloqueado):**
+  - Si un "dependiente" intenta acceder al panel web `/supervisor`, es expulsado y el sistema devuelve un HTTP 302 Found (redirección al login).
+  - Si un "supervisor" intenta ejecutar un POST a `/api/sos`, la API le deniega la acción devolviendo un HTTP 400 Bad Request.
 
 #### 1.5. `test_registro_peso_limites` (Validación de Métricas)
-* **Objetivo:** Comprobar la robustez del registro de peso, asegurando que los datos médicos guardados sean realistas.
-* **Justificación:** Aplica pruebas de validación de límites de caja blanca sobre la conversión de tipos (strings a floats) y rangos matemáticos (20 kg - 300 kg).
-* **Salida Esperada (Éxito):** Registrar un peso normal (ej. 65 kg) en la fecha actual devuelve un 201 Created.
-* **Salida Alternativa (Fallo forzado):** Introducir un peso irreal (ej. 10 kg) o asignar el registro a una fecha del futuro devuelve un 400 Bad Request.
+
+- **Objetivo:** Comprobar la robustez del registro de peso, asegurando que los datos médicos guardados sean realistas.
+- **Justificación:** Aplica pruebas de validación de límites de caja blanca sobre la conversión de tipos (strings a floats) y rangos matemáticos (20 kg - 300 kg).
+- **Salida esperada (éxito):** Registrar un peso normal (ej. 65 kg) en la fecha actual devuelve un 201 Created.
+- **Salida alternativa (fallo forzado):** Introducir un peso irreal (ej. 10 kg) o asignar el registro a una fecha del futuro devuelve un 400 Bad Request.
 
 #### 1.6. `test_flujo_alarma_sonada_confirmada` (Confirmación de recordatorio)
-* **Objetivo:** Validar el ciclo de vida completo de la toma de una medicación: desde que la alarma se dispara en el frontend hasta que el paciente confirma que se la ha tomado.
-* **Justificación:** Integra dos componentes del modelo (`Alarm` y `RegistroToma`). Verifica el cambio de estados en cascada y que las entidades se actualizan correctamente tras una secuencia de eventos.
-* **Salida Esperada (Éxito):**
-  1. Simular que suena devuelve 200 OK y crea un `RegistroToma` en estado PENDIENTE.
-  2. Enviar la confirmación actualiza ese registro a CONFIRMADA devolviendo 200 OK.
-* **Salida Alternativa:** Si se intenta confirmar un ID de registro que no existe, el sistema debe devolver un 404 Not Found.
+
+- **Objetivo:** Validar el ciclo de vida completo de la toma de una medicación: desde que la alarma se dispara en el frontend hasta que el paciente confirma que se la ha tomado.
+- **Justificación:** Integra dos componentes del modelo (`Alarm` y `RegistroToma`). Verifica el cambio de estados en cascada y que las entidades se actualizan correctamente tras una secuencia de eventos.
+- **Salida esperada (éxito):**
+  - Simular que suena devuelve 200 OK y crea un `RegistroToma` en estado `PENDIENTE`.
+  - Enviar la confirmación actualiza ese registro a `CONFIRMADA` devolviendo 200 OK.
+- **Salida alternativa:** Si se intenta confirmar un ID de registro que no existe, el sistema debe devolver un 404 Not Found.
 
 #### 1.7. `test_alarma_dias_y_eliminar` (Flujo de Alarmas Personalizadas)
-* **Objetivo:** Verificar la lógica de salto de días (Ej: Si hoy es sábado y creo una alarma para entre semana, la próxima fecha debe ser el lunes).
-* **Justificación:** Prueba de integración del motor de tiempo. Combina cálculos de fechas futuras y persistencia de datos.
-* **Salida Esperada:** La alarma generada salta al día correspondiente. Posteriormente, la eliminación devuelve código 200, y una búsqueda posterior de esa misma alarma devuelve un código 404 (No encontrada).
+
+- **Objetivo:** Verificar la lógica de salto de días (ej.: si hoy es sábado y creo una alarma para entre semana, la próxima fecha debe ser el lunes).
+- **Justificación:** Prueba de integración del motor de tiempo. Combina cálculos de fechas futuras y persistencia de datos.
+- **Salida esperada:** La alarma generada salta al día correspondiente. Posteriormente, la eliminación devuelve código 200, y una búsqueda posterior de esa misma alarma devuelve un código 404 (no encontrada).
 
 ---
 
 ### 2. Archivo: `backend/test_registro.py`
+
 Este archivo contiene las suites dedicadas exclusivamente a blindar la creación de nuevas cuentas, validando la seguridad de las contraseñas, los formatos de usuario y el aislamiento de las sesiones médicas.
 
 #### Suite 2.1: Validaciones de Seguridad (Caja Blanca)
+
 Verifican funciones matemáticas y expresiones regulares sin tocar la base de datos. Se busca romper los algoritmos forzando condiciones límite.
 
-* **`test_username_valido` y `test_username_invalido`:** Verifica que se admiten usuarios correctos (3 a 30 caracteres, minúsculas) y se rechazan formatos peligrosos (mayúsculas, tildes, símbolos, saltos de línea).
-* **`test_password_valida` y `test_password_invalida`:** Asegura que ninguna contraseña débil se cuele en la base de datos (rechaza contraseñas sin letras, sin números o muy cortas).
-* **`test_normalizar_y_username_desde_nombre`:** Prueba los algoritmos de migración y limpieza de texto, garantizando que transforma entradas como "José Luis" en "joseluis".
+- **`test_username_valido` y `test_username_invalido`:** Verifica que se admiten usuarios correctos (3 a 30 caracteres, minúsculas) y se rechazan formatos peligrosos (mayúsculas, tildes, símbolos, saltos de línea).
+- **`test_password_valida` y `test_password_invalida`:** Asegura que ninguna contraseña débil se cuele en la base de datos (rechaza contraseñas sin letras, sin números o muy cortas).
+- **`test_normalizar_y_username_desde_nombre`:** Prueba los algoritmos de migración y limpieza de texto, garantizando que transforma entradas como `"José Luis"` en `"joseluis"`.
 
 #### Suite 2.2: Rutas de Registro y Sesión (Caja Negra e Integración)
+
 Utilizan una base de datos en memoria y simulan el uso de la aplicación a través de rutas web.
 
-* **`test_registro_correcto`:** Simula el "camino feliz" de un usuario rellenando el formulario. Verifica la redirección 302 y la creación segura del usuario.
-* **`test_dos_pedros_no_se_mezclan`:** Garantiza que si dos personas se llaman igual, el sistema usa sus `usernames` para separarlos. La sesión generada debe coincidir estrictamente con el usuario exacto.
-* **`test_username_duplicado_incluso_con_mayusculas`:** Verifica que la base de datos impide colisiones (ej. registrar a "PEDRO" si ya existe "pedro"), devolviendo un HTTP 400.
-* **`test_registro_rechazos`:** Batería de pruebas de error (claves que no coinciden, roles inventados) para asegurar que el servidor no guarda datos corruptos y devuelve sistemáticamente código 400.
-* **`test_supervisor_nuevo_no_ve_ningun_dato`:** Cumple el principio de privacidad médica. Un supervisor recién registrado sin pacientes vinculados recibe un JSON vacío `[]` al consultar tomas y alertas.
-* **`test_login_por_username` y `test_migracion_usernames_antiguos`:** Valida que el sistema repara cuentas viejas automáticamente y permite iniciar sesión con la nueva estructura de nombres de usuario.
+- **`test_registro_correcto`:** Simula el "camino feliz" de un usuario rellenando el formulario. Verifica la redirección 302 y la creación segura del usuario.
+- **`test_dos_pedros_no_se_mezclan`:** Garantiza que si dos personas se llaman igual, el sistema usa sus usernames para separarlos. La sesión generada debe coincidir estrictamente con el usuario exacto.
+- **`test_username_duplicado_incluso_con_mayusculas`:** Verifica que la base de datos impide colisiones (ej. registrar a `"PEDRO"` si ya existe `"pedro"`), devolviendo un HTTP 400.
+- **`test_registro_rechazos`:** Batería de pruebas de error (claves que no coinciden, roles inventados) para asegurar que el servidor no guarda datos corruptos y devuelve sistemáticamente código 400.
+- **`test_supervisor_nuevo_no_ve_ningun_dato`:** Cumple el principio de privacidad médica. Un supervisor recién registrado sin pacientes vinculados recibe un JSON vacío `[]` al consultar tomas y alertas.
+- **`test_login_por_username` y `test_migracion_usernames_antiguos`:** Valida que el sistema repara cuentas viejas automáticamente y permite iniciar sesión con la nueva estructura de nombres de usuario.
 
 ---
 
 ### 3. Archivo: `backend/test_vinculos.py`
-Este archivo contiene las suites dedicadas a blindar la generación de vínculos mediante códigos seguros, asegurando que el acceso a datos médicos no puede ser vulnerado por fuerza bruta o suplantación.
+
+Este archivo contiene las suites dedicadas a blindar la generación de vínculos mediante códigos seguros y su posterior revocación, asegurando que el acceso a datos médicos solo existe mediante un vínculo autorizado por el paciente y que no puede ser vulnerado por fuerza bruta o suplantación.
 
 #### Suite 3.1: Generación y Validación de Códigos (Caja Blanca)
+
 Verifican la lógica pura de la creación criptográfica de códigos, su alfabeto y su formato.
 
-* **`test_codigo_longitud_y_alfabeto`:** Verifica que se generen siempre 8 caracteres dentro del alfabeto permitido.
-* **`test_sin_caracteres_ambiguos`:** Garantiza que caracteres confusos visualmente (0, O, 1, I) no se utilicen jamás, mitigando errores humanos al teclear.
-* **`test_codigos_distintos`:** Comprueba la alta aleatoriedad criptográfica, asegurando que 500 iteraciones no generan colisiones.
-* **`test_normalizar_y_formato`:** Comprueba que el formato devuelto es válido y rechaza longitudes excesivas o caracteres inválidos.
-* **`test_hash`:** Asegura que el código se cifra correctamente en SHA-256 (64 caracteres) y que la salida original nunca forma parte del hash almacenado.
-* **`test_formatear`:** Verifica el formato visual de 4-4 caracteres ("ABCD-EFGH").
+- **`test_codigo_longitud_y_alfabeto`:** Verifica que se generen siempre 8 caracteres dentro del alfabeto permitido.
+- **`test_sin_caracteres_ambiguos`:** Garantiza que caracteres confusos visualmente (0, O, 1, I) no se utilicen jamás, mitigando errores humanos al teclear.
+- **`test_codigos_distintos`:** Comprueba la alta aleatoriedad criptográfica, asegurando que 500 iteraciones no generan colisiones.
+- **`test_normalizar_y_formato`:** Comprueba que el formato devuelto es válido y rechaza longitudes excesivas o caracteres inválidos.
+- **`test_hash`:** Asegura que el código se cifra correctamente en SHA-256 (64 caracteres) y que la salida original nunca forma parte del hash almacenado.
+- **`test_formatear`:** Verifica el formato visual de 4-4 caracteres (`"ABCD-EFGH"`).
 
-#### Suite 3.2: Flujos de la API de Vínculos (Caja Negra e Integración)
-Requieren base de datos en memoria para simular las peticiones HTTP (GET/POST) entre el paciente, el supervisor y las rutas de validación.
+#### Suite 3.2: Flujos de la API de Vínculos: generar y canjear (Caja Negra e Integración)
 
-* **`test_generar_codigo`:** El paciente solicita un código y la API devuelve un código válido (con QR opcional), una caducidad de 10 minutos y almacena correctamente los datos en la tabla.
-* **`test_solo_se_guarda_el_hash`:** Comprueba directamente en la base de datos que el texto introducido jamás se guarda en plano. Solo persiste su representación cifrada (`hash`).
-* **`test_permisos_generar`:** Verifica que ni usuarios anónimos ni supervisores puedan ejecutar la acción de generar el código del paciente.
-* **`test_nuevo_codigo_invalida_el_anterior`:** Si un paciente genera un segundo código seguido, el primero queda obsoleto al instante impidiendo su uso.
-* **`test_canjear_correcto`:** Simula un supervisor vinculando su cuenta exitosamente tras recibir el código del paciente.
-* **`test_canjear_admite_minusculas_y_espacios`:** Asegura que la capa de normalización absorba errores tipográficos del supervisor (" abcd - EFgh ").
-* **`test_supervisor_vinculado_ve_el_sos`:** Validar el caso de uso final: Un supervisor que completa la vinculación pasa a tener acceso al endpoint SOS de ese paciente.
-* **`test_un_solo_uso` y `test_codigo_caducado`:** Evita que un segundo supervisor utilice el código ya gastado, y rechaza los intentos si han pasado más de 10 minutos.
-* **`test_mensaje_de_error_generico`:** Por seguridad, un código inexistente, ya usado o caducado debe devolver siempre el mismo mensaje genérico para no dar pistas en ataques.
-* **`test_bloqueo_tras_5_fallos` y `test_fallos_antiguos_no_cuentan`:** (Defensa contra fuerza bruta). A partir de 5 intentos de canje erróneos, la API devuelve HTTP 429 bloqueando al usuario por IP/Sesión en la ventana temporal, incluso si al sexto intento acertase.
+Requieren base de datos en memoria para simular las peticiones HTTP entre el paciente, el supervisor y las rutas de validación.
 
-### Suite 3.3: Rutas Web de Vínculos (Caja Negra e Integración)
+- **`test_generar_codigo`:** El paciente solicita un código y la API devuelve un código válido (con QR opcional), una caducidad de 10 minutos y almacena correctamente los datos en la tabla.
+- **`test_solo_se_guarda_el_hash`:** Comprueba directamente en la base de datos que el texto introducido jamás se guarda en plano. Solo persiste su representación cifrada (hash).
+- **`test_permisos_generar`:** Verifica que ni usuarios anónimos ni supervisores puedan ejecutar la acción de generar el código del paciente.
+- **`test_nuevo_codigo_invalida_el_anterior`:** Si un paciente genera un segundo código seguido, el primero queda obsoleto al instante impidiendo su uso.
+- **`test_canjear_correcto`:** Simula un supervisor vinculando su cuenta exitosamente tras recibir el código del paciente.
+- **`test_canjear_admite_minusculas_y_espacios`:** Asegura que la capa de normalización absorba errores tipográficos del supervisor (`" abcd - EFgh "`).
+- **`test_supervisor_vinculado_ve_el_sos`:** Valida el caso de uso final: un supervisor que completa la vinculación pasa a tener acceso al endpoint SOS de ese paciente.
+- **`test_un_solo_uso` y `test_codigo_caducado`:** Evita que un segundo supervisor utilice el código ya gastado, y rechaza los intentos si han pasado más de 10 minutos.
+- **`test_mensaje_de_error_generico`:** Por seguridad, un código inexistente, ya usado o caducado debe devolver siempre el mismo mensaje genérico para no dar pistas en ataques.
+- **`test_bloqueo_tras_5_fallos` y `test_fallos_antiguos_no_cuentan`:** (Defensa contra fuerza bruta). A partir de 5 intentos de canje erróneos, la API devuelve HTTP 429 bloqueando al usuario por IP/sesión en la ventana temporal, incluso si al sexto intento acertase.
+
+#### Suite 3.3: Desvinculación y Revocación de Vínculos (Caja Negra e Integración)
+
+Comprueban que tanto el supervisor (`DELETE /api/vinculos/pacientes/<id>`) como el paciente (`DELETE /api/vinculos/supervisores/<id>`) pueden deshacer un vínculo, que cada parte solo toca su propio lado y que el acceso a los datos del paciente desaparece en el acto. Refuerzan el Riesgo 3.5 (fuga de datos médicos) y dejan trazabilidad de los cambios, al tratarse de datos de salud (RGPD).
+
+**Desde el supervisor**
+
+- **`test_listar_pacientes_vinculados`:** Un supervisor sin vínculos recibe una lista vacía `[]`; tras vincularse con María, `GET /api/vinculos/pacientes` devuelve únicamente a María.
+- **`test_supervisor_se_desvincula`:** El supervisor se desvincula y recibe un 200 OK; su lista de dependientes queda vacía. Si después la paciente emite un SOS, el supervisor ya no lo ve en `/api/mis-alertas`.
+- **`test_desvincular_no_afecta_a_otro_supervisor`:** Con dos supervisores vinculados a la misma paciente, cuando uno se desvincula el otro mantiene su vínculo intacto.
+- **`test_desvincular_permisos_y_no_vinculado`:** Batería de errores: 404 si el supervisor no estaba vinculado a ese paciente, 401 sin sesión, 403 si quien lo intenta es un paciente y 404 si el identificador no existe.
+
+**Desde el paciente**
+
+- **`test_paciente_ve_sus_supervisores`:** El paciente consulta `GET /api/vinculos/supervisores`: lista vacía al principio y, tras vincular a Alberto y Lucía, ve a ambos. Garantiza que el paciente siempre sabe quién le supervisa.
+- **`test_paciente_quita_a_un_supervisor`:** El paciente revoca a Alberto (200 OK). Lucía sigue vinculada y, ante un nuevo SOS, la alerta llega a Lucía y ya no a Alberto.
+- **`test_paciente_quitar_permisos_y_no_vinculado`:** Batería de errores: 404 si ese supervisor no estaba vinculado, 401 sin sesión, 403 si quien lo intenta es un supervisor y 404 si el identificador no existe.
+
+**Ciclo de vida, historial y mensajes**
+
+- **`test_se_puede_volver_a_vincular_tras_desvincular`:** Tras quitar el vínculo, el paciente genera un código nuevo y el mismo supervisor puede volver a vincularse sin problemas.
+- **`test_historial_de_vinculos`:** Comprueba en la tabla `VinculoLog` que cada vínculo y desvinculación queda registrado, con la acción y quién la inició (supervisor o paciente), en el orden correcto.
+- **`test_mensajes_de_error_explican_el_motivo`:** Cuando un supervisor intenta generar un código o un paciente intenta canjearlo, la API devuelve 403 con un mensaje que explica la causa (por ejemplo, tener otra cuenta abierta en el mismo navegador) y no un simple `"Prohibido"`.
+
+#### Suite 3.4: Rutas Web de Vínculos (Caja Negra e Integración)
+
 Pruebas para comprobar la protección y renderizado de las vistas HTML relacionadas.
 
-* **`test_pagina_vincular_supervisor`:** El supervisor accede a la ruta web con un parámetro `?c=` en la URL (al leer un QR) y este se inyecta correctamente en el formulario.
-* **`test_pagina_vincular_bloqueada`:** Asegura que los pacientes o usuarios no autenticados sean redirigidos si intentan acceder a la vista del lector de códigos del supervisor.
-* **`test_codigo_en_la_url_no_inyecta_html`:** Prueba de ciberseguridad. Comprueba que parámetros maliciosos inyectados en el código de la URL (`<script>`) no se ejecutan (XSS).
-* **`test_pantalla_paciente_tiene_el_boton`:** Verifica que el Frontend se sirva correctamente al paciente con el botón para iniciar la vinculación disponible en la interfaz.
+- **`test_pagina_vincular_supervisor`:** El supervisor accede a la ruta web con un parámetro `?c=` en la URL (al leer un QR) y este se inyecta correctamente en el formulario.
+- **`test_pagina_vincular_bloqueada`:** Asegura que los pacientes o usuarios no autenticados sean redirigidos si intentan acceder a la vista del lector de códigos del supervisor.
+- **`test_codigo_en_la_url_no_inyecta_html`:** Prueba de ciberseguridad. Comprueba que parámetros maliciosos inyectados en el código de la URL (`<script>`) no se ejecutan (XSS).
+- **`test_pantalla_paciente_tiene_el_boton`:** Verifica que el frontend se sirva correctamente al paciente con el botón para iniciar la vinculación y con la lista "Mis supervisores" disponibles en la interfaz.
