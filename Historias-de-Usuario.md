@@ -120,7 +120,7 @@ Prioridad: MEDIA (Aporta cierta organización para revisar los avisos pendientes
 
 ***
 
-**[COMPLETADA] 22. Como usuario, quiero que mis datos de salud, alarmas y configuración estén respaldados periódicamente para no perder mi historial médico ni mis rutinas en caso de un fallo crítico del sistema.**
+**[COMPLETADA] 18. Como usuario, quiero que mis datos de salud, alarmas y configuración estén respaldados periódicamente para no perder mi historial médico ni mis rutinas en caso de un fallo crítico del sistema.**
 
 Descripción: Esta historia nace para mitigar el Riesgo 3.9 (Pérdida de datos) enfocándose en la resiliencia del servicio para el usuario. Cumple el criterio INVEST ya que aporta un gran valor de seguridad y confianza, es totalmente independiente de la interfaz, es estimable y su funcionalidad es verificable restaurando los datos.
 
@@ -135,7 +135,7 @@ Prioridad: ALTA (Crucial para garantizar que los pacientes no pierdan sus rutina
 
 ***
 
-**[COMPLETADA] 23. Como usuario dependiente, quiero recibir una advertencia visual si el reloj de mi dispositivo está desajustado respecto a la hora real, para evitar que mis alarmas suenen a horas incorrectas.**
+**[COMPLETADA] 19. Como usuario dependiente, quiero recibir una advertencia visual si el reloj de mi dispositivo está desajustado respecto a la hora real, para evitar que mis alarmas suenen a horas incorrectas.**
 
 Descripción: Funcionalidad orientada a resolver el Riesgo 3.13 protegiendo la rutina médica del paciente. Cumple INVEST al ser una historia valiosa, pequeña, independiente y fácilmente testeable forzando una hora incorrecta en el cliente.
 
@@ -233,7 +233,7 @@ Tamaño: GRANDE (Es necesario recuperar y organizar los datos históricos de la 
 Prioridad: ALTA (Esta funcionalidad permite al supervisor realizar un seguimiento más completo del tratamiento médico de su familiar. Gracias al historial y a la representación gráfica, podrá detectar posibles irregularidades y conocer la evolución de la adherencia a la medicación).
 
 ***
-**[COMPLETADA] 24. Como usuario dependiente, quiero poder generar un código seguro o mostrar un código QR de un solo uso para que mi supervisor se vincule a mí, garantizando que nadie más acceda a mis datos.**
+**[COMPLETADA] 20. Como usuario dependiente, quiero poder generar un código seguro o mostrar un código QR de un solo uso para que mi supervisor se vincule a mí, garantizando que nadie más acceda a mis datos.**
 
 Descripción: Expande la historia original de vinculación detallando los requisitos de privacidad (Riesgo 3.15). Cumple INVEST porque su valor reside en blindar la información del usuario, es independiente y testeable forzando ataques de adivinación.
 
@@ -248,7 +248,7 @@ Prioridad: MUY ALTA (Protege la privacidad médica, un requisito legal y funcion
 
 ***
 
-**[COMPLETADA] 25. Como usuario, quiero que mi supervisor solo pueda consultar mis gráficas y datos de salud en modo lectura, sin capacidad para modificarlos, para evitar que mi historial se altere por accidente.**
+**[COMPLETADA] 21. Como usuario, quiero que mi supervisor solo pueda consultar mis gráficas y datos de salud en modo lectura, sin capacidad para modificarlos, para evitar que mi historial se altere por accidente.**
 
 Descripción: Refuerza la privacidad médica definiendo un límite de permisos claro para el rol del supervisor. Cumple INVEST al ser un incremento concreto, testeable a nivel de backend y muy valioso para la integridad de los datos.
 
@@ -263,7 +263,7 @@ Prioridad: ALTA (Previene la corrupción de datos médicos por interacciones no 
 
 ***
 
-**26. Como usuario supervisor, quiero vincular y gestionar a varios familiares dependientes a la vez, organizándolos por pestañas en mi panel para supervisarlos simultáneamente de forma cómoda.**
+**22. Como usuario supervisor, quiero vincular y gestionar a varios familiares dependientes a la vez, organizándolos por pestañas en mi panel para supervisarlos simultáneamente de forma cómoda.**
 
 Descripción: Requisito fundamental de escalabilidad (Bloque P3). Cumple INVEST porque soluciona el problema de familias con varios mayores a cargo, siendo estimable y testeable visualmente.
 
@@ -340,7 +340,7 @@ Prioridad: MUY ALTA (Es una funcionalidad imprescindible para garantizar la priv
 
 ***
 
-**27. Como usuario dependiente con dificultades de visión, quiero que los avisos de mis alarmas se lean en voz alta y tener un modo de alto contraste para poder utilizar la aplicación de forma autónoma.**
+**23. Como usuario dependiente con dificultades de visión, quiero que los avisos de mis alarmas se lean en voz alta y tener un modo de alto contraste para poder utilizar la aplicación de forma autónoma.**
 
 Descripción: Requisito de accesibilidad (Bloque P1). Aporta un valor inmenso al público objetivo principal de la aplicación (personas mayores o dependientes), cumpliendo el criterio INVEST de forma clara e independiente.
 
