@@ -188,7 +188,7 @@ Tamaño: MEDIANO (La interfaz de confirmación es sencilla, pero es necesario co
 
 Prioridad: MUY ALTA (Es una funcionalidad fundamental para controlar el cumplimiento de los tratamientos médicos. Además, proporciona la información necesaria para que posteriormente el supervisor pueda consultar si el usuario está siguiendo correctamente su medicación).
 
-**13. Como usuario supervisor, quiero visualizar un historial y una gráfica de adherencia de los últimos 14 días para comprobar si se está cumpliendo correctamente con la medicación.**
+**[COMPLETADA] 13. Como usuario supervisor, quiero visualizar un historial y una gráfica de adherencia de los últimos 14 días para comprobar si se está cumpliendo correctamente con la medicación.**
 
 ***
 
