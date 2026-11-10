@@ -263,12 +263,12 @@ Prioridad: ALTA (Previene la corrupción de datos médicos por interacciones no 
 
 ***
 
-**22. Como usuario supervisor, quiero vincular y gestionar a varios familiares dependientes a la vez, organizándolos por pestañas en mi panel para supervisarlos simultáneamente de forma cómoda.**
+**[COMPLETADA] 22. Como usuario supervisor, quiero vincular y gestionar a varios familiares dependientes a la vez, organizándolos por pestañas en mi panel para supervisarlos simultáneamente de forma cómoda.**
 
-Descripción: Requisito fundamental de escalabilidad (Bloque P3). Cumple INVEST porque soluciona el problema de familias con varios mayores a cargo, siendo estimable y testeable visualmente.
+Descripción: Requisito fundamental de escalabilidad. Cumple INVEST porque soluciona el problema de familias con varios mayores a cargo, siendo estimable y testeable visualmente, vinculando a una cuenta varias cuentas dependientes.
 
 Criterios de aceptación:
-* El panel debe mostrar pestañas o elementos de navegación separados por cada paciente vinculado.****
+* El panel debe mostrar pestañas o elementos de navegación separados por cada paciente vinculado.
 * Si cualquier paciente emite un SOS (aunque no sea el de la pestaña actualmente activa), el panel debe hacer sonar la alarma y mostrar un aviso global ineludible.
 
 Tamaño: GRANDE (Afecta transversalmente a la arquitectura de la base de datos, las consultas a la API y la renderización dinámica de componentes visuales en el panel del supervisor).
