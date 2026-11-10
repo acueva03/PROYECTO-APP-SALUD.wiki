@@ -9,6 +9,13 @@ Para ello, hemos implementado **Pruebas de Unidad**, que representan la forma m�
 
 Para ejecutarlas, utilizamos el framework estándar `unittest` de Python, que nos permite instanciar un *Test Fixture* (una base de datos SQLite en memoria que se crea y destruye en cada prueba) para asegurar la total independencia de los casos de prueba (*Test Cases*).
 
+Los tests nuevos comparten una clase base, `BaseTest` (`backend/base_tests.py`), que encapsula ese *Test Fixture*:
+*   Fija `DATABASE_URL=sqlite:///:memory:` **antes** de importar la aplicación, de modo que los tests nunca tocan `app_salud.db` (Riesgo 3.27).
+*   **Se niega a arrancar** si la base de datos no es la de memoria, como seguro contra tests que destruyan datos reales.
+*   Crea en cada prueba dos usuarios (`maria`, dependiente, y `alberto`, supervisor con María vinculada) y ofrece un método `login()` para iniciar sesión rápidamente.
+
+Además, todos los tests se ejecutan automáticamente en **GitHub Actions** en cada *push* (con una cobertura mínima del 60 %), de forma que ningún cambio se integra sin pasar la batería completa.
+
 ---
 
 ## 2. Casos de Prueba (Test Cases)
@@ -156,3 +163,86 @@ Pruebas para comprobar la protección y renderizado de las vistas HTML relaciona
 - **`test_pagina_vincular_bloqueada`:** Asegura que los pacientes o usuarios no autenticados sean redirigidos si intentan acceder a la vista del lector de códigos del supervisor.
 - **`test_codigo_en_la_url_no_inyecta_html`:** Prueba de ciberseguridad. Comprueba que parámetros maliciosos inyectados en el código de la URL (`<script>`) no se ejecutan (XSS).
 - **`test_pantalla_paciente_tiene_el_boton`:** Verifica que el frontend se sirva correctamente al paciente con el botón para iniciar la vinculación y con la lista "Mis supervisores" disponibles en la interfaz.
+
+---
+
+### 4. Archivo: `backend/test_p5.py`
+
+Este archivo completa la cobertura de las rutas y funciones que no estaban probadas: permisos sobre recursos ajenos, la API de salud, las ventanas de tomas pendientes, el cálculo de fechas de las alarmas repetitivas y los casos límite del SOS y de las alarmas. Todas sus clases heredan de `BaseTest`, por lo que usan la base de datos en memoria y los usuarios `maria` (dependiente) y `alberto` (supervisor vinculado a ella).
+
+#### Suite 4.1: Permisos sobre recursos ajenos (Caja Negra e Integración)
+
+Refuerzan los Riesgos 3.5 y 3.22 (acceso no autorizado a datos de otro paciente) y el 3.14.2 (un usuario no puede borrar la alarma de otro).
+
+- **`test_atender_alerta_permisos`:**
+  - **Objetivo:** Garantizar que solo el supervisor vinculado al paciente puede marcar como atendida una alerta SOS.
+  - **Justificación:** Evalúa todas las ramas de autorización de `/api/alertas/<id>/atender`: sesión, rol, vínculo y existencia del recurso.
+  - **Salida esperada (éxito):** El supervisor vinculado recibe 200 OK y la alerta pasa a estado `ATENDIDA`.
+  - **Salidas alternativas (fallo forzado):** Sin sesión devuelve 401; un dependiente recibe 403; un supervisor no vinculado a ese paciente recibe 403 y la alerta sigue `ACTIVA`; un identificador inexistente devuelve 404.
+- **`test_alarma_ajena_403`:**
+  - **Objetivo:** Comprobar que un usuario no puede modificar ni hacer sonar la alarma de otro.
+  - **Justificación:** Cada operación sobre una alarma (cambiar estado, eliminar, registrar que ha sonado) debe verificar que la alarma pertenece al usuario de la sesión.
+  - **Salida esperada (fallo forzado bloqueado):** Sin sesión, eliminar devuelve 401. Con la sesión de María sobre una alarma de Alberto, cambiar el estado, eliminar y marcar como sonada devuelven 403, y la alarma sigue activa en la base de datos.
+
+#### Suite 4.2: API de salud del paciente (Caja Negra e Integración)
+
+- **`test_mi_salud`:**
+  - **Objetivo:** Validar `/api/mi-salud`, que alimenta la sección "Mis datos" del paciente.
+  - **Justificación:** Combina control de acceso y un cálculo (el IMC) que debe ser correcto con las dos representaciones posibles de la altura (centímetros o metros).
+  - **Salida esperada (éxito):** Con peso 60 kg y altura 160 cm, y también con 1,6 m, el IMC es 23,4. Sin ficha médica, el grupo sanguíneo es nulo.
+  - **Salidas alternativas:** Sin sesión devuelve 401; un supervisor recibe 403.
+- **`test_historial_tomas`:**
+  - **Objetivo:** Verificar el filtrado por días de `/api/mi-historial-tomas`.
+  - **Justificación:** Prueba de condiciones límite sobre el parámetro `dias`.
+  - **Salida esperada:** Con `dias=30` solo aparece la toma de hoy y no la de hace 40 días; con `dias=365` aparecen las dos; con un valor negativo se aplica un mínimo de 1 día; con un valor no numérico (`abc`) la API no falla y usa el valor por defecto (200 OK).
+
+#### Suite 4.3: Tomas pendientes (Caja Negra e Integración)
+
+- **`test_ventanas_de_6_y_24_horas`:**
+  - **Objetivo:** Comprobar que cada perfil ve las tomas sin confirmar dentro de su ventana de tiempo. Refuerza el Riesgo 3.7.3 (recuperar tomas perdidas) y el 3.17.3.
+  - **Justificación:** Se crean tomas con 1, 7 y 25 horas de antigüedad más una ya confirmada, para probar los límites de ambas ventanas.
+  - **Salida esperada:** La ventana de 6 horas (paciente, `/api/mis-tomas-pendientes`) devuelve solo la de 1 hora; la de 24 horas (supervisor, `/api/mis-tomas-supervisadas`) devuelve las de 1 y 7 horas. La toma de 25 horas y la confirmada no aparecen nunca.
+
+#### Suite 4.4: Fechas de alarmas repetitivas (Caja Blanca)
+
+Funciones puras, sin base de datos ni rutas. Cubren el Riesgo 3.13.2. Los casos usan fechas concretas de 2026 (7 de noviembre = sábado; el cambio de hora de octubre es el día 25).
+
+- **`test_primera_fecha_valida`:** Una alarma de lunes a viernes que empieza en sábado o domingo salta al lunes; si empieza en viernes se queda ese día; con una lista de días vacía se acepta cualquier día.
+- **`test_siguiente_fecha`:** Si la alarma ya ha sonado hoy, la siguiente fecha pasa al día siguiente válido (viernes a lunes, domingo a lunes); si suena antes de su hora (reloj adelantado) se queda en el mismo día.
+- **`test_cambio_de_hora_octubre`:** Del 24 al 25 y del 25 al 26 de octubre, el cálculo avanza exactamente un día, sin saltarse ni repetir ninguno. Se calcula con fechas y no con horas, por lo que el cambio de horario no le afecta.
+
+#### Suite 4.5: SOS y límites de las alarmas (Caja Negra e Integración)
+
+- **`test_sos_duplicado_devuelve_200`:**
+  - **Objetivo:** Evitar que pulsar SOS varias veces cree alertas duplicadas que saturen al supervisor.
+  - **Salida esperada:** La primera pulsación devuelve 201 Created; la segunda, con la primera aún activa, devuelve 200 OK, y solo existe una alerta en la base de datos.
+- **`test_hora_y_fecha_limite`:**
+  - **Objetivo:** Análisis de valores límite sobre la creación de alarmas (`/api/alarmas`).
+  - **Salida esperada (éxito):** Horas `00:00` y `23:59` devuelven 201; una fecha de ayer también es válida (margen de un día).
+  - **Salidas alternativas (fallo forzado):** Hora `24:00` y formato sin ceros (`7:5`) devuelven 400; una fecha inexistente (`2030-02-30`) devuelve 400; un título formado solo por espacios devuelve 400; una fecha de anteayer devuelve 400.
+- **`test_dos_alarmas_misma_hora`:**
+  - **Objetivo:** Riesgo 3.16: dos medicamentos a la misma hora no deben confundirse ni confirmarse en bloque.
+  - **Justificación:** Verifica que cada alarma genera su propio registro de toma y que reintentar el aviso de una alarma (el navegador reintenta si falla la red) no duplica registros.
+  - **Salida esperada:** Dos alarmas a las 08:00 producen dos registros de toma con identificadores distintos. Reintentar la primera devuelve el mismo identificador y el total sigue siendo 2.
+
+---
+
+### 5. Archivo: `backend/test_esquema.py`
+
+Prueba la función `comprobar_esquema()` (`backend/esquema.py`), que se ejecuta al arrancar la aplicación y compara las tablas y columnas de `models.py` con las de la base de datos real (Riesgos 3.19 y 3.26).
+
+- **`test_esquema_correcto`:**
+  - **Objetivo:** Verificar que no hay falsos positivos.
+  - **Salida esperada (éxito):** Con la base de datos creada a partir de los modelos, la función no lanza ninguna excepción.
+- **`test_detecta_columna_que_falta`:**
+  - **Objetivo:** Verificar que detecta un esquema desactualizado, que es el caso en que alguien añade una columna a `models.py` y olvida añadirla a `actualizar_columnas()`.
+  - **Justificación:** Se crea a propósito una tabla `users` incompleta (solo con `id` y `nombre`).
+  - **Salida alternativa (fallo forzado):** La función lanza un `RuntimeError` cuyo mensaje indica la columna que falta (por ejemplo, `users.username`), en lugar de dejar que la aplicación falle más tarde con un error 500.
+
+---
+
+## 6. Ejecución y comprobación automática
+
+*   **En local:** desde la carpeta `backend`, con `python -m unittest -v`. Antes conviene hacer una copia con `python backup_bd.py`. En Windows hace falta tener instalado el paquete `tzdata` (`pip install -r backend/requirements.txt`).
+*   **En GitHub Actions:** el flujo `.github/workflows/ci.yml` ejecuta todos los tests con `unittest discover` y mide la cobertura, que debe ser como mínimo del 60 %. El resultado se consulta en la pestaña *Actions* del repositorio.
+*   **Pruebas de JavaScript:** el código del navegador no tiene tests automáticos. Se revisa con ESLint (regla `no-undef` como error, ejecutada también en el CI) y con la lista de pruebas manuales de `doc/PRUEBAS_MANUALES.md`, que se repite antes de cada entrega.
