@@ -352,4 +352,145 @@ Tamaño: MEDIANO (Conlleva integrar y gestionar las Web Speech APIs nativas del 
 
 Prioridad: ALTA (La eficacia del sistema de salud disminuye drásticamente si el paciente objetivo es incapaz de leer o interactuar con los avisos).
 
+## Bloque E: Privacidad y Fiabilidad de las Rutinas
+***
+
+**[COMPLETADA] 24. Como usuario supervisor, quiero que, si mi familiar pulsa el botón SOS varias veces seguidas, me aparezca una única alerta, para no confundirme ni saturarme sobre cuántas emergencias hay realmente.**
+
+Descripción: Esta historia evita que los nervios de una persona en apuros llenen el panel del supervisor de avisos repetidos de la misma emergencia. Es independiente del resto de funcionalidades, aporta claridad al supervisor en un momento crítico, es pequeña y estimable, y se verifica pulsando el botón SOS dos veces seguidas y comprobando cuántas alertas aparecen.
+
+Criterios de aceptación:
+* Mientras una alerta SOS siga sin atender, nuevas pulsaciones del botón no generan alertas adicionales en el panel del supervisor.
+* El paciente recibe igualmente la confirmación de que su petición de ayuda ha sido enviada.
+
+Tamaño: PEQUEÑO (Solo hay que comprobar si ya existe una alerta activa del paciente antes de crear otra).
+
+Prioridad: ALTA (En una emergencia, un panel con avisos duplicados puede hacer perder tiempo o hacer pensar al supervisor que hay varios problemas distintos).
+
+***
+
+**[COMPLETADA] 25. Como usuario dependiente, quiero que solo mis supervisores vinculados puedan marcar mis alertas SOS como atendidas, para que nadie ajeno pueda dar por cerrada mi petición de ayuda.**
+
+Descripción: Esta historia protege la integridad de las emergencias: una alerta solo debe poder cerrarla quien realmente se encarga de cuidar al paciente. Es independiente, aporta una garantía de seguridad al paciente, es pequeña y estimable, y se verifica intentando atender una alerta con una cuenta que no está vinculada al paciente.
+
+Criterios de aceptación:
+* Solo un supervisor vinculado al paciente puede marcar como atendida una alerta de ese paciente.
+* Un supervisor que no esté vinculado al paciente no puede atender sus alertas, y la alerta sigue activa.
+* El propio paciente tampoco puede marcar su alerta como atendida.
+* Una persona que no ha iniciado sesión no puede atender ninguna alerta.
+
+Tamaño: PEQUEÑO (Se trata de comprobar el rol y el vínculo del usuario antes de cambiar el estado de la alerta).
+
+Prioridad: MUY ALTA (Si cualquiera pudiera cerrar una alerta SOS, una emergencia real podría quedar sin atender).
+
+***
+
+**[COMPLETADA] 26. Como usuario dependiente, quiero que nadie más pueda desactivar ni borrar mis alarmas de medicación, para que mis recordatorios solo cambien cuando yo lo decida.**
+
+Descripción: Esta historia protege las rutinas médicas del paciente frente a cambios hechos desde otra cuenta. Es independiente, aporta confianza en que los recordatorios de medicación son fiables, es pequeña y estimable, y se verifica iniciando sesión con otra cuenta e intentando modificar una alarma ajena.
+
+Criterios de aceptación:
+* Un usuario solo puede activar, desactivar o eliminar sus propias alarmas.
+* Si alguien intenta modificar la alarma de otra persona, la operación se rechaza y la alarma sigue igual.
+* Una persona que no ha iniciado sesión no puede tocar ninguna alarma.
+
+Tamaño: PEQUEÑO (Consiste en comprobar que la alarma pertenece al usuario que realiza la acción).
+
+Prioridad: ALTA (Una alarma de medicación desactivada por error o por otra persona puede suponer una toma olvidada).
+
+***
+
+**[COMPLETADA] 27. Como usuario dependiente, quiero que la aplicación me avise si intento crear una alarma con una hora o una fecha imposible, para no guardar un recordatorio que nunca sonaría.**
+
+Descripción: Esta historia evita que el paciente crea tener un recordatorio activo cuando en realidad no es válido. Es independiente, aporta tranquilidad al usuario, es pequeña y estimable, y se verifica intentando crear alarmas con datos incorrectos y comprobando que se rechazan.
+
+Criterios de aceptación:
+* La aplicación rechaza horas que no existen (por ejemplo, 24:00 o 25:99) y las que no tienen el formato correcto.
+* La aplicación rechaza fechas inexistentes (por ejemplo, el 30 de febrero) y fechas ya pasadas (se admite hasta el día anterior para evitar problemas por la zona horaria).
+* La aplicación rechaza alarmas sin descripción, o con una descripción formada solo por espacios.
+* Las horas válidas, desde las 00:00 hasta las 23:59, se aceptan sin problema.
+
+Tamaño: PEQUEÑO (Consiste en validar los datos antes de guardar la alarma y mostrar el mensaje de error).
+
+Prioridad: MEDIA (Es una ayuda importante, pero el usuario ya ve el resultado en el listado de alarmas).
+
+***
+
+**[COMPLETADA] 28. Como usuario dependiente, quiero que mis alarmas repetitivas suenen solo en los días que he elegido, incluso si las empiezo en fin de semana o cambia la hora del reloj, para no recibir avisos en días que no corresponden.**
+
+Descripción: Esta historia garantiza que las alarmas de medicación recurrentes (por ejemplo, de lunes a viernes) respeten el calendario del usuario. Es independiente, aporta fiabilidad en las rutinas diarias, es estimable y se verifica creando alarmas que empiezan en sábado o domingo y comprobando la fecha de su primer aviso.
+
+Criterios de aceptación:
+* Una alarma de lunes a viernes que se empieza a configurar en sábado o domingo suena por primera vez el lunes.
+* Una alarma de lunes a viernes que ya ha sonado un viernes pasa al lunes siguiente.
+* Una alarma sin días concretos elegidos suena todos los días.
+* El cambio de hora de octubre no hace que ninguna alarma se salte un día ni suene dos veces en el mismo día.
+
+Tamaño: MEDIANO (Hay que calcular correctamente la siguiente fecha en muchos casos distintos: fines de semana, cambio de semana y cambio de horario).
+
+Prioridad: ALTA (Una alarma de medicación en un día incorrecto, o que no suena el día que debe, afecta directamente al tratamiento).
+
+***
+
+**[COMPLETADA] 29. Como usuario dependiente, quiero ver al volver a abrir la aplicación las tomas de las últimas 6 horas que dejé sin confirmar, para poder tomar o confirmar una medicación que se me pasó.**
+
+Descripción: Esta historia cubre el caso en que el paciente no estaba delante del móvil cuando sonó la alarma. Es independiente, aporta una segunda oportunidad de cumplir el tratamiento, es pequeña y estimable, y se verifica dejando una toma sin confirmar y volviendo a abrir la aplicación.
+
+Criterios de aceptación:
+* Al abrir la aplicación aparecen las tomas sin confirmar de las últimas 6 horas.
+* Las tomas más antiguas de 6 horas no se muestran.
+* Las tomas ya confirmadas no aparecen en la lista de pendientes.
+
+Tamaño: PEQUEÑO (Consiste en consultar las tomas sin confirmar dentro de una ventana de tiempo y mostrarlas).
+
+Prioridad: ALTA (Permite recuperar a tiempo una medicación olvidada, que es la razón de ser de la aplicación).
+
+***
+
+**[COMPLETADA] 30. Como usuario supervisor, quiero ver los recordatorios de medicación que mi familiar ha dejado sin confirmar en las últimas 24 horas, para poder llamarle si se le ha olvidado una toma.**
+
+Descripción: Esta historia amplía el seguimiento del supervisor a un día completo, de modo que pueda detectar olvidos aunque no estuviera pendiente del panel en el momento. Depende de las confirmaciones de medicación (historia 12), es estimable y se verifica creando tomas sin confirmar de distinta antigüedad.
+
+Criterios de aceptación:
+* El panel del supervisor muestra los recordatorios sin confirmar de las últimas 24 horas de los familiares que tiene vinculados.
+* Los recordatorios más antiguos de 24 horas y los ya confirmados no aparecen.
+* Un supervisor sin pacientes vinculados no ve ningún recordatorio.
+
+Tamaño: PEQUEÑO (Es una consulta sobre los registros de toma ya existentes, filtrada por pacientes vinculados y por tiempo).
+
+Prioridad: ALTA (Es la herramienta con la que el supervisor puede reaccionar a una medicación olvidada).
+
+***
+
+**[COMPLETADA] 31. Como usuario dependiente, quiero consultar mis datos de salud (edad, peso, altura, IMC, grupo sanguíneo, alergias y medicación) en un solo apartado, para tenerlos siempre a mano.**
+
+Descripción: Esta historia reúne en una sola pantalla la información de salud básica del paciente. Es independiente, aporta comodidad y utilidad en una visita médica o ante una emergencia, es pequeña y estimable, y se verifica comparando lo que muestra la aplicación con los datos guardados.
+
+Criterios de aceptación:
+* El apartado "Mi salud" muestra los datos del usuario y, si no hay un dato, muestra un guion en su lugar.
+* El IMC se calcula correctamente a partir del peso y la altura.
+* Solo el propio paciente puede ver este apartado; un supervisor no accede a él desde la pantalla del paciente.
+* Una persona que no ha iniciado sesión no puede ver estos datos.
+
+Tamaño: PEQUEÑO (Consiste en leer los datos del usuario y de su ficha médica, y calcular el IMC).
+
+Prioridad: MEDIA (Es útil, pero no es imprescindible para el funcionamiento de las funciones principales).
+
+***
+
+**[COMPLETADA] 32. Como usuario dependiente, quiero consultar el registro de mis tomas de medicación de los últimos días, para saber qué he tomado y qué no.**
+
+Descripción: Esta historia permite al paciente revisar su propio cumplimiento del tratamiento. Es independiente, aporta autonomía y control, es pequeña y estimable, y se verifica registrando tomas en distintos días y comprobando cuáles aparecen en el registro.
+
+Criterios de aceptación:
+* El registro muestra, por defecto, las tomas de los últimos 30 días, con su fecha, hora, medicamento y si fue confirmada o no.
+* Las tomas más antiguas del periodo consultado no aparecen.
+* La aplicación sigue funcionando si se pide un periodo no válido, usando el valor por defecto.
+
+Tamaño: PEQUEÑO (Es una consulta de los registros de toma del propio usuario, filtrada por fechas).
+
+Prioridad: MEDIA (Complementa la gráfica de adherencia, pero no es imprescindible para el uso diario).
+
+***
+
 ***
