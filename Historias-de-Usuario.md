@@ -265,7 +265,7 @@ Prioridad: ALTA (Previene la corrupción de datos médicos por interacciones no 
 
 **[COMPLETADA] 22. Como usuario supervisor, quiero vincular y gestionar a varios familiares dependientes a la vez, organizándolos por pestañas en mi panel para supervisarlos simultáneamente de forma cómoda.**
 
-Descripción: Requisito fundamental de escalabilidad. Cumple INVEST porque soluciona el problema de familias con varios mayores a cargo, siendo estimable y testeable visualmente, vinculando a una cuenta varias cuentas dependientes.
+Descripción: Contempla la gestión multipaciente por parte del supervisor, permitiéndole enlazar y administrar a varios familiares dependientes desde un panel unificado para realizar un seguimiento simultáneo y eficiente. Asimismo, aporta un alto valor práctico al centralizar el cuidado de varias personas a la vez. Su alcance está acotado a la adición y gestión de vinculaciones, lo que permite evaluar el esfuerzo necesario para completarla dentro de un Sprint y validar su comportamiento verificando la correcta visualización e integración de los perfiles asociados en el sistema.
 
 Criterios de aceptación:
 * El panel debe mostrar pestañas o elementos de navegación separados por cada paciente vinculado.
