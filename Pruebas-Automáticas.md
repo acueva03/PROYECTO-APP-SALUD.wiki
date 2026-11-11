@@ -9,6 +9,8 @@ Para ello, hemos implementado **Pruebas de Unidad**, que representan la forma m�
 
 Para ejecutarlas, utilizamos el framework estándar `unittest` de Python, que nos permite instanciar un *Test Fixture* (una base de datos SQLite en memoria que se crea y destruye en cada prueba) para asegurar la total independencia de los casos de prueba (*Test Cases*).
 
+Incluimos también alguna que otra **Prueba de Integración**, para probar ciertas "conexiones". Su objetivo es asegurar que la información fluye correctamente entre las distintas partes de la arquitectura.
+
 Los tests nuevos comparten una clase base, `BaseTest` (`backend/base_tests.py`), que encapsula ese *Test Fixture*:
 *   Fija `DATABASE_URL=sqlite:///:memory:` **antes** de importar la aplicación, de modo que los tests nunca tocan `app_salud.db` (Riesgo 3.27).
 *   **Se niega a arrancar** si la base de datos no es la de memoria, como seguro contra tests que destruyan datos reales.
@@ -238,7 +240,47 @@ Prueba la función `comprobar_esquema()` (`backend/esquema.py`), que se ejecuta 
   - **Objetivo:** Verificar que detecta un esquema desactualizado, que es el caso en que alguien añade una columna a `models.py` y olvida añadirla a `actualizar_columnas()`.
   - **Justificación:** Se crea a propósito una tabla `users` incompleta (solo con `id` y `nombre`).
   - **Salida alternativa (fallo forzado):** La función lanza un `RuntimeError` cuyo mensaje indica la columna que falta (por ejemplo, `users.username`), en lugar de dejar que la aplicación falle más tarde con un error 500.
+---
+### 6. Archivo: `backend/test_sesion.py`
 
+Este archivo contiene las suites dedicadas exclusivamente a blindar el sistema de autenticación contra ataques de fuerza bruta (Riesgo 3.15) y a garantizar la persistencia prolongada de las sesiones para mejorar la accesibilidad y evitar cortes abruptos (Riesgo 3.17). Se apoya en una base de datos en memoria para simular múltiples intentos de acceso consecutivos.
+
+#### Suite 6.1: Seguridad de Cookies y Claves (Riesgo 3.15 - Caja Blanca)
+Pruebas enfocadas en verificar la configuración criptográfica del servidor y las cabeceras HTTP de las sesiones antes de procesar cualquier dato.
+
+- **`test_secret_key_no_esta_en_el_codigo`:**
+  - **Objetivo:** Verificar que la clave secreta que firma las sesiones se inyecta desde el entorno (`.env`) y no utiliza el valor vulnerable por defecto.
+  - **Justificación:** Prueba de caja blanca sobre el diccionario de configuración de Flask para evitar firmas de sesión falsificables.
+  - **Salida esperada (éxito):** La clave activa es distinta a la cadena de desarrollo original y tiene una longitud igual o superior a 32 caracteres.
+- **`test_cookie_httponly_y_samesite`:**
+  - **Objetivo:** Comprobar que la cookie de sesión está protegida contra robo por scripts (XSS) y falsificación de peticiones cruzadas (CSRF).
+  - **Salida esperada (éxito):** Las cabeceras de respuesta (`Set-Cookie`) tras un login exitoso incluyen obligatoriamente los flags `HttpOnly` y `SameSite=Lax`.
+
+#### Suite 6.2: Bloqueo de Login por Fuerza Bruta (Riesgo 3.15 - Caja Negra e Integración)
+Pruebas que simulan ataques reiterados contra el formulario de inicio de sesión para comprobar el aislamiento de la amenaza en la base de datos temporal `IntentoLogin`.
+
+- **`test_bloqueo_tras_5_fallos_de_login`:**
+  - **Objetivo:** Validar que el sistema bloquea los intentos de autenticación tras 5 fallos consecutivos en menos de 10 minutos.
+  - **Salida esperada (fallo forzado bloqueado):** Al sexto intento, incluso introduciendo la contraseña correcta, el servidor deniega el acceso devolviendo HTTP 429 (Too Many Requests) y un mensaje de bloqueo. La sesión no se inicia.
+- **`test_bloqueo_afecta_solo_al_usuario_que_falla`:**
+  - **Objetivo:** Garantizar que el bloqueo aísla el ataque limitándolo al par usuario-IP, sin afectar a otros usuarios legítimos que compartan la misma red (ej. misma casa).
+  - **Salida esperada (éxito):** Tras agotar los intentos y bloquear a "pedro", iniciar sesión con la cuenta de "ana" desde la misma IP devuelve un HTTP 302 Found y permite el acceso normal.
+- **`test_usuario_inexistente_tambien_se_bloquea`:**
+  - **Objetivo:** Evitar la vulnerabilidad de enumeración de usuarios (adivinar quién está registrado).
+  - **Salida alternativa (fallo forzado):** Fallar 5 veces con un nombre de usuario que no existe ("nadie") devuelve igualmente HTTP 429, impidiendo que un atacante deduzca si la cuenta es real o no según la respuesta del servidor.
+- **`test_fallos_antiguos_no_cuentan` y `test_login_correcto_pone_el_contador_a_cero`:**
+  - **Objetivo:** Comprobar la lógica de limpieza de los contadores temporales de fallos.
+  - **Salida esperada (éxito):** Los intentos fallidos con más de 10 minutos de antigüedad son descartados, permitiendo el login exitoso (HTTP 302). Asimismo, acertar la contraseña borra instantáneamente cualquier historial de fallos recientes de ese usuario, dejando el contador a cero.
+
+#### Suite 6.3: Persistencia de Sesiones (Riesgo 3.17 - Caja Blanca e Integración)
+Pruebas que aseguran que la sesión del usuario no expirará al cerrar el navegador accidentalmente, facilitando la usabilidad para pacientes mayores.
+
+- **`test_duracion_configurada_30_dias`:**
+  - **Objetivo:** Verificar que la configuración global de Flask establece un tiempo de vida prolongado para las sesiones.
+  - **Salida esperada (éxito):** La variable `PERMANENT_SESSION_LIFETIME` es exactamente igual a un `timedelta` de 30 días.
+- **`test_login_crea_sesion_permanente` y `test_registro_tambien_crea_sesion_permanente`:**
+  - **Objetivo:** Asegurar que los flujos de creación de sesión (tanto en registro como en inicio) emiten cookies persistentes y no de sesión temporal.
+  - **Salida esperada (éxito):** Tras enviar el formulario de login o de registro (recibiendo un HTTP 302), la cookie de sesión generada incluye explícitamente el atributo de caducidad `Expires=`. Además, el objeto de sesión interno confirma que `session.permanent` es `True`.
 ---
 
 ## 6. Ejecución y comprobación automática
