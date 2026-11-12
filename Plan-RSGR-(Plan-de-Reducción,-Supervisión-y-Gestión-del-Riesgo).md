@@ -17,9 +17,9 @@ Extrayendo los datos de la Matriz SQAS-SEI de la Fase 1, los riesgos más inmine
 | **3.9** | (R12) Pérdida de datos al reiniciar. | **H** | Implementado |
 | **3.10** | (R16) Falta de pruebas con usuarios reales. | **H** | Pendiente (sesión al final del Sprint) |
 | **3.11** | (R23) Fallo de persistencia de alarmas. | **H** | Implementado |
-| **3.12** | (R24) Alarmas que solo suenan con la pestaña abierta. | **IN** | Implementado (3.12.2: falta la prueba en móvil real) |
+| **3.12** | (R24) Alarmas que solo suenan con la pestaña abierta. | **IN** | Implementado (prueba 3.12.2 en móvil real completada) |
 | **3.13** | (R28) Reloj del dispositivo y fechas de alarmas repetitivas. | **IN** | Parcial (en curso) |
-| **3.14** | (R29) Borrado accidental de una alarma de medicación. | **IN** | Implementado, salvo la interfaz de 3.14.3 en el panel del supervisor |
+| **3.14** | (R29) Borrado accidental de una alarma de medicación. | **IN** | Implementado (incluida la interfaz 3.14.3 en el panel del supervisor) |
 | **3.15** | (R30) Secretos y credenciales débiles en el código. | **IN** | En curso |
 | **3.16** | (R32) Confirmación en bloque de tomas. | **IN** | Implementado |
 | **3.17** | (R25) Sesión caducada tratada como «sin conexión». | **H** | Parcial (redirige en 401, sin banner) |
