@@ -2,7 +2,7 @@
 Dado que nuestro software procesa emergencias de salud (alertas SOS), se requiere aplicar una estrategia **proactiva**. La gestión del riesgo es la actividad **prioritaria** del proyecto. Este documento establece los pasos exactos para prevenir y reaccionar ante los problemas más graves, minimizando su impacto en el paciente.
 
 ## 2. Priorización de Riesgos del Proyecto
-Extrayendo los datos de la Matriz SQAS-SEI de la Fase 1, los riesgos más inminentes e intolerables (**IN**) y los de nivel alto (**H**) en los que se concentrará el equipo son los siguientes. La columna *Estado* refleja la situación a 07/11/2026 y se revisa en cada Sprint Planning.
+Extrayendo los datos de la Matriz SQAS-SEI de la Fase 1, los riesgos más inminentes e intolerables (**IN**) y los de nivel alto (**H**) en los que se concentrará el equipo son los siguientes. La columna *Estado* refleja la situación tras los avances de accesibilidad y pantalla del paciente (noviembre de 2026) y se revisa en cada Sprint Planning.
 
 | ID | Riesgo Priorizado | Nivel | Estado |
 |---|---|---|---|
@@ -17,20 +17,20 @@ Extrayendo los datos de la Matriz SQAS-SEI de la Fase 1, los riesgos más inmine
 | **3.9** | (R12) Pérdida de datos al reiniciar. | **H** | Implementado |
 | **3.10** | (R16) Falta de pruebas con usuarios reales. | **H** | Pendiente (sesión al final del Sprint) |
 | **3.11** | (R23) Fallo de persistencia de alarmas. | **H** | Implementado |
-| **3.12** | (R24) Alarmas que solo suenan con la pestaña abierta. | **IN** | Pendiente |
+| **3.12** | (R24) Alarmas que solo suenan con la pestaña abierta. | **IN** | Implementado (3.12.2: falta la prueba en móvil real) |
 | **3.13** | (R28) Reloj del dispositivo y fechas de alarmas repetitivas. | **IN** | Parcial (en curso) |
-| **3.14** | (R29) Borrado accidental de una alarma de medicación. | **IN** | Pendiente |
+| **3.14** | (R29) Borrado accidental de una alarma de medicación. | **IN** | Implementado, salvo la interfaz de 3.14.3 en el panel del supervisor |
 | **3.15** | (R30) Secretos y credenciales débiles en el código. | **IN** | En curso |
-| **3.16** | (R32) Confirmación en bloque de tomas. | **IN** | Pendiente |
+| **3.16** | (R32) Confirmación en bloque de tomas. | **IN** | Implementado |
 | **3.17** | (R25) Sesión caducada tratada como «sin conexión». | **H** | Parcial (redirige en 401, sin banner) |
-| **3.18** | (R26) Errores de JavaScript ocultos por `catch` genéricos. | **H** | Parcial (ESLint en CI; faltan los `catch` y `sos.js`) |
+| **3.18** | (R26) Errores de JavaScript ocultos por `catch` genéricos. | **H** | Implementado |
 | **3.19** | (R27) Desajuste entre modelo y base de datos. | **H** | Implementado |
 | **3.20** | (R31) Datos médicos en GitHub. | **H** | Implementado |
 | **3.21** | (R33) Fuerza bruta del código de vinculación. | **IN** | En curso |
 | **3.22** | (R34) Supervisor no autorizado accede a datos de un paciente. | **IN** | En curso |
 | **3.23** | (R35) Fallo de la cámara o del escáner QR. | **H** | En curso |
 | **3.24** | (R36) Incumplimiento del RGPD (datos de salud). | **IN** | En curso |
-| **3.25** | (R37) Accesibilidad insuficiente para personas mayores. | **H** | Pendiente |
+| **3.25** | (R37) Accesibilidad insuficiente para personas mayores. | **H** | Implementado en la pantalla del paciente (3.25.2: Lighthouse/axe hecho con axe-core; faltan las sesiones con usuarios, ligadas a 3.10) |
 | **3.26** | (R38) Pérdida de datos al migrar el esquema. | **H** | Implementado |
 | **3.27** | (R39) Tests que destruyen la base de datos real. | **IN** | Implementado |
 

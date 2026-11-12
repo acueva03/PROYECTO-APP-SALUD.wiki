@@ -283,6 +283,72 @@ Pruebas que aseguran que la sesión del usuario no expirará al cerrar el navega
   - **Salida esperada (éxito):** Tras enviar el formulario de login o de registro (recibiendo un HTTP 302), la cookie de sesión generada incluye explícitamente el atributo de caducidad `Expires=`. Además, el objeto de sesión interno confirma que `session.permanent` es `True`.
 ---
 
+### 7. Archivo: `backend/test_paciente_riesgos.py`
+
+Este archivo contiene la batería de pruebas (16 tests automatizados) desarrollada para verificar de forma rigurosa las medidas de reducción y supervisión de los riesgos críticos en la pantalla del paciente: el borrado accidental de alarmas (Riesgo 3.14), la confirmación en bloque de tomas (Riesgo 3.16) y la detección de alarmas no sonadas por inactividad de la pantalla (Riesgo 3.12.3). Se apoya en `BaseTest` con base de datos SQLite en memoria.
+
+#### Suite 7.1: Borrado Lógico y Papelera de Alarmas (Riesgo 3.14 - `TestBorradoLogico`)
+Pruebas dirigidas a garantizar que ninguna alarma se destruye físicamente de la base de datos al ser eliminada y que puede ser recuperada por el paciente o su supervisor legítimo.
+
+- **`test_eliminar_no_borra_la_fila`:**
+  - **Objetivo:** Verificar que la petición `DELETE /api/alarmas/<id>` realiza un borrado lógico en lugar de un `DELETE` SQL.
+  - **Salida esperada (éxito):** La alarma permanece en la base de datos con `eliminada = True` y su marca de tiempo `eliminada_en`. Un segundo intento de eliminación devuelve HTTP 404 Not Found.
+- **`test_eliminada_no_se_lista_ni_suena`:**
+  - **Objetivo:** Asegurar que una alarma eliminada queda excluida de las consultas habituales y no genera tomas ni puede activarse.
+  - **Salida esperada (éxito):** `GET /api/mis-alarmas?todas=1` no incluye la alarma, invocar `/sonada` devuelve 404 sin crear registros en `RegistroToma`, e intentar activarla vía `PATCH` devuelve 404.
+- **`test_papelera_y_recuperar`:**
+  - **Objetivo:** Comprobar el flujo completo de la papelera de reciclaje (últimos 30 días) y la restauración de recordatorios.
+  - **Salida esperada (éxito):** La alarma borrada figura en `GET /api/mis-alarmas-eliminadas`. Al llamar a `POST /api/alarmas/<id>/restaurar`, la alarma vuelve a las activas y desaparece de la papelera. Intentar restaurar una alarma ya activa devuelve HTTP 409 Conflict.
+- **`test_recuperar_permisos`:**
+  - **Objetivo:** Validar la matriz de autorización para restaurar alarmas eliminadas.
+  - **Salida esperada (éxito y fallos controlados):** Sin sesión devuelve HTTP 401; otro paciente ajeno o un supervisor no vinculado reciben HTTP 403; y el supervisor vinculado al paciente sí puede restaurarla satisfactoriamente (HTTP 200).
+- **`test_recuperar_alarma_pasada_la_reprograma`:**
+  - **Objetivo:** Evitar que una alarma cuya hora ya pasó se dispare inmediatamente como «perdida» al ser recuperada.
+  - **Salida esperada (éxito):** La fecha y hora de la alarma restaurada se mueven automáticamente al futuro.
+- **`test_supervisor_ve_eliminadas_aparte`:**
+  - **Objetivo:** Comprobar que el supervisor puede auditar las alarmas eliminadas por su familiar desde el endpoint de medicación.
+  - **Salida esperada (éxito):** La alarma no aparece en `alarmas`, pero sí en la lista `eliminadas` del JSON recibido por el supervisor.
+- **`test_papelera_solo_para_pacientes`:**
+  - **Objetivo:** Restringir el acceso a la papelera únicamente al rol dependiente.
+  - **Salida esperada (fallo controlado):** Un supervisor o usuario anónimo reciben 403 o 401 respectivamente.
+
+#### Suite 7.2: Confirmación Individualizada y Reversión de Tomas (Riesgo 3.16 - `TestConfirmacionIndividual`)
+Pruebas que evalúan el desacoplamiento de medicamentos concurrentes y la capacidad de deshacer una toma confirmada por error.
+
+- **`test_confirmar_una_no_confirma_la_otra`:**
+  - **Objetivo:** Verificar que ante dos alarmas a la misma hora, confirmar una no altera el estado de la otra.
+  - **Salida esperada (éxito):** Tras confirmar la toma 1, esta pasa a `CONFIRMADA` mientras que la toma 2 permanece en `PENDIENTE` tanto en la base de datos como en `GET /api/mis-tomas-supervisadas`.
+- **`test_pendientes_traen_la_dosis`:**
+  - **Objetivo:** Comprobar que los avisos de tomas pendientes incluyen la dosis asociada para su renderizado independiente.
+  - **Salida esperada (éxito):** El objeto devuelto por `/api/mis-tomas-pendientes` contiene el campo `dosis` con su valor correspondiente.
+- **`test_deshacer_devuelve_a_pendiente`:**
+  - **Objetivo:** Permitir la reversión de una confirmación accidental dentro del margen de 1 minuto.
+  - **Salida esperada (éxito):** `POST /api/tomas/<id>/deshacer` devuelve HTTP 200, restablece el estado a `PENDIENTE` y limpia `confirmada_en`. Un segundo intento devuelve HTTP 409.
+- **`test_deshacer_caduca`:**
+  - **Objetivo:** Validar que la ventana de reversión expira transcurrido el tiempo límite.
+  - **Salida esperada (fallo forzado):** Si la toma se confirmó hace más de 90 segundos, el endpoint rechaza la petición con HTTP 409 y mantiene la toma como `CONFIRMADA`.
+- **`test_deshacer_permisos`:**
+  - **Objetivo:** Proteger el endpoint de reversión frente a accesos no autorizados.
+  - **Salida esperada (fallos controlados):** Peticiones sin sesión devuelven 401 y usuarios ajenos reciben 403.
+
+#### Suite 7.3: Detección de Alarmas No Sonadas en el Móvil (Riesgo 3.12.3 - `TestAlarmasSinSonar`)
+Pruebas del mecanismo de vigilancia proactiva para alertar al supervisor ante alarmas que no se activaron en el cliente.
+
+- **`test_alarma_pasada_sin_sonar_avisa_al_supervisor`:**
+  - **Objetivo:** Verificar que una alarma activa programada cuya hora pasó hace más de 15 minutos sin evento sonado es notificada al supervisor.
+  - **Salida esperada (éxito):** El endpoint `/api/mis-tomas-supervisadas` incluye el elemento con `sin_sonar: true`, la dosis y el tiempo transcurrido (`creado`).
+- **`test_margen_de_15_minutos`:**
+  - **Objetivo:** Comprobar que no se generan falsos positivos con alarmas que aún están en margen de sonada (ej. hace 5 minutos) o futuras.
+  - **Salida esperada (éxito):** La lista de alarmas `sin_sonar` devuelta está vacía.
+- **`test_no_avisa_si_sono_esta_eliminada_o_desactivada`:**
+  - **Objetivo:** Confirmar que no se avisa si la alarma llegó a sonar (creó `RegistroToma`), si está inactiva (`activa = False`) o si fue borrada (`eliminada = True`).
+  - **Salida esperada (éxito):** Ninguna alarma descartada genera alertas espurias en el supervisor.
+- **`test_solo_la_ve_su_supervisor`:**
+  - **Objetivo:** Garantizar la privacidad y aislamiento de las advertencias entre familias.
+  - **Salida esperada (éxito):** Un supervisor vinculado ve el aviso y otro supervisor no vinculado recibe una lista vacía.
+---
+---
+
 ## 6. Ejecución y comprobación automática
 
 *   **En local:** desde la carpeta `backend`, con `python -m unittest -v`. Antes conviene hacer una copia con `python backup_bd.py`. En Windows hace falta tener instalado el paquete `tzdata` (`pip install -r backend/requirements.txt`).

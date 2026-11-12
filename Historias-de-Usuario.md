@@ -340,17 +340,21 @@ Prioridad: MUY ALTA (Es una funcionalidad imprescindible para garantizar la priv
 
 ***
 
-**23. Como usuario dependiente con dificultades de visión, quiero que los avisos de mis alarmas se lean en voz alta y tener un modo de alto contraste para poder utilizar la aplicación de forma autónoma.**
+**[COMPLETADA] 23. Como usuario dependiente con dificultades de visión, quiero que los avisos de mis alarmas se lean en voz alta y tener un modo de alto contraste para poder utilizar la aplicación de forma autónoma.**
 
-Descripción: Requisito de accesibilidad (Bloque P1). Aporta un valor inmenso al público objetivo principal de la aplicación (personas mayores o dependientes), cumpliendo el criterio INVEST de forma clara e independiente.
+Descripción: Esta historia da respuesta al requisito de accesibilidad para personas mayores o con dificultades visuales (mitigación del Riesgo 3.25). Cumple rigurosamente el criterio INVEST: es independiente al articularse mediante variables CSS modulares y APIs nativas del navegador; aporta un valor indispensable de inclusión y autonomía personal para el colectivo de pacientes dependientes; es estimable y su tamaño es abordable dentro del ciclo de desarrollo; y es totalmente testeable mediante lectores de pantalla, auditorías automáticas de accesibilidad con axe-core (WCAG 2.2 AA) y mediciones de contraste de color.
 
 Criterios de aceptación:
-* La aplicación contará con un panel de ajustes para modificar el tamaño de letra y los contrastes cromáticos.
-* Al activarse una alarma o recordatorio, el sistema utilizará síntesis de voz para leer el contenido del aviso en voz alta.
+* La interfaz dispone de un panel desplegable de «Ajustes de letra, contraste y voz» que permite seleccionar entre tamaño de letra normal, grande (125 %) o muy grande (150 %), activar modo de alto contraste, activar la lectura en voz alta de los avisos y desactivar animaciones.
+* Las preferencias de accesibilidad del usuario se guardan de forma persistente en el dispositivo del paciente (`localStorage`) y se restablecen automáticamente en posteriores visitas.
+* Al activarse cualquier aviso de alarma o recordatorio, el sistema lo lee en voz alta mediante síntesis de voz (`speechSynthesis`) en español y a velocidad moderada, atenuando temporalmente el volumen de la alarma sonora mientras habla para que el mensaje sea comprensible. Se incluye además un botón interactivo para releer el aviso en voz alta a petición del usuario.
+* El contraste de color satisface las pautas WCAG 2.2 AA: los bordes de campos tienen un ratio de 4,76:1 sobre blanco (frente al mínimo exigido de 3:1), el botón SOS cuenta con 4,98:1 en modo normal y 9,6:1 en alto contraste (con texto negro sobre blanco 21:1), y la auditoría automática con axe-core arroja 0 fallos de accesibilidad.
+* Los elementos interactivos y botones táctiles poseen unas dimensiones mínimas de 44×44 px, garantizando su pulsación táctil sin dificultad y evitando el desplazamiento (scroll) horizontal en pantallas móviles estrechas incluso con el tamaño de letra al 150 %.
+* Se definen dos regiones `aria-live` (educada y urgente) permanentes en el DOM, y los avisos de alarma emplean el patrón de accesibilidad `alertdialog` asignando el foco automáticamente al primer botón de acción.
 
-Tamaño: MEDIANO (Conlleva integrar y gestionar las Web Speech APIs nativas del navegador, además de persistir las preferencias de visualización).
+Tamaño: MEDIANO (Conlleva integrar la Web Speech API con gestión de volúmenes de audio, atributos ARIA, reestructuración accesible de estilos CSS y persistencia en cliente).
 
-Prioridad: ALTA (La eficacia del sistema de salud disminuye drásticamente si el paciente objetivo es incapaz de leer o interactuar con los avisos).
+Prioridad: MUY ALTA (La accesibilidad es indispensable para que los pacientes de edad avanzada o con deterioro visual puedan utilizar la plataforma de forma segura y sin asistencia continua).
 
 ## Bloque E: Privacidad y Fiabilidad de las Rutinas
 ***
@@ -492,5 +496,90 @@ Tamaño: PEQUEÑO (Es una consulta de los registros de toma del propio usuario, 
 Prioridad: MEDIA (Complementa la gráfica de adherencia, pero no es imprescindible para el uso diario).
 
 ***
+
+## Bloque F: Seguridad, Resiliencia y Mitigación de Riesgos en la Pantalla del Paciente
+***
+
+**[COMPLETADA] 33. Como usuario dependiente, quiero que la pantalla de mi móvil no se apague sola mientras uso la app y recibir avisos claros para mantenerla activa, para asegurarme de que mis alarmas de medicación suenan a su hora.**
+
+Descripción: Esta historia mitiga la limitación técnica de los dispositivos móviles por la cual las aplicaciones web en pestañas inactivas o con pantalla bloqueada sufren estrangulamiento (*throttling*) de temporizadores y silenciamiento de audio (mitigación del Riesgo 3.12). Cumple el criterio INVEST al ser independiente del servidor, de altísimo valor para evitar que un paciente omita una toma vital, estimable mediante el uso de la *Screen Wake Lock API*, acotada en tamaño y testeable comprobando la retención de pantalla activa y el refresco inmediato de alarmas al cambiar la visibilidad de la pestaña (`visibilitychange`).
+
+Criterios de aceptación:
+* La pantalla del paciente presenta un aviso visible y fijo: «Mantén esta pantalla abierta y con el volumen subido», que permanece accesible en todo momento para recordar las condiciones de funcionamiento del sonido en navegadores móviles.
+* La aplicación solicita mantener la pantalla encendida mediante la *Screen Wake Lock API* (`navigator.wakeLock.request('screen')`) de forma automática mientras la página esté visible en primer plano.
+* Si el navegador no soporta dicha API o el sistema operativo no la permite (por ejemplo, en conexiones HTTP locales sin HTTPS o por ahorro de energía), se informa de la limitación al usuario sin entorpecer el uso ordinario de la pantalla.
+* Al recuperar la visibilidad o volver a la pestaña (`visibilitychange`), la aplicación renueva la solicitud de pantalla encendida y ejecuta `comprobarAlarmas()` de inmediato, procesando cualquier alarma atrasada sin esperar a que transcurra el intervalo del temporizador en segundo plano.
+
+Tamaño: PEQUEÑO (Requiere integrar la API nativa de bloqueo de pantalla, gestionar el evento `visibilitychange` y disponer el banner permanente en la interfaz).
+
+Prioridad: MUY ALTA (Si la pantalla entra en reposo o el navegador suspende la ejecución, el paciente no escucharía su medicación, generando un riesgo médico inaceptable).
+
+***
+
+**[COMPLETADA] 34. Como usuario supervisor, quiero que el sistema me alerte si una alarma de mi familiar no ha sonado en su móvil tras 15 minutos, para poder contactar con él y prevenir un olvido de medicación.**
+
+Descripción: Esta historia actúa como contingencia proactiva del Riesgo 3.12 (medida 3.12.3) cuando el paciente tiene el móvil apagado, el navegador cerrado o no dispone de conexión en ese instante. Cumple el criterio INVEST al aportar una red de seguridad autónoma para el cuidador, ser independiente del dispositivo del paciente, estimable en una consulta SQL en backend y verificable mediante pruebas automáticas con alarmas pasadas sin registro de confirmación ni sonada.
+
+Criterios de aceptación:
+* El servidor identifica las alarmas activas programadas cuya hora de ejecución haya pasado hace más de 15 minutos sin que conste registro de toma o registro de aviso sonado (`ultima_vez_sono`).
+* En el panel del supervisor, el endpoint de recordatorios supervisados (`/api/mis-tomas-supervisadas`) incluye estas alarmas marcadas con el atributo `sin_sonar: true`, visualizándose con el texto explícito «(no ha sonado en su móvil)».
+* Solo el supervisor legítimamente vinculado al paciente puede visualizar este aviso sobre las alarmas que no sonaron.
+* Las alarmas desactivadas voluntariamente o eliminadas no generan alertas falsas de alarma no sonada.
+
+Tamaño: PEQUEÑO (Consiste en la función auxiliar `alarmas_sin_sonar_de()` en el backend conectada al endpoint de tomas supervisadas con filtro de vinculación y ventana temporal).
+
+Prioridad: ALTA (Permite al supervisor reaccionar rápidamente ante cualquier anomalía técnica o descuido en el dispositivo de su familiar antes de que el retraso en la toma sea crítico).
+
+***
+
+**[COMPLETADA] 35. Como usuario dependiente, quiero que al pulsar eliminar en una alarma se muestre un diálogo claro y adaptado que priorice desactivarla, y disponer de una opción de deshacer y una papelera de 30 días, para no perder recordatorios de medicación por una pulsación accidental.**
+
+Descripción: Esta historia protege al paciente frente a la pérdida involuntaria de sus pautas médicas al manipular la interfaz (mitigación del Riesgo 3.14). Cumple con INVEST: es independiente de otras funciones, proporciona tranquilidad y seguridad física a personas mayores que puedan pulsar por error, es estimable al implementarse mediante borrado lógico en base de datos y diálogo modal accesible, y es testeable mediante pruebas unitarias de persistencia, permisos de restauración y comprobación de límites temporales.
+
+Criterios de aceptación:
+* Al pulsar «Eliminar», se abre un diálogo modal accesible (`<dialog>`) propio de la aplicación que indica el título y la dosis de la alarma («Vas a eliminar la alarma de Sintrom 4 mg»).
+* En alarmas que contienen dosis (medicamentos), el botón prioritario y con foco automático es «Desactivar», quedando la opción «Eliminar» en segundo plano para disuadir de borrados destructivos.
+* La eliminación en base de datos se realiza mediante borrado lógico (columnas `eliminada = True` y `eliminada_en`), de forma que la alarma deja de sonar y de listarse entre las activas, pero no se borra físicamente de la base de datos.
+* Tras eliminar la alarma, la interfaz muestra un aviso con el botón «Deshacer» activo durante 30 segundos para recuperarla inmediatamente.
+* Se proporciona una papelera de «Alarmas eliminadas» donde el paciente puede consultar sus recordatorios borrados en los últimos 30 días y recuperarlos con un clic mediante `POST /api/alarmas/<id>/restaurar`, recalculando la siguiente fecha de activación si la hora ya pasó.
+* El supervisor vinculado también tiene acceso a las alarmas eliminadas de su paciente en `/api/supervisor/pacientes/<id>/medicacion` y dispone de autorización para restaurarlas si su familiar las borró por error.
+
+Tamaño: MEDIANO (Abarca migración de columnas en `models.py` y `actualizar_columnas()`, endpoints de borrado lógico, papelera y restauración, y control accesible de diálogos con foco en cliente).
+
+Prioridad: MUY ALTA (El borrado por error de una alarma de medicación continuada puede ocasionar la interrupción imprevista de un tratamiento médico esencial).
+
+***
+
+**[COMPLETADA] 36. Como usuario dependiente, quiero que los medicamentos que coincidan a la misma hora se muestren en avisos separados con su dosis y poder deshacer una confirmación durante un minuto, para no confirmar por error tomas que no he realizado.**
+
+Descripción: Esta historia erradica el peligro de confirmaciones en bloque donde un solo clic validaba indebidamente varios medicamentos programados al unísono (mitigación del Riesgo 3.16). Cumple con INVEST al estar acotada e independiente, proveer fidelidad y fiabilidad absoluta al registro de tomas médicas, ser estimable en el control de estados del servidor y validarse con pruebas automáticas donde confirmar un fármaco mantiene en estado `PENDIENTE` al concurrente.
+
+Criterios de aceptación:
+* Cuando coinciden dos o más alarmas a la misma hora, la pantalla genera avisos visuales independientes para cada medicamento, mostrando en cada uno el nombre del fármaco y su dosis correspondiente.
+* Cada aviso cuenta con sus propios botones individuales de «Ya lo hice» y «Posponer 10 minutos». Confirmar o posponer una toma no afecta en modo alguno a los demás avisos activos.
+* Al pulsar «Ya lo hice», solo la toma correspondiente pasa a estado `CONFIRMADA`, mientras que cualquier otra toma de esa misma hora continúa como `PENDIENTE` en la base de datos y en el panel del supervisor.
+* Al confirmar una toma, el aviso muestra durante 1 minuto la opción «✔ Hecho: [nombre] · Deshacer».
+* Si el paciente pulsa «Deshacer» dentro del margen establecido (hasta 90 segundos con tolerancia de red en `/api/tomas/<id>/deshacer`), la toma regresa a estado `PENDIENTE` y el aviso vuelve a exhibirse en pantalla.
+
+Tamaño: MEDIANO (Requiere estructurar la generación individual de elementos de aviso en `conexion.js`, el endpoint `/api/tomas/<id>/deshacer` con validación de expiración y comprobación de permisos de usuario).
+
+Prioridad: ALTA (Garantiza que el historial clínico y las estadísticas de adherencia reflejen con total exactitud la medicación realmente ingerida por el paciente).
+
+***
+
+**[COMPLETADA] 37. Como usuario dependiente, quiero que el botón SOS funcione de forma totalmente aislada de los fallos del resto de la pantalla y me indique la causa exacta si no hay conexión con acceso directo al 112, para no quedar desprotegido ante una emergencia.**
+
+Descripción: Esta historia asegura la máxima disponibilidad, fiabilidad y tolerancia a fallos del botón de auxilio de emergencia (mitigación del Riesgo 3.18). Cumple rigurosamente el criterio INVEST: es completamente independiente al aislarse en un archivo dedicado (`sos.js`) sin acoplamiento con la lógica de alarmas ni de métricas; aporta el valor supremo de auxilio vital de la aplicación; es estimable al focalizarse en la gestión de errores HTTP y de red; y es testeable forzando caídas de red, sesiones expiradas y errores no controlados en JavaScript.
+
+Criterios de aceptación:
+* El módulo del botón SOS se independiza en un archivo propio (`sos.js`) que no depende de ningún otro script y se carga en primer lugar en la plantilla del paciente.
+* Si el envío de auxilio falla, la interfaz diagnostica e informa al paciente del motivo exacto: fallo de conexión a internet, caducidad de sesión de usuario o error del servidor, evitando diagnósticos erróneos genéricos.
+* Ante cualquier fallo de envío o desconexión, la pantalla despliega de forma inmediata y destacada un botón «📞 Llamar al 112» con llamada telefónica directa (`tel:112`).
+* Se implementa un manejador global de excepciones (`window.addEventListener('error', ...)`) en `errores.js` que, si detecta un fallo no capturado de JavaScript en cualquier parte de la página, muestra un aviso visible informando al paciente de que el botón SOS continúa 100 % operativo.
+* Ningún bloque `catch` del código cliente queda vacío ni silencia errores; todos los errores se imprimen en consola con `console.error` distinguiendo caídas de red de errores de código, y la regla `no-empty` de ESLint está configurada como error obligatorio.
+
+Tamaño: MEDIANO (Comprende la separación y carga prioritaria de `sos.js`, la captura de errores globales en `errores.js`, y la configuración estricta de análisis estático en ESLint).
+
+Prioridad: MUY ALTA (El botón SOS es el componente crítico de supervivencia de la plataforma y no puede verse condicionado por errores o excepciones imprevistas en otros módulos).
 
 ***
