@@ -347,9 +347,8 @@ Pruebas del mecanismo de vigilancia proactiva para alertar al supervisor ante al
   - **Objetivo:** Garantizar la privacidad y aislamiento de las advertencias entre familias.
   - **Salida esperada (éxito):** Un supervisor vinculado ve el aviso y otro supervisor no vinculado recibe una lista vacía.
 ---
----
 
-## 6. Ejecución y comprobación automática
+## 3. Ejecución y comprobación automática
 
 *   **En local:** desde la carpeta `backend`, con `python -m unittest -v`. Antes conviene hacer una copia con `python backup_bd.py`. En Windows hace falta tener instalado el paquete `tzdata` (`pip install -r backend/requirements.txt`).
 *   **En GitHub Actions:** el flujo `.github/workflows/ci.yml` ejecuta todos los tests con `unittest discover` y mide la cobertura, que debe ser como mínimo del 60 %. El resultado se consulta en la pestaña *Actions* del repositorio.
