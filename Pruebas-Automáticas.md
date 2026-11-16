@@ -83,7 +83,7 @@ Este archivo concentra las pruebas relativas al núcleo de la aplicación: segur
 
 Este archivo contiene las suites dedicadas exclusivamente a blindar la creación de nuevas cuentas, validando la seguridad de las contraseñas, los formatos de usuario y el aislamiento de las sesiones médicas.
 
-#### Suite 2.1: Validaciones de Seguridad (Caja Blanca)
+#### 2.1: Validaciones de Seguridad (Caja Blanca)
 
 Verifican funciones matemáticas y expresiones regulares sin tocar la base de datos. Se busca romper los algoritmos forzando condiciones límite.
 
@@ -91,7 +91,7 @@ Verifican funciones matemáticas y expresiones regulares sin tocar la base de da
 - **`test_password_valida` y `test_password_invalida`:** Asegura que ninguna contraseña débil se cuele en la base de datos (rechaza contraseñas sin letras, sin números o muy cortas).
 - **`test_normalizar_y_username_desde_nombre`:** Prueba los algoritmos de migración y limpieza de texto, garantizando que transforma entradas como `"José Luis"` en `"joseluis"`.
 
-#### Suite 2.2: Rutas de Registro y Sesión (Caja Negra e Integración)
+#### 2.2: Rutas de Registro y Sesión (Caja Negra e Integración)
 
 Utilizan una base de datos en memoria y simulan el uso de la aplicación a través de rutas web.
 
@@ -108,7 +108,7 @@ Utilizan una base de datos en memoria y simulan el uso de la aplicación a trav�
 
 Este archivo contiene las suites dedicadas a blindar la generación de vínculos mediante códigos seguros y su posterior revocación, asegurando que el acceso a datos médicos solo existe mediante un vínculo autorizado por el paciente y que no puede ser vulnerado por fuerza bruta o suplantación.
 
-#### Suite 3.1: Generación y Validación de Códigos (Caja Blanca)
+#### 3.1: Generación y Validación de Códigos (Caja Blanca)
 
 Verifican la lógica pura de la creación criptográfica de códigos, su alfabeto y su formato.
 
@@ -119,7 +119,7 @@ Verifican la lógica pura de la creación criptográfica de códigos, su alfabet
 - **`test_hash`:** Asegura que el código se cifra correctamente en SHA-256 (64 caracteres) y que la salida original nunca forma parte del hash almacenado.
 - **`test_formatear`:** Verifica el formato visual de 4-4 caracteres (`"ABCD-EFGH"`).
 
-#### Suite 3.2: Flujos de la API de Vínculos: generar y canjear (Caja Negra e Integración)
+#### 3.2: Flujos de la API de Vínculos: generar y canjear (Caja Negra e Integración)
 
 Requieren base de datos en memoria para simular las peticiones HTTP entre el paciente, el supervisor y las rutas de validación.
 
@@ -134,7 +134,7 @@ Requieren base de datos en memoria para simular las peticiones HTTP entre el pac
 - **`test_mensaje_de_error_generico`:** Por seguridad, un código inexistente, ya usado o caducado debe devolver siempre el mismo mensaje genérico para no dar pistas en ataques.
 - **`test_bloqueo_tras_5_fallos` y `test_fallos_antiguos_no_cuentan`:** (Defensa contra fuerza bruta). A partir de 5 intentos de canje erróneos, la API devuelve HTTP 429 bloqueando al usuario por IP/sesión en la ventana temporal, incluso si al sexto intento acertase.
 
-#### Suite 3.3: Desvinculación y Revocación de Vínculos (Caja Negra e Integración)
+#### 3.3: Desvinculación y Revocación de Vínculos (Caja Negra e Integración)
 
 Comprueban que tanto el supervisor (`DELETE /api/vinculos/pacientes/<id>`) como el paciente (`DELETE /api/vinculos/supervisores/<id>`) pueden deshacer un vínculo, que cada parte solo toca su propio lado y que el acceso a los datos del paciente desaparece en el acto. Refuerzan el Riesgo 3.5 (fuga de datos médicos) y dejan trazabilidad de los cambios, al tratarse de datos de salud (RGPD).
 
@@ -157,7 +157,7 @@ Comprueban que tanto el supervisor (`DELETE /api/vinculos/pacientes/<id>`) como 
 - **`test_historial_de_vinculos`:** Comprueba en la tabla `VinculoLog` que cada vínculo y desvinculación queda registrado, con la acción y quién la inició (supervisor o paciente), en el orden correcto.
 - **`test_mensajes_de_error_explican_el_motivo`:** Cuando un supervisor intenta generar un código o un paciente intenta canjearlo, la API devuelve 403 con un mensaje que explica la causa (por ejemplo, tener otra cuenta abierta en el mismo navegador) y no un simple `"Prohibido"`.
 
-#### Suite 3.4: Rutas Web de Vínculos (Caja Negra e Integración)
+#### 3.4: Rutas Web de Vínculos (Caja Negra e Integración)
 
 Pruebas para comprobar la protección y renderizado de las vistas HTML relacionadas.
 
@@ -172,7 +172,7 @@ Pruebas para comprobar la protección y renderizado de las vistas HTML relaciona
 
 Este archivo completa la cobertura de las rutas y funciones que no estaban probadas: permisos sobre recursos ajenos, la API de salud, las ventanas de tomas pendientes, el cálculo de fechas de las alarmas repetitivas y los casos límite del SOS y de las alarmas. Todas sus clases heredan de `BaseTest`, por lo que usan la base de datos en memoria y los usuarios `maria` (dependiente) y `alberto` (supervisor vinculado a ella).
 
-#### Suite 4.1: Permisos sobre recursos ajenos (Caja Negra e Integración)
+#### 4.1: Permisos sobre recursos ajenos (Caja Negra e Integración)
 
 Refuerzan los Riesgos 3.5 y 3.22 (acceso no autorizado a datos de otro paciente) y el 3.14.2 (un usuario no puede borrar la alarma de otro).
 
@@ -186,7 +186,7 @@ Refuerzan los Riesgos 3.5 y 3.22 (acceso no autorizado a datos de otro paciente)
   - **Justificación:** Cada operación sobre una alarma (cambiar estado, eliminar, registrar que ha sonado) debe verificar que la alarma pertenece al usuario de la sesión.
   - **Salida esperada (fallo forzado bloqueado):** Sin sesión, eliminar devuelve 401. Con la sesión de María sobre una alarma de Alberto, cambiar el estado, eliminar y marcar como sonada devuelven 403, y la alarma sigue activa en la base de datos.
 
-#### Suite 4.2: API de salud del paciente (Caja Negra e Integración)
+#### 4.2: API de salud del paciente (Caja Negra e Integración)
 
 - **`test_mi_salud`:**
   - **Objetivo:** Validar `/api/mi-salud`, que alimenta la sección "Mis datos" del paciente.
@@ -198,14 +198,14 @@ Refuerzan los Riesgos 3.5 y 3.22 (acceso no autorizado a datos de otro paciente)
   - **Justificación:** Prueba de condiciones límite sobre el parámetro `dias`.
   - **Salida esperada:** Con `dias=30` solo aparece la toma de hoy y no la de hace 40 días; con `dias=365` aparecen las dos; con un valor negativo se aplica un mínimo de 1 día; con un valor no numérico (`abc`) la API no falla y usa el valor por defecto (200 OK).
 
-#### Suite 4.3: Tomas pendientes (Caja Negra e Integración)
+#### 4.3: Tomas pendientes (Caja Negra e Integración)
 
 - **`test_ventanas_de_6_y_24_horas`:**
   - **Objetivo:** Comprobar que cada perfil ve las tomas sin confirmar dentro de su ventana de tiempo. Refuerza el Riesgo 3.7.3 (recuperar tomas perdidas) y el 3.17.3.
   - **Justificación:** Se crean tomas con 1, 7 y 25 horas de antigüedad más una ya confirmada, para probar los límites de ambas ventanas.
   - **Salida esperada:** La ventana de 6 horas (paciente, `/api/mis-tomas-pendientes`) devuelve solo la de 1 hora; la de 24 horas (supervisor, `/api/mis-tomas-supervisadas`) devuelve las de 1 y 7 horas. La toma de 25 horas y la confirmada no aparecen nunca.
 
-#### Suite 4.4: Fechas de alarmas repetitivas (Caja Blanca)
+#### 4.4: Fechas de alarmas repetitivas (Caja Blanca)
 
 Funciones puras, sin base de datos ni rutas. Cubren el Riesgo 3.13.2. Los casos usan fechas concretas de 2026 (7 de noviembre = sábado; el cambio de hora de octubre es el día 25).
 
@@ -213,7 +213,7 @@ Funciones puras, sin base de datos ni rutas. Cubren el Riesgo 3.13.2. Los casos 
 - **`test_siguiente_fecha`:** Si la alarma ya ha sonado hoy, la siguiente fecha pasa al día siguiente válido (viernes a lunes, domingo a lunes); si suena antes de su hora (reloj adelantado) se queda en el mismo día.
 - **`test_cambio_de_hora_octubre`:** Del 24 al 25 y del 25 al 26 de octubre, el cálculo avanza exactamente un día, sin saltarse ni repetir ninguno. Se calcula con fechas y no con horas, por lo que el cambio de horario no le afecta.
 
-#### Suite 4.5: SOS y límites de las alarmas (Caja Negra e Integración)
+#### 4.5: SOS y límites de las alarmas (Caja Negra e Integración)
 
 - **`test_sos_duplicado_devuelve_200`:**
   - **Objetivo:** Evitar que pulsar SOS varias veces cree alertas duplicadas que saturen al supervisor.
@@ -245,7 +245,7 @@ Prueba la función `comprobar_esquema()` (`backend/esquema.py`), que se ejecuta 
 
 Este archivo contiene las suites dedicadas exclusivamente a blindar el sistema de autenticación contra ataques de fuerza bruta (Riesgo 3.15) y a garantizar la persistencia prolongada de las sesiones para mejorar la accesibilidad y evitar cortes abruptos (Riesgo 3.17). Se apoya en una base de datos en memoria para simular múltiples intentos de acceso consecutivos.
 
-#### Suite 6.1: Seguridad de Cookies y Claves (Riesgo 3.15 - Caja Blanca)
+#### 6.1: Seguridad de Cookies y Claves (Riesgo 3.15 - Caja Blanca)
 Pruebas enfocadas en verificar la configuración criptográfica del servidor y las cabeceras HTTP de las sesiones antes de procesar cualquier dato.
 
 - **`test_secret_key_no_esta_en_el_codigo`:**
@@ -256,7 +256,7 @@ Pruebas enfocadas en verificar la configuración criptográfica del servidor y l
   - **Objetivo:** Comprobar que la cookie de sesión está protegida contra robo por scripts (XSS) y falsificación de peticiones cruzadas (CSRF).
   - **Salida esperada (éxito):** Las cabeceras de respuesta (`Set-Cookie`) tras un login exitoso incluyen obligatoriamente los flags `HttpOnly` y `SameSite=Lax`.
 
-#### Suite 6.2: Bloqueo de Login por Fuerza Bruta (Riesgo 3.15 - Caja Negra e Integración)
+#### 6.2: Bloqueo de Login por Fuerza Bruta (Riesgo 3.15 - Caja Negra e Integración)
 Pruebas que simulan ataques reiterados contra el formulario de inicio de sesión para comprobar el aislamiento de la amenaza en la base de datos temporal `IntentoLogin`.
 
 - **`test_bloqueo_tras_5_fallos_de_login`:**
@@ -272,7 +272,7 @@ Pruebas que simulan ataques reiterados contra el formulario de inicio de sesión
   - **Objetivo:** Comprobar la lógica de limpieza de los contadores temporales de fallos.
   - **Salida esperada (éxito):** Los intentos fallidos con más de 10 minutos de antigüedad son descartados, permitiendo el login exitoso (HTTP 302). Asimismo, acertar la contraseña borra instantáneamente cualquier historial de fallos recientes de ese usuario, dejando el contador a cero.
 
-#### Suite 6.3: Persistencia de Sesiones (Riesgo 3.17 - Caja Blanca e Integración)
+#### 6.3: Persistencia de Sesiones (Riesgo 3.17 - Caja Blanca e Integración)
 Pruebas que aseguran que la sesión del usuario no expirará al cerrar el navegador accidentalmente, facilitando la usabilidad para pacientes mayores.
 
 - **`test_duracion_configurada_30_dias`:**
@@ -287,7 +287,7 @@ Pruebas que aseguran que la sesión del usuario no expirará al cerrar el navega
 
 Este archivo contiene la batería de pruebas (16 tests automatizados) desarrollada para verificar de forma rigurosa las medidas de reducción y supervisión de los riesgos críticos en la pantalla del paciente: el borrado accidental de alarmas (Riesgo 3.14), la confirmación en bloque de tomas (Riesgo 3.16) y la detección de alarmas no sonadas por inactividad de la pantalla (Riesgo 3.12.3). Se apoya en `BaseTest` con base de datos SQLite en memoria.
 
-#### Suite 7.1: Borrado Lógico y Papelera de Alarmas (Riesgo 3.14 - `TestBorradoLogico`)
+#### 7.1: Borrado Lógico y Papelera de Alarmas (Riesgo 3.14 - `TestBorradoLogico`)
 Pruebas dirigidas a garantizar que ninguna alarma se destruye físicamente de la base de datos al ser eliminada y que puede ser recuperada por el paciente o su supervisor legítimo.
 
 - **`test_eliminar_no_borra_la_fila`:**
@@ -312,7 +312,7 @@ Pruebas dirigidas a garantizar que ninguna alarma se destruye físicamente de la
   - **Objetivo:** Restringir el acceso a la papelera únicamente al rol dependiente.
   - **Salida esperada (fallo controlado):** Un supervisor o usuario anónimo reciben 403 o 401 respectivamente.
 
-#### Suite 7.2: Confirmación Individualizada y Reversión de Tomas (Riesgo 3.16 - `TestConfirmacionIndividual`)
+#### 7.2: Confirmación Individualizada y Reversión de Tomas (Riesgo 3.16 - `TestConfirmacionIndividual`)
 Pruebas que evalúan el desacoplamiento de medicamentos concurrentes y la capacidad de deshacer una toma confirmada por error.
 
 - **`test_confirmar_una_no_confirma_la_otra`:**
@@ -331,7 +331,7 @@ Pruebas que evalúan el desacoplamiento de medicamentos concurrentes y la capaci
   - **Objetivo:** Proteger el endpoint de reversión frente a accesos no autorizados.
   - **Salida esperada (fallos controlados):** Peticiones sin sesión devuelven 401 y usuarios ajenos reciben 403.
 
-#### Suite 7.3: Detección de Alarmas No Sonadas en el Móvil (Riesgo 3.12.3 - `TestAlarmasSinSonar`)
+#### 7.3: Detección de Alarmas No Sonadas en el Móvil (Riesgo 3.12.3 - `TestAlarmasSinSonar`)
 Pruebas del mecanismo de vigilancia proactiva para alertar al supervisor ante alarmas que no se activaron en el cliente.
 
 - **`test_alarma_pasada_sin_sonar_avisa_al_supervisor`:**
@@ -346,6 +346,187 @@ Pruebas del mecanismo de vigilancia proactiva para alertar al supervisor ante al
 - **`test_solo_la_ve_su_supervisor`:**
   - **Objetivo:** Garantizar la privacidad y aislamiento de las advertencias entre familias.
   - **Salida esperada (éxito):** Un supervisor vinculado ve el aviso y otro supervisor no vinculado recibe una lista vacía.
+---
+
+### 8. Archivo: `backend/test_reloj.py`
+
+Este archivo contiene la suite `TestRelojRiesgo313`, dedicada al Riesgo 3.13: el servidor debe mandar con la hora de Madrid y no fiarse del reloj del móvil, que puede estar adelantado, atrasado o en otra zona horaria. Usa su propio *Test Fixture* (base de datos en memoria y la paciente `maria`, con sesión iniciada) y, en algunas pruebas, sustituye la función `hoy_madrid` mediante `unittest.mock.patch` para fijar «el día de hoy» y poder probar límites de fecha de forma determinista.
+
+#### 8.1: Hora de referencia del servidor (Caja Blanca y Caja Negra)
+
+- **`test_hoy_madrid_usa_la_zona_de_madrid`:**
+  - **Objetivo:** Verificar que `hoy_madrid()` devuelve el día según la zona `Europe/Madrid` y no según la zona del sistema donde corra el servidor.
+  - **Justificación:** Prueba de caja blanca sobre la unidad más pequeña que sostiene todas las validaciones de fecha de la aplicación.
+  - **Salida esperada (éxito):** El valor devuelto coincide con `datetime.now(ZoneInfo('Europe/Madrid')).date()`.
+- **`test_api_hora`:**
+  - **Objetivo:** Comprobar que `GET /api/hora` ofrece al cliente la hora oficial del servidor para poder contrastarla con la del móvil.
+  - **Justificación:** El frontend necesita una referencia fiable; la ruta es pública (no exige sesión) porque la hora no es un dato sensible.
+  - **Salida esperada (éxito):** Devuelve 200 OK con un JSON que contiene: `ahora_utc` (con zona horaria, no «ingenua», y con una desviación máxima de 5 segundos respecto al reloj real), `zona` igual a `Europe/Madrid`, `fecha` igual a `hoy_madrid()` y `hora` con formato `HH:MM`.
+
+#### 8.2: Defensa frente a relojes erróneos del cliente (Caja Negra e Integración)
+
+- **`test_sonada_rechaza_fecha_local_con_mas_de_un_dia_de_diferencia`:**
+  - **Objetivo:** Evitar que un móvil con la fecha muy desajustada registre tomas en días absurdos al avisar de que una alarma ha sonado.
+  - **Justificación:** Análisis de valores límite sobre el campo `fecha_local` de `/api/alarmas/<id>/sonada`, comparándolo con el día de Madrid del servidor.
+  - **Salida esperada (éxito):** Con una diferencia de 0, −1 o +1 días respecto a Madrid (cambio de día entre móvil y servidor) la petición se tolera y devuelve 200 OK.
+  - **Salida alternativa (fallo forzado):** Con +5, −2 o +400 días de diferencia el servidor devuelve 400 Bad Request.
+- **`test_peso_no_admite_fecha_futura_segun_madrid`:**
+  - **Objetivo:** Comprobar que la validación de «fecha futura» del registro de peso usa el día de Madrid y no el del sistema.
+  - **Justificación:** Se fija `hoy_madrid` a `2026-10-25` (día del cambio de hora de otoño, una fecha especialmente delicada).
+  - **Salida esperada (éxito):** Registrar 65 kg con fecha `2026-10-25` devuelve 201 Created.
+  - **Salida alternativa (fallo forzado):** Registrarlo con fecha `2026-10-26` devuelve 400 Bad Request.
+- **`test_alarma_en_el_pasado_segun_madrid`:**
+  - **Objetivo:** Comprobar que la validación de «alarma en el pasado» también se hace con el día de Madrid.
+  - **Justificación:** Con `hoy_madrid` fijado a `2026-10-25`, se comprueba el margen de un día que admite la aplicación al crear alarmas.
+  - **Salida esperada (éxito):** Una alarma con fecha `2026-10-24` (ayer) devuelve 201 Created.
+  - **Salida alternativa (fallo forzado):** Una alarma con fecha `2026-10-22` devuelve 400 Bad Request.
+
+---
+
+### 9. Archivo: `backend/test_ficha.py`
+
+Este archivo contiene las pruebas de la ficha médica del paciente (alergias, enfermedades crónicas, medicación, grupo sanguíneo, contacto de emergencia, etc.), tanto de la función de validación como de la API y de las pantallas que la utilizan. Los datos de ficha son datos de salud, por lo que se comprueba especialmente que nunca se guarden valores corruptos y que ningún otro perfil pueda modificarlos.
+
+#### 9.1: Validación de la ficha (`TestValidarFicha` - Caja Blanca)
+
+Verifican la función pura `validar_ficha()` (`backend/ficha.py`), sin base de datos ni rutas. Devuelve la pareja *(datos limpios, error)*.
+
+- **`test_normaliza`:**
+  - **Objetivo:** Comprobar que los datos válidos se limpian y normalizan antes de guardarse.
+  - **Salida esperada (éxito):** Una edad vacía se interpreta como «sin rellenar» (`None`); la altura admite coma decimal (`"170,5"` → `170.5`); el grupo sanguíneo se pasa a mayúsculas (`"o-"` → `"O-"`); se eliminan los espacios sobrantes de los textos; y los campos que no llegan quedan a `None`.
+- **`test_rechaza_valores_malos`:**
+  - **Objetivo:** Forzar el fallo de la validación con una batería de valores límite y tipos inesperados.
+  - **Justificación:** Aplica la técnica de condiciones límite sobre cada campo de la ficha.
+  - **Salida alternativa (fallo forzado):** Se rechazan, devolviendo error y sin datos limpios: edad fuera de rango (`121`, `-1`), no numérica (`"abc"`), booleana (`True`), decimal (`12.5`) o una lista; altura fuera de rango (`49`, `251`) o valores especiales (`"nan"`, `"inf"`); grupo sanguíneo inexistente (`"Z+"`) o no textual; teléfonos con letras, de más de 20 caracteres o demasiado cortos (`"12"`); y textos demasiado largos (alergias de más de 500 caracteres, nombre del contacto de más de 120) o de tipo erróneo.
+- **`test_no_es_un_diccionario`:**
+  - **Objetivo:** Verificar que la función no se rompe si el cuerpo recibido no es un objeto.
+  - **Salida alternativa (fallo forzado):** Con `None`, una lista, un texto o un número, devuelve siempre un error.
+- **`test_limites_exactos_validos`:**
+  - **Objetivo:** Comprobar que los valores justo en el límite se aceptan (evitar errores de «uno de más o de menos»).
+  - **Salida esperada (éxito):** Se aceptan edad `0` y `120`, altura `50` y `250`, y un texto de alergias de exactamente 500 caracteres.
+
+#### 9.2: API y pantallas de la ficha médica (`TestFichaApi` - Caja Negra e Integración)
+
+Requieren base de datos en memoria y heredan de `BaseTest`; todas las pruebas parten con la sesión de María (paciente) iniciada.
+
+- **`test_guardar_y_leer`:**
+  - **Objetivo:** Validar el ciclo completo de guardado y lectura de la ficha mediante `PUT` y `GET /api/mi-ficha`.
+  - **Salida esperada (éxito):** `PUT` devuelve 200 OK; al leerla, la edad y la altura se conservan, el grupo sanguíneo aparece en mayúsculas (`A+`) y las alergias sin espacios sobrantes. Los datos aparecen también en `/api/mi-salud` (sección «Mis datos», incluido el contacto de emergencia como `Alberto (+34 600 000 001)`) y el teléfono queda guardado en el usuario.
+- **`test_actualizar_no_duplica_la_ficha`:**
+  - **Objetivo:** Garantizar que guardar la ficha varias veces actualiza la existente en lugar de crear otra.
+  - **Salida esperada (éxito):** Tras dos guardados, solo existe un registro `MedicalProfile` de María y contiene el valor más reciente.
+- **`test_vaciar_un_campo_lo_borra`:**
+  - **Objetivo:** Comprobar que el paciente puede borrar un dato (por ejemplo, una alergia que ya no tiene).
+  - **Salida esperada (éxito):** Al enviar un campo vacío, al leer la ficha ese campo es `None`.
+- **`test_datos_malos_dan_400_y_no_cambian_nada`:**
+  - **Objetivo:** Asegurar que un guardado inválido es atómico: o se guarda todo o no se guarda nada.
+  - **Salida alternativa (fallo forzado):** Edad `200`, grupo sanguíneo `Z+`, teléfono `abc` o alergias de más de 500 caracteres devuelven 400 Bad Request y la ficha conserva lo guardado antes. Un cuerpo que no es un objeto JSON (una lista, o texto plano) también devuelve 400 y no borra la ficha.
+- **`test_permisos`:**
+  - **Objetivo:** Verificar que solo el propio paciente accede y modifica su ficha.
+  - **Salida alternativa (fallo forzado):** Sin sesión, `GET` y `PUT` devuelven 401; con la sesión de un supervisor devuelven 403 y la ficha de María no se modifica.
+- **`test_pantalla_del_paciente_enlaza_a_la_ficha`:**
+  - **Objetivo:** Comprobar que la pantalla principal del paciente solo enlaza a la ficha médica, sin incluir sus formularios.
+  - **Salida esperada (éxito):** `GET /` devuelve 200 OK, contiene el enlace `/ficha-medica` y no contiene el formulario `form-ficha`.
+- **`test_pantalla_ficha_medica_tiene_los_formularios`:**
+  - **Objetivo:** Verificar que la pantalla dedicada a la ficha incluye lo necesario para editarla.
+  - **Salida esperada (éxito):** `GET /ficha-medica` devuelve 200 OK y contiene los formularios `form-ficha` y `form-peso`.
+- **`test_pantalla_ficha_medica_exige_ser_paciente`:**
+  - **Objetivo:** Proteger la vista de la ficha frente a usuarios no autorizados.
+  - **Salida alternativa (fallo forzado):** Un usuario anónimo y un supervisor son redirigidos (HTTP 302).
+
+---
+
+### 10. Archivo: `backend/test_supervisor_multi.py`
+
+Este archivo verifica el soporte de **varios pacientes por supervisor**: la lista de pacientes, el aislamiento entre ellos y el correcto funcionamiento de las alertas y tomas cuando un supervisor atiende a más de una persona. Se apoya en una clase `BaseMulti`, que hereda de `BaseTest` (María, paciente de Alberto) y añade a **Pedro** (segundo paciente de Alberto), **Rosa** (paciente sin supervisor) y **Lucía** (supervisora sin pacientes). Incluye métodos auxiliares para crear usuarios, abrir una sesión independiente por usuario (`cli()`) y crear alertas SOS.
+
+#### 10.1: Lista de pacientes del supervisor (`TestListaPacientes` - Caja Negra e Integración)
+
+- **`test_lista_varios_pacientes`:**
+  - **Objetivo:** Comprobar que `GET /api/supervisor/pacientes` devuelve a todos los pacientes vinculados.
+  - **Salida esperada (éxito):** Alberto recibe a María y a Pedro; ambos con estado `OK`, sin SOS activo, sin tomas pendientes y sin última toma.
+- **`test_paciente_con_sos_sale_primero`:**
+  - **Objetivo:** Garantizar que la emergencia es lo primero que ve el supervisor.
+  - **Salida esperada (éxito):** Si Pedro emite un SOS, aparece el primero de la lista con `sos_activo = true` y estado `SOS`, y el otro paciente mantiene su estado normal.
+- **`test_tomas_pendientes_y_ultima_toma_por_paciente`:**
+  - **Objetivo:** Verificar que los contadores se calculan por paciente y no se mezclan.
+  - **Justificación:** Se crean para María dos tomas pendientes y una confirmada.
+  - **Salida esperada (éxito):** María figura con 2 tomas pendientes y con fecha de última toma; Pedro sigue con 0 pendientes.
+
+#### 10.2: Permisos entre pacientes y supervisores (`TestPermisos` - Caja Negra e Integración)
+
+Refuerzan la privacidad de los datos médicos: un supervisor solo accede a los datos de sus pacientes.
+
+- **`test_no_ve_pacientes_ajenos`:**
+  - **Objetivo:** Asegurar que no se filtran pacientes entre supervisores.
+  - **Salida esperada (éxito):** Lucía (sin pacientes) recibe una lista vacía `[]`, y la lista de Alberto no incluye a Rosa.
+- **`test_listado_exige_sesion_de_supervisor`:**
+  - **Objetivo:** Proteger el listado según sesión y rol.
+  - **Salida alternativa (fallo forzado):** Sin sesión devuelve 401; con la sesión de un paciente devuelve 403.
+- **`test_endpoints_por_paciente`:**
+  - **Objetivo:** Validar la matriz de autorización de las rutas `/api/supervisor/pacientes/<id>/alertas` y `/api/supervisor/pacientes/<id>/medicacion`.
+  - **Salida esperada (éxito):** Alberto obtiene 200 OK con sus dos pacientes (María y Pedro).
+  - **Salidas alternativas (fallo forzado):** 403 para un paciente que no supervisa (Rosa), para otro supervisor no vinculado (Lucía sobre María) y para un identificador inexistente (no se revela si el paciente existe); 401 sin sesión; 403 si quien consulta es un paciente.
+- **`test_no_atiende_alertas_ajenas`:**
+  - **Objetivo:** Evitar que un supervisor no vinculado marque como atendida una alerta de otro paciente.
+  - **Salida alternativa (fallo forzado):** Lucía recibe 403 al intentar atender el SOS de María y la alerta sigue `ACTIVA`.
+  - **Salida esperada (éxito):** Alberto, supervisor vinculado, recibe 200 OK.
+
+#### 10.3: Alertas y tomas con varios pacientes (`TestAlertasVariosPacientes` - Caja Negra e Integración)
+
+- **`test_mis_alertas_trae_los_dos_sos_con_dependiente_id`:**
+  - **Objetivo:** Comprobar que el supervisor recibe los SOS de todos sus pacientes y puede saber de quién es cada uno.
+  - **Salida esperada (éxito):** `/api/mis-alertas` devuelve las dos alertas, cada una con su `dependiente_id`.
+- **`test_atender_uno_no_apaga_el_otro`:**
+  - **Objetivo:** Garantizar que atender la emergencia de un paciente no oculta la de otro.
+  - **Salida esperada (éxito):** Tras atender el SOS de María (200 OK), `/api/mis-alertas` solo devuelve el de Pedro.
+- **`test_tomas_supervisadas_trae_dependiente_id`:**
+  - **Objetivo:** Verificar que las tomas pendientes indican a qué paciente pertenecen.
+  - **Salida esperada (éxito):** Una toma pendiente de Pedro aparece en `/api/mis-tomas-supervisadas` con el `dependiente_id` de Pedro.
+
+---
+
+### 11. Archivo: `backend/test_supervisor_salud.py`
+
+Este archivo comprueba que el supervisor puede **consultar** (nunca modificar) los datos de salud de sus pacientes (peso, tomas de medicación y ficha) y que las pantallas del paciente y del supervisor muestran lo que corresponde a cada perfil tras la refactorización de la interfaz. Se apoya en una clase `BaseSalud`, que hereda de `BaseTest` y añade a **Pedro** (paciente sin supervisor) y **Lucía** (supervisora sin pacientes), además de datos de salud: María con 78 años, 160 cm, dos registros de peso (64 kg y 62 kg), la alergia «Penicilina» y dos tomas de «Pastilla» (una `CONFIRMADA` y otra `PENDIENTE`), y un registro de peso para Pedro.
+
+#### 11.1: Endpoints de salud para el supervisor (`TestEndpointsSupervisor` - Caja Negra e Integración)
+
+- **`test_supervisor_vinculado_ve_los_datos_de_su_paciente`:**
+  - **Objetivo:** Verificar que Alberto accede a los datos de salud de María.
+  - **Salida esperada (éxito):** `/peso` devuelve solo los pesos de María (64,0 y 62,0, en orden); `/tomas?dias=30` devuelve sus dos tomas (`CONFIRMADA` y `PENDIENTE`); `/salud` devuelve su edad (78) y su alergia (`Penicilina`).
+- **`test_no_ve_pacientes_ajenos`:**
+  - **Objetivo:** Asegurar el aislamiento de los datos médicos en las tres rutas (`peso`, `tomas`, `salud`).
+  - **Salida alternativa (fallo forzado):** 403 si Alberto consulta a Pedro (no es su paciente), si Lucía consulta a María (no está vinculada) y si el identificador no existe (mismo código, para no revelar qué pacientes existen).
+- **`test_sin_sesion_y_rol_incorrecto`:**
+  - **Objetivo:** Proteger las rutas según sesión y rol.
+  - **Salida alternativa (fallo forzado):** Sin sesión devuelve 401; un paciente (aunque consulte sus propios datos por esta ruta) recibe 403, ya que no es supervisor.
+- **`test_el_supervisor_no_puede_modificar`:**
+  - **Objetivo:** Garantizar que la vista del supervisor es de solo lectura.
+  - **Justificación:** Se prueban todos los métodos de escritura (`POST`, `PUT`, `PATCH` y `DELETE`) sobre las tres rutas.
+  - **Salida alternativa (fallo forzado):** Todos devuelven 405 Method Not Allowed y los registros de peso de María siguen siendo 2.
+- **`test_dias_raros_no_rompen`:**
+  - **Objetivo:** Análisis de valores límite sobre el parámetro `dias` de `/tomas`.
+  - **Salida esperada (éxito):** Con `abc`, `0`, `-5` y `99999` la API no falla y devuelve 200 OK.
+
+#### 11.2: Pantallas del paciente y del supervisor (`TestPantallas` - Caja Negra e Integración)
+
+- **`test_pagina_de_salud_del_supervisor`:**
+  - **Objetivo:** Comprobar que el supervisor dispone de una pantalla de salud por paciente (`/supervisor/salud/<id>`).
+  - **Salida esperada (éxito):** Alberto recibe 200 OK; la página contiene la sección `seccion-salud-supervisor` y el atributo `data-paciente-id` con el identificador de María.
+- **`test_pagina_bloqueada_para_otros`:**
+  - **Objetivo:** Proteger la pantalla frente a accesos no autorizados.
+  - **Salida alternativa (fallo forzado):** Se redirige (HTTP 302) a un usuario anónimo, a un paciente, a una supervisora no vinculada (Lucía) y también cuando el identificador no existe.
+- **`test_pantalla_del_paciente_ya_no_tiene_graficos`:**
+  - **Objetivo:** Verificar la separación de responsabilidades de la interfaz: los gráficos pasan a ser del supervisor.
+  - **Salida esperada (éxito):** La pantalla principal del paciente no contiene `grafico-peso`, `grafico-tomas` ni `lista-historial`, ni el formulario `form-peso`; sí conserva los datos de arriba (`data-campo="peso"`) y el enlace a `/ficha-medica`, desde donde ahora se registra el peso.
+- **`test_panel_del_supervisor_tiene_el_enlace`:**
+  - **Objetivo:** Comprobar que el panel del supervisor permite llegar a la salud de cada paciente.
+  - **Salida esperada (éxito):** `/supervisor` contiene el enlace `/supervisor/salud/<id de María>`.
+- **`test_mi_salud_sigue_igual_tras_refactorizar`:**
+  - **Objetivo:** Prueba de regresión: la refactorización de la lógica de salud no debe cambiar lo que ve el paciente en «Mis datos».
+  - **Salida esperada (éxito):** `/api/mi-salud` sigue devolviendo la edad (78) y la alergia (`Penicilina`) de María.
+
 ---
 
 ## 3. Ejecución y comprobación automática
