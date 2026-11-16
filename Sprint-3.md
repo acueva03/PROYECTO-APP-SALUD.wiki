@@ -20,8 +20,8 @@ Las modificaciones se basan en los puntos a mejorar y en los objetivos para el s
   * El paciente genera un código de 8 caracteres sin caracteres ambiguos, de un solo uso y con caducidad de 10 minutos. En la base de datos solo se guarda su hash.
   * El código se muestra en letra grande y como QR que contiene la URL de vinculación.
   * El supervisor lo canjea escribiéndolo o escaneando el QR.
-  * Los intentos fallidos están limitados y el mensaje de error es genérico, sin revelar si el código existió, caducó o ya se usó.
-* **Consentimiento y revocación.** El paciente puede ver qué supervisores tiene y quitarlos, y el supervisor puede desvincularse de un paciente. Se guarda un historial de vínculos con fecha y acción, al tratarse de datos de salud (RGPD).
+  * Los intentos fallidos están limitados.
+* **Consentimiento y revocación.** El paciente puede ver qué supervisores tiene y quitarlos, y el supervisor puede desvincularse de un paciente. Se guarda un historial de vínculos con fecha y acción, al tratarse de datos de salud.
 * **Seguridad de sesión.** La clave secreta (`SECRET_KEY`) se lee de una variable de entorno y `.env` se ha añadido al `.gitignore`. Las cookies usan `SameSite=Lax`, se bloquea el acceso tras varios intentos fallidos de login y la sesión dura 30 días. Cuando la sesión caduca se muestra el aviso "Tu sesión ha caducado" en lugar de "sin conexión".
 
 ### C. Supervisor con varios pacientes
@@ -35,13 +35,10 @@ Las modificaciones se basan en los puntos a mejorar y en los objetivos para el s
 * **Panel "Ajustes de visualización".** El paciente puede cambiar el tamaño de letra (A− / A / A+), activar el modo de alto contraste y el modo oscuro, y reducir las animaciones mediante un interruptor propio. Los ajustes se guardan en el navegador y en el usuario, para que viajen entre dispositivos.
 * **Voz y lectores de pantalla.** Las alarmas se leen en voz alta (por ejemplo, "Es hora de tomar Paracetamol 500 mg"). Se han añadido `aria-live`, gestión del foco al abrir el aviso, etiquetas en los campos y estados que no dependen solo del color (icono y texto).
 * **Elementos táctiles y SOS accidental.** Los botones pequeños tienen un tamaño mínimo de 44×44 px y el SOS incorpora una cuenta atrás con opción de cancelar, sin retrasar el envío si nadie cancela.
-* **Auditoría.** Se han pasado Lighthouse y axe DevTools antes y después de los cambios, y los resultados se han documentado para el informe.
-* **Sesión con usuarios mayores.** Se ha organizado una sesión de prueba con personas de edad avanzada (riesgo 3.10) y se han recogido sus comentarios.
 
-### E. Nuevas funcionalidades de salud
+### E. Gráficas para el supervisor
 
-* **Gráficos para el supervisor.** El código de las gráficas se ha movido a un archivo compartido (`graficos.js`) usado por las dos pantallas. El supervisor tiene una pestaña "Salud" por paciente con el peso y la adherencia a la medicación, en modo solo lectura (no puede modificar el peso).
-* **Nuevas funcionalidades.** Edición de la ficha médica y de los datos personales, y el resto de funcionalidades acordadas en la reunión de equipo para este sprint. *(Completar aquí la lista final de las que se han implementado.)*
+* El código de las gráficas se ha movido a un archivo compartido (`graficos.js`) usado por las dos pantallas. El supervisor tiene una pestaña "Salud" por paciente con el peso y la adherencia a la medicación, en modo solo lectura (no puede modificar el peso).
 
 ### F. Gestión de riesgos
 
