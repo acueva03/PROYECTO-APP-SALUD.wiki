@@ -14,7 +14,7 @@ Gestión de Riesgos
 * [Fase 1: Análisis y Valoración](Análisis-y-Valoración-de-Riesgos)
 * [Fase 2: Plan RSGR Oficial](Plan-RSGR-(Plan-de-Reducción,-Supervisión-y-Gestión-del-Riesgo))
 
-Pruebas: [Pruebas Unitarias Automáticas](Pruebas-Unitarias-Automáticas)
+Pruebas: [Pruebas Automáticas](Pruebas-Automáticas)
 
 ***
 
