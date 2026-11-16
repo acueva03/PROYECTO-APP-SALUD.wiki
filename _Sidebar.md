@@ -6,7 +6,7 @@
 ### Historias de usuario
 * [Listado de historias de usuario](Historias-de-Usuario)
 ### Pruebas
-* [Pruebas Unitarias Automáticas](Pruebas-Unitarias-Automáticas)
+* [Pruebas Automáticas](Pruebas-Automáticas)
 ### Documentación de los Sprints
 * [Sprint 0](Sprint-0)
 * [Sprint 1](Sprint-1)
