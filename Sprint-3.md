@@ -34,9 +34,10 @@ Las modificaciones se basan en los puntos a mejorar y en los objetivos para el s
 * **Voz y lectores de pantalla.** Las alarmas se leen en voz alta (por ejemplo, "Es hora de tomar Paracetamol 500 mg"). Se han añadido `aria-live`, gestión del foco al abrir el aviso, etiquetas en los campos y estados que no dependen solo del color (icono y texto).
 * **Elementos táctiles y SOS accidental.** Los botones pequeños tienen un tamaño mínimo de 44×44 px y el SOS incorpora una cuenta atrás con opción de cancelar, sin retrasar el envío si nadie cancela.
 
-### E. Gráficas para el supervisor
+### E. Gráficos y funcionalidades nuevas
 
-* El código de las gráficas se ha movido a un archivo compartido (`graficos.js`) usado por las dos pantallas. El supervisor tiene una pestaña "Salud" por paciente con el peso y la adherencia a la medicación, en modo solo lectura (no puede modificar el peso).
+* **Gráficas para el supervisor:** El código de las gráficas se ha movido a un archivo compartido (`graficos.js`) usado por las dos pantallas. El supervisor tiene una pestaña "Salud" por paciente con el peso y la adherencia a la medicación, en modo solo lectura (no puede modificar el peso).
+* **Edición de ficha médica:** Se ha habilitado la posibilidad para el paciente de modificar sus datos médicos con un botón que lleva a una pantalla de edición que se encuentra debajo de los mismos.
 
 ### F. Gestión de riesgos
 
