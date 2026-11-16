@@ -1,5 +1,3 @@
-# Sprint 2
-
 ## 1. Objetivos del Sprint 2
 
 **Propósito principal:** Corregir los errores detectados en el Sprint 1 y añadir las funcionalidades que dan sentido a la aplicación: un sistema de inicio de sesión para que cada usuario acceda solo a su información y esta se guarde de forma persistente. Además, se busca terminar por completo la funcionalidad base de las alarmas, reforzar la fiabilidad del sistema mediante gestión de riesgos y pruebas, y mejorar la documentación de la Wiki, principalmente las historias de usuario que guían el desarrollo.
