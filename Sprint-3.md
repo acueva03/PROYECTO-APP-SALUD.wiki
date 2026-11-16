@@ -1,5 +1,3 @@
-# Sprint 3
-
 ## 1. Objetivos del Sprint 3
 
 **Propósito principal:** Convertir la aplicación en un producto utilizable por usuarios reales: que cualquier persona pueda crear su cuenta de forma segura, que el supervisor pueda vincularse con sus pacientes desde la propia aplicación y supervisar a varios a la vez, y que la pantalla del paciente sea accesible para personas mayores. Además, se busca cerrar los riesgos pendientes del Plan RSGR, ampliar las funcionalidades de salud y reforzar la calidad del código mediante pruebas aisladas de la base de datos real e infraestructura de calidad.
