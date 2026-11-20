@@ -60,6 +60,13 @@ Se han identificado varios riesgos potenciales a lo largo de todo el ciclo de vi
 | **R33** | **Duplicados de registros de toma.** Los reintentos de `registrarSonada` (hasta 10) y tener dos pestañas abiertas pueden crear `RegistroToma` repetidos, porque no hay restricción única en la BD. | Técnico | Análisis `app.py` | O | Ser | **M** |
 | **R34** | **Recursos estáticos que faltan.** Sin `alarma.mp3` la alarma no suena; sin `chart.umd.min.js` fallan las gráficas de «Mi salud». | Técnico | Análisis `paciente.html` | O | Ser | **M** |
 | **R35** | **Datos de salud mal introducidos o interpretados.** El peso admite de 20 a 300 kg y el IMC usa una heurística para decidir si la altura está en cm o en m. | Negocio | Análisis `app.py` | P | Men | **L** |
+| **R36** | **Fuerza bruta del código de vinculación.** Un atacante prueba códigos hasta vincularse a un paciente que no es suyo. | Técnico | Análisis de la vinculación | P | Cri | **IN** |
+| **R37** | **Supervisor no autorizado accede a datos de un paciente.** Falta comprobar el vínculo en algún endpoint y un supervisor ve datos de un paciente ajeno. | Técnico | Análisis `app.py` | P | Cri | **IN** |
+| **R38** | **Fallo de la cámara o del escáner QR.** Sin HTTPS o con el permiso de cámara denegado no se puede escanear el código. Existe la alternativa de escribirlo a mano. | Técnico | Pruebas en móvil | O | Men | **L**|
+| **R39** | **Incumplimiento del RGPD.** Los datos de salud son una categoría especial y no se tratan con las garantías necesarias. | Negocio | Normativa | P | Cri | **IN** |
+| **R40** | **Accesibilidad insuficiente para personas mayores.** Tamaño de letra, contraste o botones que los mayores no pueden usar bien. | Negocio | e-Health UX | P | Ser | **H** |
+| **R41** | **Pérdida de datos al migrar el esquema.** Un cambio en las tablas de la base de datos borra o daña datos existentes. | Técnico | Análisis BD | O | Cri | **H** |
+| **R42** | **Tests que destruyen la base de datos real.** Al ejecutar los tests se borra o modifica `app_salud.db`. | Técnico | Incidente en pruebas | P | Cri | **IN** |
 
 ## 3. Priorización (Principio de Pareto)
 Al ordenar los riesgos por nivel, aplicando la regla 80-20, hemos fijado la línea de corte en el nivel Alto. Por lo tanto, hemos filtrado esta lista para descartar los riesgos de nivel (M), (L) y (T). Es por esto que, estos últimos no se documentan en el plan; simplemente, se revisan en cada Sprint Retrospective y se documentan en caso de que cambie su probabilidad o severidad.
