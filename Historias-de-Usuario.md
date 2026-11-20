@@ -1,17 +1,18 @@
 En este apartado de la Wiki, se recogen las historias de usuario de nuestro proyecto. Cada historia de usuario cuenta con una descripción que justifica que sigue el criterio INVEST, los criterios de aceptación, el tamaño y la prioridad.
 
+Estados: **[COMPLETADA]** cumple todos sus criterios de aceptación; **[PENDIENTE]** aún sin desarrollar (Product Backlog). Historias revisadas con INVEST y Scrum, en orden: **de la 1 a la 9 (20/11/2026)**.
+
 ##  Bloque A: Sistema de Alertas y Conexión en Tiempo Real
 
 **[COMPLETADA] 1. Como usuario, en una situación de emergencia quiero pulsar un botón SOS en la página web para enviar una señal de auxilio inmediata al sistema.**
 
-Descripción: Esta historia de usuario hace referencia a la función principal de auxilio de nuestra aplicación, de modo que una persona en riesgo pueda solicitar ayuda inmediata gracias a un botón SOS accesible en todo momento. Se desarrolla de manera independiente al resto de funcionalidades de la aplicación. Es estimable puesto que se puede verificar que la alerta se transmitan después de la cuenta atrás.
+Descripción: Esta historia de usuario hace referencia a la función principal de auxilio de nuestra aplicación, de modo que una persona en riesgo pueda solicitar ayuda inmediata gracias a un botón SOS accesible en todo momento. Se desarrolla de manera independiente al resto de funcionalidades de la aplicación. Es testable puesto que se puede verificar que la alerta se transmite al panel del supervisor.
 
 Criterios de aceptación:
 * El botón SOS debe ser visible, de un color llamativo y accesible siempre. 
-* Debe funcionar en todo momento.
-* Hay una opción de cancelación de la alerta de SOS durante 3 segundos.
+* Debe funcionar en todo momento: si el envío falla (sin conexión, sesión caducada o error del servidor) o tarda más de 5 segundos, el paciente ve un aviso para llamar al 112.
 
-Tamaño: MEDIANO (Su mayor complejidad reside en el envío de la señal al backend y la gestión de un sistema de cancelación en 3 segundos; sin embargo, la parte visual no es tan complicada)
+Tamaño: MEDIANO (Su mayor complejidad reside en el envío de la señal al backend y en el control de errores; sin embargo, la parte visual no es tan complicada)
 
 Prioridad: MUY ALTA (Ya que se trata de una aplicación de salud, es vital que tenga un sistema de llamada de emergencia por si se diera una situación en la que el usuario necesita auxilio)
 
@@ -23,7 +24,7 @@ Prioridad: MUY ALTA (Ya que se trata de una aplicación de salud, es vital que t
 Descripción: Esta historia contempla el desarrollo del monitoreo activo del supervisor como un módulo autónomo, donde la apariencia visual y la tecnología en tiempo real se pueden consensuar según las necesidades del equipo. Aporta el beneficio clave de permitir una intervención inmediata ante emergencias, con notificaciones e indicadores sonoros y permite comprobar su funcionamiento simulando el envío de señales.
 
 Criterios de aceptación:
-* El usuario supervisor debe recibir una notificación si algún familiar manda alguna alerta. 
+* El usuario supervisor debe recibir una notificación en el panel, en menos de 10 segundos y sin recargar la página, si algún familiar manda una alerta (con el panel abierto).
 * El usuario supervisor debe ser avisado con una alarma sonora y con una interfaz visual en caso de recibir una alerta.
 
 Tamaño: MEDIANO (La utilización de la hora y fecha en tiempo real son aspectos completamente nuevos para nosotros y, además, debe estar conectado con la aplicación del familiar)
@@ -37,8 +38,8 @@ Prioridad: MUY ALTA (La historia de usuario anterior no tiene sentido sin esta s
 Descripción: Esta historia define la respuesta del sistema tras activar el auxilio, permitiendo adaptar la forma gráfica en que se muestra el mensaje en pantalla. Aporta tranquilidad inmediata en momentos de crisis sin interferir con otros componentes de la aplicación y, además, se valida directamente forzando respuestas de éxito o error desde el servidor.
 
 Criterios de aceptación:
-* La aplicación debe mandar una notificación si la alerta ha sido enviada correctamente o no. 
-* La aplicación debe mandar una notificación si la alerta ha sido recibida correctamente o no.
+* Si la alerta se ha enviado correctamente, la aplicación muestra el mensaje «Aviso enviado. Tu supervisor ha sido notificado.»
+* Si el envío falla (sin conexión, sesión caducada o error del servidor) o tarda más de 5 segundos, la aplicación muestra un mensaje de error y el botón «Llamar al 112».
 
 Tamaño: PEQUEÑO (Su complejidad es reducida, ya que se limita a mostrar un mensaje o notificación en la interfaz del cliente al recibir la respuesta afirmativa)
 
@@ -50,15 +51,15 @@ Prioridad: ALTA (Esta historia de usuario es importante pues proporciona certeza
 
 Descripción: Esta historia de usuario contempla la gestión y resolución de emergencias por parte del supervisor, de manera que pueda cambiar el estado de una alerta a "Atendida" en caso de que la situación ya se haya arreglado.
 
-Esta historia gestiona el cambio de estado de las alertas de forma independiente. Evita el trabajo duplicado y genera un historial claro, limitando su complejidad a la actualización de un registro y su marca de tiempo, lo cual se verifica comprobando la actualización instantánea en la pantalla y en la base de datos.
+Esta historia gestiona el cambio de estado de las alertas de forma independiente. Evita el trabajo duplicado, limitando su complejidad a la actualización del estado de un registro, lo cual se verifica comprobando la actualización instantánea en la pantalla y en la base de datos.
 
 Criterios de aceptación:
 * El supervisor debe ver una opción de "Marcar como atendida" y que el estado de la alerta pase inmediatamente a ser "Atendida". 
 * Se debe registrar la fecha y hora de la alerta.
 
-Tamaño: PEQUEÑO (Solo requiere modificar el estado de la alerta en el sistema y guardar el tiempo en que se realiza el cambio)
+Tamaño: PEQUEÑO (Solo requiere modificar el estado de la alerta en el sistema)
 
-Prioridad: ALTA (Se trata de una medida vital para coordinar la gestión de emergencias por parte del usuario supervisor, evitando así la duplicidad de trabajo entre supervisores y manteneniendo un historial organizado)
+Prioridad: ALTA (Se trata de una medida vital para coordinar la gestión de emergencias por parte del usuario supervisor, evitando así la duplicidad de trabajo entre supervisores)
 
 ***
 
@@ -80,15 +81,15 @@ Prioridad: MUY ALTA (Es fundamental para que un usuario pueda utilizar la aplica
 
 **[COMPLETADA] 6. Como usuario, quiero que el sistema mande una alerta a la hora programada de la alarma para que me avise en el momento exacto.**
 
-Descripción: Esta historia establece un mecanismo de tiempo que actúa en segundo plano para asegurar el cumplimiento de rutinas médicas o avisos importantes. Aporta un valor práctico diario mediante una lógica centrada en la activación del reloj del dispositivo, de manera que se puede verificar su correcto disparo programando un aviso a una hora concreta.
+Descripción: Esta historia establece un mecanismo de tiempo que actúa mientras la aplicación está abierta para asegurar el cumplimiento de rutinas médicas o avisos importantes. Aporta un valor práctico diario mediante una lógica centrada en la activación del reloj del dispositivo, de manera que se puede verificar su correcto disparo programando un aviso a una hora concreta.
 
 Criterios de aceptación:
-* La alarma debería debería sonar aunque la aplicación estuviera cerrada, deberá solicitar permisos al dispositivo .
+* La alarma debe sonar a la hora programada con la aplicación abierta; si el navegador bloquea el sonido, la pantalla ofrece un botón para activarlo (que suene con la pantalla bloqueada o la aplicación cerrada es la historia 34).
 * Debe ser una alarma vistosa y sonora.
 
 Tamaño: GRANDE (Lo más complicado es la gestión del reloj del sistema y la activación de notificaciones/sonidos a la hora precisa)
 
-Prioridad: MEDIA (Se trata de una funcionalidad importante, pues recuerda a los usuarios acciones vitales como la ingesta de medicamentos, citas médicas, ect. No obstante, no es la funcionalidad más importante)
+Prioridad: MUY ALTA (Recuerda a los usuarios acciones vitales como la ingesta de medicamentos o las citas médicas, y crear alarmas (historia 16, MUY ALTA) no tendría valor si después no suenan)
 
 ***
 
@@ -152,17 +153,16 @@ Prioridad: ALTA (Garantiza la fiabilidad absoluta del motor de tiempo, evitando 
 ## Bloque C: Métricas de Salud y Enlaces Familiares
 ***
 
-**[COMPLETADA] 9. Como usuario, quiero registrar métricas diarias (como mi peso, horas de sueño y estado de ánimo) para generar estadísticas básicas sobre mi evolución.**
+**[COMPLETADA] 9. Como usuario, quiero registrar mi peso para generar estadísticas básicas sobre mi evolución.**
 
-Descripción: Esta historia de usuario permite al usuario realizar un seguimiento de su estado de salud y observar su evolución a lo largo del tiempo. Tiene un alcance definido al centrarse en tres métricas concretas y aporta un valor directo al usuario. Además, puede desarrollarse y probarse de forma independiente, comprobando que los datos se guardan correctamente y que las estadísticas se generan a partir de ellos.
+Descripción: Esta historia de usuario permite al usuario realizar un seguimiento de su estado de salud y observar su evolución a lo largo del tiempo. Tiene un alcance definido al centrarse en una métrica concreta, el peso, y aporta un valor directo al usuario. Además, puede desarrollarse y probarse de forma independiente, comprobando que los datos se guardan correctamente y que las estadísticas se generan a partir de ellos.
 
 Criterios de aceptación:
 
-* El usuario debe disponer de un apartado donde registrar y modificar diariamente su peso, horas de sueño y estado de ánimo.
+* El usuario debe disponer de un apartado donde registrar diariamente su peso.
 * La aplicación debe generar estadísticas visuales a partir de los datos registrados.
-* El sistema debe mostrar una notificación diaria para recordar al usuario que registre sus métricas.
 
-Tamaño: MEDIANO (El registro de datos es relativamente sencillo, pero también es necesario almacenarlos correctamente, generar gráficas y configurar las notificaciones recordatorias. Por tanto, requiere trabajar tanto en la interfaz como en la base de datos).
+Tamaño: MEDIANO (El registro de datos es relativamente sencillo, pero también es necesario almacenarlos correctamente y generar gráficas. Por tanto, requiere trabajar tanto en la interfaz como en la base de datos).
 
 Prioridad: MEDIA (Es una funcionalidad que aporta valor al permitir al usuario conocer su evolución y realizar un seguimiento de su salud. Sin embargo, no es imprescindible para el funcionamiento de las funciones principales de la aplicación, por lo que puede desarrollarse en una fase posterior).
 
@@ -494,5 +494,91 @@ Criterios de aceptación:
 Tamaño: PEQUEÑO (Es una consulta de los registros de toma del propio usuario, filtrada por fechas).
 
 Prioridad: MEDIA (Complementa la gráfica de adherencia, pero no es imprescindible para el uso diario).
+
+***
+
+## Bloque F: Nuevas historias del Product Backlog
+
+Salen de lo que las historias 1, 2, 4, 6 y 9 pedían pero aún no está desarrollado. Cada una queda como **[PENDIENTE]**.
+
+***
+
+**[PENDIENTE] 33. Como usuario dependiente, quiero poder cancelar un SOS que he pulsado sin querer durante los 3 segundos siguientes, para no alarmar a mi supervisor por error.**
+
+Descripción: Sale de la historia 1, donde figuraba como criterio sin llegar a desarrollarse. Es **independiente** (el botón SOS ya existe y solo se le añade una cuenta atrás), **valiosa** (evita falsas alarmas), **pequeña** y **estimable**, y **testable** (se pulsa SOS, se cancela y se comprueba que el supervisor no recibe nada).
+
+Criterios de aceptación:
+* Al pulsar SOS aparece una cuenta atrás de 3 segundos con un botón grande «Cancelar».
+* Si el paciente pulsa «Cancelar» antes de que termine, no se envía ninguna alerta y se le confirma que se ha cancelado.
+* Si no cancela, la alerta se envía al terminar la cuenta atrás, sin ningún retraso adicional.
+* La cuenta atrás se lee en voz alta si el paciente tiene la voz activada.
+
+Tamaño: PEQUEÑO (Consiste en una cuenta atrás y un botón de cancelar en el botón SOS que ya existe)
+
+Prioridad: MEDIA (Evita falsas alarmas, pero añade 3 segundos de espera a un SOS real, por lo que no es más importante que la fiabilidad del envío)
+
+***
+
+**[PENDIENTE] 34. Como usuario dependiente, quiero que mis alarmas suenen aunque la pantalla esté bloqueada o la aplicación cerrada, para no olvidar una toma de medicación.**
+
+Descripción: Sale de la historia 6 y resuelve el riesgo 3.12, el principal punto a mejorar de las Reviews de los Sprints 2 y 3. Es **valiosa** y **testable** con los criterios de abajo. Depende de que la aplicación esté instalada en el móvil, por lo que no es del todo **independiente**, y se puede dividir en tareas de menos de 2 días (programar los avisos, tocar la notificación y permisos).
+
+Criterios de aceptación:
+* Con una alarma programada a las HH:MM y el móvil bloqueado, la notificación suena y vibra a las HH:MM (con un margen de ±1 minuto).
+* Lo mismo ocurre con la aplicación cerrada y después de reiniciar el móvil.
+* Al tocar la notificación se abre el aviso con «Ya lo hice» y «Posponer 10 minutos», y la toma queda registrada igual que ahora.
+* Si el usuario no ha concedido el permiso de notificaciones, la aplicación se lo explica y muestra el estado «Notificaciones desactivadas».
+
+Tamaño: GRANDE (Hay que programar los avisos en el sistema del móvil para los tres tipos de repetición, reprogramarlos al crear, pausar o eliminar una alarma y probarlos en móviles distintos)
+
+Prioridad: MUY ALTA (Una alarma de medicación que no suena porque el móvil está bloqueado es una toma olvidada, que es justo lo que la aplicación debe evitar)
+
+***
+
+**[PENDIENTE] 35. Como usuario dependiente, quiero registrar cada día mis horas de sueño y mi estado de ánimo, y recibir un recordatorio diario, para conocer mi evolución.**
+
+Descripción: Sale de la historia 9, que pedía tres métricas y solo tiene desarrollado el peso. El modelo `HealthMetric` ya existe, pero no hay pantalla ni servicio para registrarlas. Es **valiosa**, **estimable** y **testable** (se registran valores y se comprueba la gráfica y el recordatorio).
+
+Criterios de aceptación:
+* El paciente puede registrar cada día sus horas de sueño (entre 0 y 24) y su estado de ánimo, y modificarlos durante ese mismo día.
+* La aplicación muestra una gráfica de los últimos 14 días con ambas métricas.
+* El paciente recibe un recordatorio diario, a una hora configurable, para registrar sus métricas (necesita las notificaciones de las historias 34 y 36).
+* El supervisor solo puede consultar estas métricas en modo lectura (ver historia 21).
+
+Tamaño: MEDIANO (Hay que crear el servicio y la pantalla de registro, las gráficas y el recordatorio diario)
+
+Prioridad: MEDIA (Aporta valor para conocer la evolución, pero no es imprescindible para las funciones principales)
+
+***
+
+**[PENDIENTE] 36. Como usuario supervisor, quiero recibir una notificación en mi móvil cuando mi familiar pulse SOS, aunque la aplicación esté cerrada, para poder actuar de inmediato.**
+
+Descripción: Sale de la historia 2: hoy el panel solo avisa con su pestaña abierta (el README lo advierte) y las Reviews de los Sprints 2 y 3 piden notificaciones. Es **valiosa** al máximo y **testable** midiendo el tiempo de llegada. Depende de la aplicación móvil y de un servidor accesible desde internet.
+
+Criterios de aceptación:
+* Cuando un familiar vinculado pulsa SOS, el supervisor recibe una notificación en su móvil en menos de 10 segundos, con la aplicación cerrada y la pantalla bloqueada.
+* La notificación suena y vibra con prioridad alta y, al tocarla, abre el panel con la alerta.
+* Si el paciente pulsa SOS varias veces seguidas, el supervisor recibe una sola notificación (ver historia 24).
+* Un supervisor que no está vinculado al paciente no recibe ninguna notificación (ver historia 25).
+* La notificación solo muestra el nombre del paciente, sin datos médicos, porque se ve con el móvil bloqueado.
+
+Tamaño: GRANDE (Hay que registrar el móvil de cada usuario, enviar la notificación desde el servidor y probarla con la aplicación cerrada en móviles reales)
+
+Prioridad: MUY ALTA (Hoy un SOS pasa desapercibido si el supervisor no tiene el panel abierto, que es el mayor punto débil de la aplicación)
+
+***
+
+**[PENDIENTE] 37. Como usuario supervisor, quiero ver quién y cuándo ha atendido cada alerta SOS, para coordinarme con otros supervisores y tener un historial.**
+
+Descripción: Sale de la historia 4: hoy la alerta solo guarda cuándo se emitió y el panel solo muestra las alertas activas. Es **valiosa** cuando un paciente tiene varios supervisores, **pequeña** y **testable** (se atiende una alerta y se comprueba el registro).
+
+Criterios de aceptación:
+* Al marcar una alerta como atendida se guarda la fecha y hora y qué supervisor la atendió.
+* El supervisor puede consultar las alertas atendidas de sus pacientes de los últimos 30 días, con su fecha de emisión, su fecha de atención y quién la atendió.
+* Un supervisor solo ve las alertas de sus propios pacientes (ver historia 25).
+
+Tamaño: PEQUEÑO (Hay que guardar dos datos más al atender la alerta y mostrar una lista de consulta)
+
+Prioridad: MEDIA (Mejora la coordinación entre supervisores, pero no afecta a la seguridad del paciente)
 
 ***
