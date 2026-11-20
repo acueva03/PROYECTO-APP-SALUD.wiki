@@ -44,12 +44,12 @@ Extrayendo los datos de la Matriz SQAS-SEI de la Fase 1, los riesgos más inmine
 * **3.1.3 Gestión:** Si el paquete no se entrega, se disparará un aviso de emergencia local en el móvil del paciente que diga: *"Error de conexión: LLAME AL 112"*.
 
 ### Riesgo 3.2: Bloqueo de base de datos SQLite
-* **3.2.1 Reducción:** Configurar SQLAlchemy con los parámetros necesarios para permitir hilos múltiples o transicionar el entorno local a usar memoria optimizada.
-* **3.2.2 Supervisión:** Revisar permanentemente la consola de Flask (`app.py`) en busca de trazas de `sqlite3.OperationalError`.
+* **3.2.1 Reducción:** Activar PRAGMA journal_mode=WAL y un busy_timeout en cada conexión, mantener las transacciones cortas y reintentar ante database is locked.
+* **3.2.2 Supervisión:** Registrar con logging cada sqlite3.OperationalError y añadir un test de concurrencia (varios hilos enviando peticiones a /api/alarmas y a la confirmación de tomas) que se ejecute en GitHub Actions. 3.2.3
 * **3.2.3 Gestión:** Si se produce el bloqueo, el bloque try-except del servidor devolverá un error HTTP 500 al cliente, lo que activará inmediatamente el protocolo de Gestión del Riesgo 3.1.
 
 ### Riesgo 3.3: Error de zona horaria en la medicación
-* **3.3.1 Reducción:** En `models.py`, forzar a que todos los registros de `datetime` se guarden en formato estandarizado (UTC) usando la función `timezone.utc`.
+* **3.3.1 Reducción:** En `models.py`, forzar a que los registros de `datetime` de eventos reales se guarden en formato estandarizado (UTC) usando la función `timezone.utc`. La hora programada de una alarma se guarda como hora local + zona (Europe/Madrid).
 * **3.3.2 Supervisión:** En las pruebas se modificarán manualmente las horas del servidor para forzar el disparo de alarmas en diferentes regiones.
 * **3.3.3 Gestión:** Si falla el cronómetro, la aplicación incluirá una lista visible en la pantalla del paciente con su medicación del día para que pueda consultarla manualmente.
 
@@ -95,7 +95,7 @@ Extrayendo los datos de la Matriz SQAS-SEI de la Fase 1, los riesgos más inmine
 
 ### Riesgo 3.12: Alarmas que solo suenan con la pestaña abierta
 * **3.12.1 Reducción:** Se mostrará junto al botón de sonido un aviso fijo: «Mantén esta pantalla abierta y con el volumen subido». Se usará la *Screen Wake Lock API* (`navigator.wakeLock.request('screen')`) para que el móvil no apague la pantalla mientras la página esté visible, y se volverá a pedir al recuperar la visibilidad (`visibilitychange`). Al volver a primer plano, `comprobarAlarmas()` ya marca las alarmas atrasadas como «perdida».
-* **3.12.2 Supervisión:** Pruebas en un móvil real: bloquear la pantalla, minimizar el navegador y cambiar de aplicación con una alarma programada a los 2 minutos. Se anotará si suena, cuándo, y qué ve el paciente al volver.
+* **3.12.2 Supervisión:** Pruebas en un móvil real: bloquear la pantalla, minimizar el navegador y cambiar de aplicación con una alarma programada a los 2 minutos. Se anotará si suena, cuándo, y qué ve el paciente al volver. 
 * **3.12.3 Gestión:** Como una alarma que nunca sonó no crea `RegistroToma`, el servidor no la ve. Se añadirá una consulta que detecte alarmas activas cuya hora pasó hace más de 15 minutos sin `ultima_vez_sono`, y el panel del supervisor las mostrará como «sin confirmar» para que pueda llamar al paciente.
 
 ### Riesgo 3.13: Reloj del dispositivo y fechas de alarmas repetitivas
@@ -115,7 +115,7 @@ Extrayendo los datos de la Matriz SQAS-SEI de la Fase 1, los riesgos más inmine
 
 ### Riesgo 3.16: Confirmación en bloque de tomas
 * **3.16.1 Reducción:** Cada aviso tendrá sus propios botones «Ya lo hice» y «Posponer», en una lista, en lugar de una sola frase unida con « · ». El aviso mostrará también la dosis, que ya se guarda en la alarma.
-* **3.16.2 Supervisión:** Prueba con dos alarmas a la misma hora: al confirmar una, la otra debe seguir `PENDIENTE` en la BD y en el panel del supervisor. Test sobre `/api/tomas/<id>/confirmar`. Ya existe en `test_p5.py` un test de dos alarmas a la misma hora que comprueba que se crean dos tomas distintas.
+* **3.16.2 Supervisión:** Prueba con dos alarmas a la misma hora: al confirmar una, la otra debe seguir `PENDIENTE` en la BD y en el panel del supervisor; asimismo, debe poder detectarse visual y sonoramente. Test sobre `/api/tomas/<id>/confirmar`. Ya existe en `test_p5.py` un test de dos alarmas a la misma hora que comprueba que se crean dos tomas distintas.
 * **3.16.3 Gestión:** Tras confirmar habrá un botón «Deshacer» durante un minuto que devuelve la toma a `PENDIENTE`. El supervisor ya ve la hora real de confirmación (`confirmada_en`) para detectar confirmaciones sospechosas.
 
 ### Riesgo 3.17: Sesión caducada tratada como «sin conexión»
