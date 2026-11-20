@@ -93,9 +93,9 @@ Las modificaciones se basan en los puntos a mejorar y en los objetivos para el s
 
 **Qué ha ido bien**
 
-* **Los usuarios se registran y se vinculan desde la aplicación.** Ya no hacen falta datos de prueba (`seed.py`): cada persona crea su cuenta y el paciente decide quién puede supervisarlo mediante un código o un QR de un solo uso.
+* **Los usuarios se registran y se vinculan desde la aplicación.** Ya no hacen falta datos de prueba (`seed.py`): cada persona crea su cuenta y el paciente decide quién puede supervisarlo mediante un código o un QR de un solo uso. Además, aunque se cierre la aplicación los datos quedan registrados.
 * **El supervisor puede atender a varios pacientes.** El panel muestra un resumen por paciente y una vista detallada con alertas, medicación, salud y ficha médica, y ninguna alerta se pierde aunque haya varios SOS a la vez.
-* **La aplicación es más accesible.** Letra ajustable, alto contraste, modo oscuro, lectura en voz alta de las alarmas, botones táctiles más grandes y protección frente a SOS accidentales.
+* **La aplicación es más accesible y mejor organizada.** Letra ajustable, alto contraste, modo oscuro, lectura en voz alta de las alarmas, botones táctiles más grandes y protección frente a SOS accidentales. Además, se ha modificado la vista previa de la aplicación para que esté mejor organizada.
 * **Aplicación más segura y fiable.** Clave secreta fuera del código, límite de intentos, sesiones de 30 días con aviso al caducar, borrado lógico de alarmas y pruebas que ya no ponen en riesgo la base de datos real.
 * **El supervisor puede consultar la evolución de salud de sus pacientes** (peso y adherencia a la medicación) en modo solo lectura.
 * **Mayor control de calidad.** Hay integración continua con pruebas y ESLint, una guía de pruebas manuales y un documento de riesgos actualizado y revisado.
