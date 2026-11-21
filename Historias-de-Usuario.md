@@ -610,13 +610,13 @@ Criterios de aceptación:
 
 Tamaño: GRANDE (Hay que migrar la base de datos local a una base de datos de servidor, desplegar la aplicación, asegurar el acceso y volver a comprobar las funciones críticas, como el SOS y las alarmas)
 
-Prioridad: MUY ALTA (Sin un servidor siempre disponible, las alertas SOS y los avisos no son fiables y no se pueden desarrollar las notificaciones de las historias 34 y 36)
+Prioridad: MUY ALTA (Sin un servidor siempre disponible, las alertas SOS y los avisos no son fiables y no se pueden desarrollar las notificaciones)
 
 ***
 
 **[PENDIENTE] 39. Como usuario, quiero instalar la aplicación en mi móvil y abrirla como una app más, para tenerla siempre a mano.**
 
-Descripción: Sale del paso de aplicación solo web a aplicación móvil funcional en todo momento. Es **valiosa** para pacientes y supervisores, **estimable** y **testable** (se instala en un móvil y se comprueban sus funciones principales). Depende de la historia 38 y es la base de las historias 34 y 36, por lo que no es del todo **independiente**.
+Descripción: Sale del paso de aplicación solo web a aplicación móvil funcional en todo momento. Es **valiosa** para pacientes y supervisores, **estimable** y **testeable** (se instala en un móvil y se comprueban sus funciones principales). Depende de la historia 38 y es la base de las historias 34 y 36, por lo que no es del todo **independiente**.
 
 Criterios de aceptación:
 * La aplicación se puede instalar en los móviles de prueba del equipo y se abre desde un icono propio, sin pasar por el navegador.
@@ -645,15 +645,15 @@ Prioridad: BAJA (Mejora la imagen de la aplicación, pero no afecta a ninguna fu
 
 ***
 
-**[PENDIENTE] 41. Como usuario dependiente, quiero modificar mis datos de la ficha médica desde una pantalla específica, para que la pantalla principal solo muestre mis datos y no se edite nada por error.**
+**[COMPLETADA] 41. Como usuario dependiente, quiero modificar mis datos de la ficha médica desde una pantalla específica, para que la pantalla principal solo muestre mis datos y no se edite nada por error.**
 
 Descripción: Separa la consulta de los datos de salud (historia 31) de su edición. Es **independiente** (reorganiza pantallas ya existentes), aporta claridad y evita cambios accidentales, es **pequeña**, **estimable** y **testable** (se modifica un dato y se comprueba en la pantalla principal).
 
 Criterios de aceptación:
 * Bajo los datos médicos de la pantalla principal del paciente hay un botón «Modificar datos de la ficha médica» que abre una pantalla específica.
 * En esa pantalla se pueden modificar los datos de la ficha médica (altura, grupo sanguíneo y alergias) y el peso (ver historia 9).
-* Al guardar, la pantalla principal muestra los datos actualizados y el IMC recalculado (ver historia 31).
-* Un supervisor no puede acceder a esta pantalla (ver historia 21).
+* Al guardar, la pantalla principal muestra los datos actualizados y el IMC recalculado.
+* Un supervisor no puede acceder a esta pantalla.
 
 Tamaño: PEQUEÑO (Consiste en mover a una pantalla nueva formularios que ya existen y conectar el botón)
 
@@ -661,7 +661,7 @@ Prioridad: MEDIA (Mejora la claridad y reduce errores, pero la funcionalidad de 
 
 ***
 
-**[PENDIENTE] 42. Como usuario dependiente, quiero poder desvincular a un supervisor, para decidir quién puede ver mis datos y recibir mis alertas.**
+**[COMPLETADA] 42. Como usuario dependiente, quiero poder desvincular a un supervisor, para decidir quién puede ver mis datos y recibir mis alertas.**
 
 Descripción: Completa el control de la privacidad de las historias 20 y 21: hoy un dependiente puede vincular a un supervisor, pero no hay una historia que le permita retirar ese acceso. Es **independiente**, aporta control y confianza, es **estimable** y **testable** (se desvincula a un supervisor y se comprueba que ya no ve nada).
 
