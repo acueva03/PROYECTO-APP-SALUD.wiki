@@ -160,12 +160,11 @@ Prioridad: ALTA (Garantiza la fiabilidad absoluta del motor de tiempo, evitando 
 
 **[COMPLETADA] 9. Como usuario, quiero registrar mi peso para generar estadísticas básicas sobre mi evolución.**
 
-Descripción: Esta historia de usuario permite al usuario realizar un seguimiento de su estado de salud y observar su evolución a lo largo del tiempo. Tiene un alcance definido al centrarse en una métrica concreta, el peso, y aporta un valor directo al usuario. Además, puede desarrollarse y probarse de forma independiente, comprobando que los datos se guardan correctamente y que las estadísticas se generan a partir de ellos. El resto de métricas (sueño y estado de ánimo) se recogen en la historia 35.
-
+Descripción: Esta historia de usuario permite al usuario realizar un seguimiento de su estado de salud y observar su evolución a lo largo del tiempo. Tiene un alcance definido al centrarse en una métrica concreta, el peso, y aporta un valor directo al usuario. Además, puede desarrollarse y probarse de forma independiente, comprobando que los datos se guardan correctamente y que las estadísticas se generan a partir de ellos.
 Criterios de aceptación:
 
 * El usuario debe disponer de un apartado donde registrar diariamente su peso.
-* La aplicación debe generar una gráfica de la evolución del peso a partir de los datos registrados, que consulta el supervisor vinculado en su pestaña de salud (ver historia 21). En la pantalla del paciente solo se muestran sus datos más recientes.
+* La aplicación debe generar una gráfica de la evolución del peso a partir de los datos registrados, que consulta el supervisor vinculado en su pestaña de salud. En la pantalla del paciente solo se muestran sus datos más recientes.
 
 Tamaño: MEDIANO (El registro de datos es relativamente sencillo, pero también es necesario almacenarlos correctamente y generar gráficas. Por tanto, requiere trabajar tanto en la interfaz como en la base de datos).
 
@@ -192,12 +191,12 @@ Prioridad: ALTA (Esta funcionalidad permite establecer rutinas y mantener hábit
 
 **[COMPLETADA] 11. Como usuario supervisor, quiero vincular mi cuenta a la de un familiar dependiente para establecer un seguimiento constante de sus rutinas.**
 
-Descripción: Esta historia de usuario permite establecer una conexión entre el supervisor y su familiar dependiente, algo fundamental para el funcionamiento de las características de seguimiento de la aplicación. Tiene un objetivo concreto y aporta valor a ambos usuarios, respetando la privacidad del dependiente, ya que solo se vincula quien recibe el código que genera el propio dependiente (la seguridad del código se detalla en la historia 20). Además, puede dividirse en tareas sencillas, como generar el código, validarlo y guardar la vinculación, por lo que su desarrollo y comprobación son asumibles.
+Descripción: Esta historia de usuario permite establecer una conexión entre el supervisor y su familiar dependiente, algo fundamental para el funcionamiento de las características de seguimiento de la aplicación. Tiene un objetivo concreto y aporta valor a ambos usuarios, respetando la privacidad del dependiente, ya que solo se vincula quien recibe el código que genera el propio dependiente. Además, puede dividirse en tareas sencillas, como generar el código, validarlo y guardar la vinculación, por lo que su desarrollo y comprobación son asumibles.
 
 Criterios de aceptación:
 
-* El familiar dependiente debe poder generar un código de vinculación único y compartirlo con su supervisor (con las condiciones de seguridad de la historia 20).
-* El supervisor debe poder introducir el código para solicitar la vinculación. Si el código es válido, el sistema debe guardar la vinculación y permitir al supervisor acceder a la información autorizada (solo lectura, ver historia 21).
+* El familiar dependiente debe poder generar un código de vinculación único y compartirlo con su supervisor.
+* El supervisor debe poder introducir el código para solicitar la vinculación. Si el código es válido, el sistema debe guardar la vinculación y permitir al supervisor acceder a la información autorizada.
 * Si el código es erróneo o ha caducado, no debe establecerse ninguna vinculación.
 
 Tamaño: MEDIANO (Es necesario generar y validar códigos únicos, gestionar las solicitudes y almacenar correctamente las relaciones entre las cuentas en la base de datos. Aunque requiere conectar varias partes de la aplicación, su complejidad es asumible).
