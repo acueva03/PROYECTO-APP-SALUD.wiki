@@ -13,15 +13,15 @@ Las modificaciones se basan en los puntos a mejorar del Sprint 3 (dependencia de
 
 | ID | Historia | Tamaño | Prioridad |
 |---|---|---|---|
-| HU-A1 | Como paciente, quiero que mis alarmas y mis datos estén guardados en un servidor, para no perderlos si cambio de móvil o de ordenador. | Grande | Alta |
-| HU-A2 | Como supervisor, quiero vincularme con mi familiar desde mi propio móvil, para no depender de estar delante del mismo ordenador. | Mediano | Alta |
-| HU-B1 | Como paciente, quiero abrir la aplicación desde un icono en mi móvil, para usarla sin buscarla en el navegador. | Mediano | Alta |
-| HU-C1 | Como paciente, quiero que mis alarmas de medicación suenen con la pantalla bloqueada, para no olvidar ninguna toma. | Grande | Muy alta |
-| HU-C2 | Como supervisor, quiero recibir una notificación cuando mi familiar pulse SOS, aunque tenga la app cerrada, para poder actuar de inmediato. | Grande | Muy alta |
-| HU-C3 | Como supervisor, quiero que me avisen si una toma lleva 15 minutos sin confirmar, para poder llamar a mi familiar. | Mediano | Media |
-| HU-C4 | Como usuario, quiero elegir qué notificaciones recibo (menos las de SOS), para no sentirme saturado. | Pequeño | Baja |
-| HU-D1 | Como paciente, quiero pulsar «Estoy bien» una vez al día, para que mi familiar sepa que todo va bien sin tener que llamarme. | Mediano | Alta |
-| HU-D2 | Como supervisor, quiero que me avisen si mi familiar no hace su check-in antes de su hora límite, para comprobar que está bien. | Mediano | Alta |
+| 43 | Como paciente, quiero que mis alarmas y mis datos estén guardados en un servidor, para no perderlos si cambio de móvil o de ordenador. | Grande | Alta |
+| 44 | Como supervisor, quiero vincularme con mi familiar desde mi propio móvil, para no depender de estar delante del mismo ordenador. | Mediano | Alta |
+| 45 | Como paciente, quiero abrir la aplicación desde un icono en mi móvil, para usarla sin buscarla en el navegador. | Mediano | Alta |
+| 46 | Como paciente, quiero que mis alarmas de medicación suenen con la pantalla bloqueada, para no olvidar ninguna toma. | Grande | Muy alta |
+| 47 | Como supervisor, quiero recibir una notificación cuando mi familiar pulse SOS, aunque tenga la app cerrada, para poder actuar de inmediato. | Grande | Muy alta |
+| 48 | Como supervisor, quiero que me avisen si una toma lleva 15 minutos sin confirmar, para poder llamar a mi familiar. | Mediano | Media |
+| 49 | Como usuario, quiero elegir qué notificaciones recibo (menos las de SOS), para no sentirme saturado. | Pequeño | Baja |
+| 50 | Como paciente, quiero pulsar «Estoy bien» una vez al día, para que mi familiar sepa que todo va bien sin tener que llamarme. | Mediano | Alta |
+| 51 | Como supervisor, quiero que me avisen si mi familiar no hace su check-in antes de su hora límite, para comprobar que está bien. | Mediano | Alta |
 
 **¿Cómo se hará el trabajo?** 
 El desarrollo se apoyará en una base de datos PostgreSQL gestionada y un servidor Flask en la nube mediante HTTPS, dejando SQLite únicamente para tests y desarrollo local. En lugar de reescribir la app, se usará Capacitor para Android, embebiendo la web desplegada para mantener la sesión y el código unificado. El sistema de avisos operará en dos niveles: notificaciones nativas locales (para alarmas del paciente sin internet/pantalla bloqueada) y notificaciones push vía Firebase (para alertar al supervisor). 
