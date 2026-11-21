@@ -28,30 +28,29 @@ Extrayendo los datos de la Matriz SQAS-SEI de la Fase 1, los riesgos más inmine
 | **3.20** | (R31) Datos médicos en GitHub. | **H** | Implementado |
 | **3.21** | (R36) Fuerza bruta del código de vinculación. | **IN** | En curso |
 | **3.22** | (R37) Supervisor no autorizado accede a datos de un paciente. | **IN** | Implementado |
-| **3.23** | (R38) Fallo de la cámara o del escáner QR. | **H** | En curso |
-| **3.24** | (R39) Incumplimiento del RGPD (datos de salud). | **IN** | En curso |
-| **3.25** | (R40) Accesibilidad insuficiente para personas mayores. | **H** | Implementado en la pantalla del paciente (3.25.2: Lighthouse/axe hecho con axe-core; faltan las sesiones con usuarios, ligadas a 3.10) |
-| **3.26** | (R41) Pérdida de datos al migrar el esquema. | **H** | Implementado |
-| **3.27** | (R42) Tests que destruyen la base de datos real. | **IN** | Implementado |
-| **3.28** | (R43) Fallo al migrar de SQLite a PostgreSQL. | **IN** | Pendiente (Sprint 4) |
-| **3.29** | (R44) El servidor gratuito se «duerme». | **IN** | Pendiente (Sprint 4) |
-| **3.30** | (R45) Dependencia de servicios de terceros. | **H** | Pendiente (Sprint 4) |
-| **3.31** | (R46) Notificaciones push que no llegan o llegan tarde. | **IN** | Pendiente (Sprint 4) |
-| **3.32** | (R47) Alarmas nativas que no suenan o se retrasan. | **IN** | Pendiente (Sprint 4; continúa 3.12) |
-| **3.33** | (R48) Alarmas nativas mal programadas. | **IN** | Pendiente (Sprint 4) |
-| **3.34** | (R49) Datos médicos visibles en la pantalla de bloqueo. | **H** | Pendiente (Sprint 4) |
-| **3.35** | (R50) Avisos o datos para quien ya no debería recibirlos. | **H** | Pendiente (Sprint 4) |
-| **3.36** | (R51) Avisos duplicados o repetidos. | **H** | Pendiente (Sprint 4) |
-| **3.37** | (R52) La tarea periódica del servidor no se ejecuta. | **H** | Pendiente (Sprint 4) |
-| **3.38** | (R55) Falsa sensación de seguridad con el check-in. | **H** | Pendiente (Sprint 4) |
-| **3.39** | (R56) La cuenta atrás del SOS retrasa una emergencia real. | **H** | Pendiente (Sprint 4) |
-| **3.40** | (R57) Bloqueos entre paquetes de trabajo del sprint. | **H** | Continuo (proceso del equipo) |
-| **3.41** | (R58) Curva de aprendizaje de tecnologías nuevas. | **H** | Continuo (proceso del equipo) |
-| **3.42** | (R59) Aplicación móvil en blanco o con el SOS inutilizable. | **H** | Pendiente (Sprint 4) |
-| **3.43** | (R60) Usuarios de iPhone sin cobertura completa. | **H** | Pendiente (Sprint 4) |
-| **3.44** | (R61) Datos de salud alojados fuera de la UE o sin garantías. | **H** | Pendiente (Sprint 4) |
-| **3.45** | (R62) Copias de seguridad que dejan de funcionar con PostgreSQL. | **H** | Pendiente (Sprint 4) |
-| **3.46** | (R63) Caché de la PWA con datos antiguos. | **H** | Pendiente (Sprint 4) |
+| **3.23** | (R39) Incumplimiento del RGPD (datos de salud). | **IN** | En curso |
+| **3.24** | (R40) Accesibilidad insuficiente para personas mayores. | **H** | Implementado en la pantalla del paciente (3.24.2: Lighthouse/axe hecho con axe-core; faltan las sesiones con usuarios, ligadas a 3.10) |
+| **3.25** | (R41) Pérdida de datos al migrar el esquema. | **H** | Implementado |
+| **3.26** | (R42) Tests que destruyen la base de datos real. | **IN** | Implementado |
+| **3.27** | (R43) Fallo al migrar de SQLite a PostgreSQL. | **IN** | Pendiente (Sprint 4) |
+| **3.28** | (R44) El servidor gratuito se «duerme». | **IN** | Pendiente (Sprint 4) |
+| **3.29** | (R45) Dependencia de servicios de terceros. | **H** | Pendiente (Sprint 4) |
+| **3.30** | (R46) Notificaciones push que no llegan o llegan tarde. | **IN** | Pendiente (Sprint 4) |
+| **3.31** | (R47) Alarmas nativas que no suenan o se retrasan. | **IN** | Pendiente (Sprint 4; continúa 3.12) |
+| **3.32** | (R48) Alarmas nativas mal programadas. | **IN** | Pendiente (Sprint 4) |
+| **3.33** | (R49) Datos médicos visibles en la pantalla de bloqueo. | **H** | Pendiente (Sprint 4) |
+| **3.34** | (R50) Avisos o datos para quien ya no debería recibirlos. | **H** | Pendiente (Sprint 4) |
+| **3.35** | (R51) Avisos duplicados o repetidos. | **H** | Pendiente (Sprint 4) |
+| **3.36** | (R52) La tarea periódica del servidor no se ejecuta. | **H** | Pendiente (Sprint 4) |
+| **3.37** | (R55) Falsa sensación de seguridad con el check-in. | **H** | Pendiente (Sprint 4) |
+| **3.38** | (R56) La cuenta atrás del SOS retrasa una emergencia real. | **H** | Pendiente (Sprint 4) |
+| **3.39** | (R57) Bloqueos entre paquetes de trabajo del sprint. | **H** | Continuo (proceso del equipo) |
+| **3.40** | (R58) Curva de aprendizaje de tecnologías nuevas. | **H** | Continuo (proceso del equipo) |
+| **3.41** | (R59) Aplicación móvil en blanco o con el SOS inutilizable. | **H** | Pendiente (Sprint 4) |
+| **3.42** | (R60) Usuarios de iPhone sin cobertura completa. | **H** | Pendiente (Sprint 4) |
+| **3.43** | (R61) Datos de salud alojados fuera de la UE o sin garantías. | **H** | Pendiente (Sprint 4) |
+| **3.44** | (R62) Copias de seguridad que dejan de funcionar con PostgreSQL. | **H** | Pendiente (Sprint 4) |
+| **3.45** | (R63) Caché de la PWA con datos antiguos. | **H** | Pendiente (Sprint 4) |
  
 ---
  
@@ -130,7 +129,7 @@ Extrayendo los datos de la Matriz SQAS-SEI de la Fase 1, los riesgos más inmine
 * **3.18.2 Supervisión:** ESLint (`eslint.config.js`) con la regla `no-undef` como error se ejecuta en cada *push* mediante GitHub Actions (habría detectado `inputTitulo`). La regla `no-empty` está como aviso y pasará a error cuando se eliminen los `catch` vacíos. Además, se usa la lista de prueba manual (`doc/PRUEBAS_MANUALES.md`) antes de cada entrega: crear alarma (una vez, diaria y por días), eliminarla, y pulsar SOS.
 * **3.18.3 Gestión:** Si falla en uso real, el mensaje debe decir qué ha fallado y el paciente debe poder seguir usando el SOS, que ya no depende del resto de la pantalla.
 ### Riesgo 3.19: Desajuste entre modelo y base de datos
-* **3.19.1 Reducción:** Regla de equipo: toda columna nueva se añade en `models.py` y en `actualizar_columnas()` **en el mismo commit**. Se ha evaluado *Flask-Migrate* (Alembic) y, por el tamaño del proyecto y el uso de SQLite, no se adopta de momento; se reconsiderará si el esquema crece (en el Sprint 4 se adopta al migrar a PostgreSQL, ver riesgo 3.28). Antes de cualquier cambio de esquema se ejecutará `python backup_bd.py` (medida 3.9.1).
+* **3.19.1 Reducción:** Regla de equipo: toda columna nueva se añade en `models.py` y en `actualizar_columnas()` **en el mismo commit**. Se ha evaluado *Flask-Migrate* (Alembic) y, por el tamaño del proyecto y el uso de SQLite, no se adopta de momento; se reconsiderará si el esquema crece (en el Sprint 4 se adopta al migrar a PostgreSQL, ver riesgo 3.27). Antes de cualquier cambio de esquema se ejecutará `python backup_bd.py` (medida 3.9.1).
 * **3.19.2 Supervisión:** Al arrancar, la función `comprobar_esquema()` (`esquema.py`) compara las tablas y columnas del modelo con las de la BD y detiene el arranque con un mensaje claro si falta alguna. Los tests de `test_esquema.py` comprueban que detecta una columna que falta. Un test adicional crea una alarma por días (`POST /api/alarmas` con `repeticion: 'dias'`) y comprueba el 201 y que `GET /api/mis-alarmas` devuelve los días.
 * **3.19.3 Gestión:** Si un cambio de esquema rompe el arranque, se restaura la última copia con `python backup_bd.py --restaurar` y se revierte el cambio hasta corregirlo.
 ### Riesgo 3.20: Datos médicos en GitHub
@@ -145,102 +144,98 @@ Extrayendo los datos de la Matriz SQAS-SEI de la Fase 1, los riesgos más inmine
 * **3.22.1 Reducción:** Principio de diseño: crear una cuenta de supervisor no da acceso a ningún dato. El acceso solo existe mediante un vínculo autorizado por el paciente. Cada endpoint de supervisor comprobará, mediante un único helper reutilizable (`paciente_supervisado_o_403`), que el paciente consultado pertenece a los dependientes de ese supervisor. Los vínculos pueden revocarse por ambas partes y quedan registrados en un historial con fecha y acción.
 * **3.22.2 Supervisión:** Tests de que un supervisor ajeno recibe 403 al ver o atender datos de otro paciente (`test_atender_alerta_permisos` en `test_p5.py`) y de que un supervisor recién registrado no ve ningún dato (`test_supervisor_nuevo_no_ve_ningun_dato` en `test_registro.py`). Revisión por un segundo miembro de cualquier endpoint nuevo.
 * **3.22.3 Gestión:** Si se detecta un acceso indebido, se revoca el vínculo, se cambia la contraseña de la cuenta implicada, se avisa al paciente y se conserva el historial de vínculos como evidencia.
-### Riesgo 3.23: Fallo de la cámara o del escáner QR
-* **3.23.1 Reducción:** El escáner QR (librería `html5-qrcode`) solo funciona con HTTPS o `localhost`, y exige el permiso de cámara. Por eso el supervisor siempre podrá escribir el código a mano como alternativa, y si se deniega el permiso aparecerá un mensaje claro que lo explique.
-* **3.23.2 Supervisión:** Prueba manual en móviles reales (Chrome en Android y Safari en iOS) con el permiso concedido y denegado, y en un entorno sin HTTPS.
-* **3.23.3 Gestión:** Si la cámara no funciona, se usa el código escrito. Como alternativa, el familiar puede crear la cuenta del paciente con él delante, en el móvil del paciente, usando el mismo flujo.
-### Riesgo 3.24: Incumplimiento del RGPD (datos de salud)
-* **3.24.1 Reducción:** Los datos de salud son una categoría especial. La aplicación recoge solo los datos necesarios, guarda las contraseñas cifradas (hash), exige el vínculo autorizado por el paciente para que un supervisor vea sus datos, permite revocarlo por ambas partes y mantiene un historial de vínculos. Además, no se suben datos reales al repositorio (riesgo 3.20).
-* **3.24.2 Supervisión:** Antes de cada entrega se comprobará con una lista de revisión que cada dato de salud solo es visible para el propio paciente y para sus supervisores vinculados.
-* **3.24.3 Gestión:** Ante una brecha de seguridad se aplica el protocolo del riesgo 3.5.3: aislar, restaurar una copia sana, cambiar la `SECRET_KEY` y notificar a los afectados y a la AEPD en un máximo de 72 horas. Se atenderán las solicitudes de acceso o supresión de datos de los usuarios.
-### Riesgo 3.25: Accesibilidad insuficiente para personas mayores
-* **3.25.1 Reducción:** Se añadirá un panel de «Ajustes de visualización» con tamaño de letra, alto contraste, modo oscuro y opción de reducir animaciones (aprovechando las variables CSS de `base.css`). El aviso de alarma se leerá en voz alta (`speechSynthesis`), se usarán regiones `aria-live` y etiquetas en todos los campos, los estados no dependerán solo del color y los botones pequeños tendrán un tamaño táctil mínimo de 44×44 px.
-* **3.25.2 Supervisión:** Se pasarán Lighthouse y axe DevTools antes y después de los cambios, y se documentarán los resultados. Las sesiones con usuarios de la tercera edad (riesgo 3.10) servirán también para validar la accesibilidad.
-* **3.25.3 Gestión:** Los fallos graves de accesibilidad detectados se corregirán en el siguiente Sprint, empezando por el botón SOS y el aviso de alarma. Los cambios de tamaño y contraste se pueden aplicar rápidamente modificando las variables CSS centrales.
-### Riesgo 3.26: Pérdida de datos al migrar el esquema
-* **3.26.1 Reducción:** Antes de cualquier cambio de esquema se hace una copia con `python backup_bd.py`. Las columnas nuevas se añaden con `ALTER TABLE ... ADD COLUMN` desde `actualizar_columnas()`, que nunca borra tablas ni columnas existentes (en el Sprint 4 pasarán a añadirse con migraciones de Flask-Migrate, ver riesgo 3.28).
-* **3.26.2 Supervisión:** Se comprueba el tamaño y la fecha de modificación de `app_salud.db` antes y después de cada cambio de esquema. Al arrancar, `comprobar_esquema()` detiene la aplicación si el esquema no coincide con los modelos.
-* **3.26.3 Gestión:** Si una migración daña los datos, se detiene la aplicación, se restaura la última copia (`python backup_bd.py --restaurar`) y se revierte el cambio hasta corregirlo.
-### Riesgo 3.27: Tests que destruyen la base de datos real
-* **3.27.1 Reducción:** Los tests fijan `DATABASE_URL` en `sqlite:///:memory:` **antes** de importar `app`, de modo que nunca tocan `app_salud.db`. Los tests nuevos heredan de `BaseTest` (`base_tests.py`), que se niega a arrancar si la base de datos no es la de memoria.
-* **3.27.2 Supervisión:** Los tests se ejecutan en GitHub Actions en cada *push*, con una base de datos en memoria. Antes de ejecutarlos en local se hace una copia con `python backup_bd.py`, y después se comprueba que el tamaño y la fecha de `app_salud.db` no han cambiado.
-* **3.27.3 Gestión:** Si un test destruye la base de datos, se restaura la última copia con `python backup_bd.py --restaurar` y se corrige el test antes de volver a ejecutarlo.
-### Riesgo 3.28: Fallo al migrar de SQLite a PostgreSQL
-* **3.28.1 Reducción:** Se normalizará la URL de la base (`postgres://` a `postgresql://`), se aplicará `check_same_thread` solo con SQLite y se sustituirá el SQL no portable (`DEFAULT 0` por `DEFAULT FALSE`, `activa = 1` por `activa = TRUE`). Las columnas nuevas pasarán a añadirse con migraciones de Flask-Migrate (Alembic) en lugar de `actualizar_columnas()`. Antes de migrar se hará una copia con `python backup_bd.py`, y el script `migrar_sqlite_a_postgres.py` copiará las tablas en orden de dependencias y reajustará las secuencias de los `id`.
-* **3.28.2 Supervisión:** El script compara el número de filas de cada tabla (origen y destino) y termina con error y `ROLLBACK` si no coinciden. Se probará con una copia de la base de cada miembro y con `seed.py`, y la integración continua ejecutará los tests con SQLite en memoria y con PostgreSQL.
-* **3.28.3 Gestión:** Si la migración falla, se sigue trabajando con la base SQLite anterior, que no se borra, y se rehace la migración tras corregir la causa. Si se dañan datos, se restaura la última copia (riesgo 3.45).
-### Riesgo 3.29: El servidor gratuito se «duerme»
-* **3.29.1 Reducción:** Se creará una ruta `GET /salud` que comprueba la base de datos y responde `{"ok": true}`, y el cron externo de la tarea periódica (riesgo 3.37) la llamará cada minuto para que el servicio no se duerma. Si no es suficiente, el equipo valorará un plan de pago mínimo.
-* **3.29.2 Supervisión:** Cada Sprint se medirá el tiempo de la primera petición tras un rato sin tráfico y el tiempo que tarda el aviso de un SOS en llegar al supervisor, que debe ser inferior a 10 segundos.
-* **3.29.3 Gestión:** Si el servidor no responde, a los 5 segundos el paciente ve el error y el botón «Llamar al 112» (riesgo 3.1.3), y el equipo reinicia o despierta el servicio.
-### Riesgo 3.30: Dependencia de servicios de terceros
-* **3.30.1 Reducción:** Antes de elegir proveedor se comprobarán las condiciones vigentes de los planes gratuitos. Las variables de entorno y los pasos de despliegue se documentarán en el README, las credenciales se guardarán en el gestor de contraseñas del equipo y el código seguirá admitiendo SQLite en local mediante `DATABASE_URL`, para poder cambiar de proveedor.
-* **3.30.2 Supervisión:** En cada Sprint Planning se revisarán el estado y las condiciones de los servicios usados (hosting, base de datos, Firebase y cron).
-* **3.30.3 Gestión:** Si un servicio cae o cambia sus condiciones, se desplegará en el proveedor alternativo (por ejemplo, Supabase con Railway o Fly.io) usando la última copia de seguridad (riesgo 3.45). Mientras tanto, las alarmas nativas y el botón «Llamar al 112» siguen funcionando.
-### Riesgo 3.31: Notificaciones push que no llegan o llegan tarde
-* **3.31.1 Reducción:** El aviso del SOS se enviará con prioridad alta y en un canal (`sos`) de importancia máxima, con sonido y vibración, y desde un hilo para que el SOS no espere a Firebase. Antes de pedir el permiso de notificaciones (Android 13+) se mostrará una explicación y, si está denegado, el estado visible «Notificaciones desactivadas». Los tokens inválidos se borrarán automáticamente de la tabla de dispositivos.
-* **3.31.2 Supervisión:** Se probará en móviles reales, con la aplicación cerrada y la pantalla bloqueada, en al menos 2 modelos distintos, midiendo que el aviso llega en menos de 10 segundos. Los tests simulan Firebase y comprueban que se envía un aviso por cada supervisor vinculado.
-* **3.31.3 Gestión:** Si el aviso no llega, el SOS queda registrado igualmente como alerta «ACTIVA» y el supervisor la ve con sonido en el panel (riesgos 3.4 y 3.8.3).
-### Riesgo 3.32: Alarmas nativas que no suenan o se retrasan
-* **3.32.1 Reducción:** Se programarán las alarmas como notificaciones locales del sistema (funcionan con la pantalla bloqueada, la aplicación cerrada y sin internet), en un canal (`alarmas`) de importancia máxima con sonido y vibración. Se pedirán con una explicación clara el permiso de notificaciones y, en Android 12 o superior, el de alarmas exactas, y se solicitará el permiso para reprogramarlas al reiniciar el móvil.
-* **3.32.2 Supervisión:** Se probará una alarma a los 2 minutos con la pantalla bloqueada, la aplicación cerrada y en segundo plano, con el ahorro de batería activado y tras reiniciar el móvil, en al menos 2 modelos. Los resultados se anotarán en `doc/Riesgo-3.12-Notificaciones-locales.md`.
-* **3.32.3 Gestión:** Si una alarma no suena, siguen vigentes las medidas de los riesgos 3.7.3 (tomas pendientes de las últimas 6 horas) y 3.12.3 (el supervisor ve las alarmas sin sonar a los 15 minutos).
-### Riesgo 3.33: Alarmas nativas mal programadas
-* **3.33.1 Reducción:** Python numera los días desde el lunes = 0 y Capacitor desde el domingo = 1, por lo que se usará una única función de conversión (`((diaPython + 1) % 7) + 1`). `sincronizarAlarmas()` cancelará y volverá a programar todas las alarmas cada vez que se cree, pause, elimine o restaure una alarma y cuando suene, con un identificador estable por alarma. Con la aplicación nativa se desactivará el sonido web para que no se duplique con la notificación local.
-* **3.33.2 Supervisión:** Se probarán los tres tipos de alarma (una vez, diaria y días elegidos) en todos los días de la semana y en el cambio de hora, comparando con `siguiente_fecha()` (riesgo 3.13.2).
-* **3.33.3 Gestión:** Si una alarma suena un día incorrecto o duplicada, se corrige y, al abrir la aplicación, la sincronización completa deja las alarmas coherentes con las del servidor. Mientras tanto, el supervisor ve las tomas sin confirmar.
-### Riesgo 3.34: Datos médicos visibles en la pantalla de bloqueo
-* **3.34.1 Reducción:** Regla de equipo: ninguna notificación incluirá datos médicos (medicamento, dosis o diagnóstico), solo el nombre del paciente y el tipo de aviso («Aviso de María»). El detalle se ve al abrir la aplicación con la sesión iniciada.
-* **3.34.2 Supervisión:** Un segundo miembro revisará los textos de cada notificación nueva en `notificaciones.py` y los tests comprobarán que el título y el cuerpo no contienen campos médicos.
-* **3.34.3 Gestión:** Si una notificación expone datos médicos, se corrige el texto y se despliega de inmediato; si hubo datos reales expuestos, se aplica el protocolo del riesgo 3.24.3.
-### Riesgo 3.35: Avisos o datos para quien ya no debería recibirlos
-* **3.35.1 Reducción:** Al cerrar sesión se llamará a `DELETE /api/dispositivos` para borrar el token del móvil, y si un móvil cambia de cuenta su token se reasigna al nuevo usuario. Al desvincular a un supervisor se revoca su acceso a los datos y a las alertas, y cada envío consulta los vínculos vigentes del paciente.
-* **3.35.2 Supervisión:** Tests de que un supervisor no vinculado o desvinculado no recibe avisos ni ve datos, y de que tras cerrar sesión desaparece el token del móvil.
-* **3.35.3 Gestión:** Si un aviso llega a la persona equivocada, se borra el token, se revoca el vínculo, se cambia la contraseña de la cuenta implicada y se avisa al paciente (como en el riesgo 3.22.3).
-### Riesgo 3.36: Avisos duplicados o repetidos
-* **3.36.1 Reducción:** Una tabla de avisos enviados (único por tipo y clave) con las funciones `ya_avisado` y `marcar_avisado` evitará repetir un aviso. La tarea periódica la llamará un cron externo y el servidor arrancará con un solo proceso (`--workers 1`), en lugar de usar un planificador interno que duplicaría los avisos con varios procesos.
-* **3.36.2 Supervisión:** Tests de idempotencia: una toma sin confirmar genera un único aviso y otra toma genera otro distinto. El log de envíos (solo tipo e id) se revisará en cada Sprint.
-* **3.36.3 Gestión:** Si el supervisor recibe avisos repetidos, se desactiva el envío del tipo afectado mientras se corrige. Los avisos del SOS no se desactivan nunca.
-### Riesgo 3.37: La tarea periódica del servidor no se ejecuta
-* **3.37.1 Reducción:** Un endpoint `POST /interno/tick`, protegido con un token en la cabecera `X-Cron-Token`, ejecutará las comprobaciones (tomas sin confirmar, alarmas sin sonar y check-in no realizado). Lo llamará cada minuto un cron externo gratuito (cron-job.org o un Cron Job de Render), que además mantiene despierto el servicio (riesgo 3.29).
-* **3.37.2 Supervisión:** Se registrará con logging cada ejecución y se comprobará que no pasan más de 5 minutos sin ejecutarse. El token no se subirá al repositorio (riesgo 3.15).
-* **3.37.3 Gestión:** Si la tarea no se ejecuta, el panel del supervisor sigue mostrando las tomas sin confirmar y las alarmas sin sonar al abrirlo (riesgos 3.7.2 y 3.12.3), y el equipo lanza la tarea a mano mientras se repara el cron.
-### Riesgo 3.38: Falsa sensación de seguridad con el check-in
-* **3.38.1 Reducción:** El check-in se presentará siempre como un complemento y no como un sustituto del SOS ni de la confirmación de tomas. El panel del supervisor mostrará su estado junto a las tomas y las alertas. Se registrará un solo «Estoy bien» al día, con su hora y un estado de ánimo opcional.
-* **3.38.2 Supervisión:** En las sesiones con usuarios (riesgo 3.10) se comprobará si pacientes y supervisores interpretan bien el check-in, y se revisará si se pulsa por costumbre, siempre a la misma hora y sin variar el estado de ánimo.
-* **3.38.3 Gestión:** Si se detecta un uso rutinario, se ajusta el diseño (por ejemplo, haciendo obligatorio el estado de ánimo). Ante cualquier duda, el supervisor llamará al paciente, y seguirá recibiendo los avisos de tomas sin confirmar.
-### Riesgo 3.39: La cuenta atrás del SOS retrasa una emergencia real
-* **3.39.1 Reducción:** La cuenta atrás será de solo 3 segundos, con un botón «Cancelar» grande y lectura en voz alta si el paciente la tiene activada. Si no se cancela, la alerta se envía al terminar sin ningún retraso adicional, y el SOS no dependerá de nada más de la pantalla (riesgo 3.18).
-* **3.39.2 Supervisión:** En las pruebas con usuarios de la tercera edad (riesgo 3.10) se comprobará si entienden la cuenta atrás y si pueden cancelar o dejarla pasar, midiendo el tiempo desde que pulsan hasta que la alerta aparece en el panel.
-* **3.39.3 Gestión:** Si la cuenta atrás retrasa o confunde, se reduce su duración o se elimina, volviendo al envío inmediato.
-### Riesgo 3.40: Bloqueos entre paquetes de trabajo del sprint
-* **3.40.1 Reducción:** Los contratos entre paquetes se acuerdan el primer día y no se cambian sin avisar (URL pública y base PostgreSQL y proyecto móvil el día 3, y funciones de notificación primero como *stub*). Cada persona trabajará en archivos nuevos y con cambios mínimos en `app.py` y `conexion.js`, un único responsable editará `AndroidManifest.xml` y `build.gradle`, y los *pull requests* serán pequeños y revisados por otra persona.
-* **3.40.2 Supervisión:** Daily con 3 frases por persona (qué hice, qué haré y qué me bloquea) y revisión de los hitos de los días 3, 5, 7 y 9. Si algo se retrasa, se avisa ese mismo día.
-* **3.40.3 Gestión:** Quien dependa de un paquete retrasado trabaja con *stubs*, con tests de servidor o con la URL local, y las tareas pequeñas se pasan a quien vaya más desahogado. Si aun así no se llega, se aplica el recorte de funciones del riesgo 3.6.3.
-### Riesgo 3.41: Curva de aprendizaje de tecnologías nuevas
-* **3.41.1 Reducción:** Las tareas se dividen en bloques de 3 a 10 horas con una explicación paso a paso, se documenta cada tecnología nueva en el README o la wiki y se reutiliza el código existente (Capacitor carga la web ya desplegada en lugar de reescribir la aplicación).
-* **3.41.2 Supervisión:** En el Daily se comprobará si alguien lleva más de 24 horas atascado (riesgo 3.6.2), y se estimarán las tareas con Planning Poker en el Sprint Planning.
-* **3.41.3 Gestión:** Se pide ayuda a otro miembro del equipo o al profesor y se reparten las tareas pequeñas. Si no se llega, se prioriza lo crítico (SOS, alarmas y avisos al supervisor) sobre lo accesorio (check-in y PWA).
-### Riesgo 3.42: Aplicación móvil en blanco o con el SOS inutilizable
-* **3.42.1 Reducción:** La aplicación mostrará una pantalla propia («Sin conexión, reintentando…») cuando no pueda cargar el servidor, el botón «Llamar al 112» (enlace `tel:`) seguirá disponible en una pantalla ya cargada y se declarará el permiso de cámara, con un plugin nativo de escaneo como alternativa si la cámara del `WebView` falla.
-* **3.42.2 Supervisión:** Pruebas en al menos 2 modelos de móvil (instalar, iniciar sesión, SOS, QR, botón atrás, modo avión y cierre y reapertura), que se anotarán en la sección «App móvil» de `doc/PRUEBAS_MANUALES.md`.
-* **3.42.3 Gestión:** Si la aplicación falla, el paciente usa el navegador o la PWA y llama al 112. Como la aplicación carga la web desplegada, la mayoría de las correcciones se publican en el servidor sin recompilar el APK.
-### Riesgo 3.43: Usuarios de iPhone sin cobertura completa
-* **3.43.1 Reducción:** La aplicación nativa es solo para Android, así que se ofrecerá la PWA como alternativa para quien no pueda instalar el APK. En el README se documentará que en iPhone no hay avisos push con la aplicación cerrada y se recomendará Android al supervisor que los necesite.
-* **3.43.2 Supervisión:** Prueba manual de la PWA en Safari de un iPhone y revisión con Lighthouse. Se preguntará a los usuarios de prueba qué móviles utilizan.
-* **3.43.3 Gestión:** Si un supervisor solo tiene iPhone, se le indica que mantenga el panel abierto con el sonido activado (riesgos 3.4 y 3.8) y se valorará añadir una aplicación iOS con Capacitor o el aviso por correo (3.4.3) en un Sprint posterior.
-### Riesgo 3.44: Datos de salud alojados fuera de la UE o sin garantías
-* **3.44.1 Reducción:** El servidor y la base de datos en la nube se crearán en una región de la Unión Europea (Frankfurt) y se comprobarán las condiciones del proveedor (contrato y copias). Las copias de seguridad se guardarán fuera del repositorio y las notificaciones no incluirán datos médicos (riesgo 3.34).
-* **3.44.2 Supervisión:** Antes de cada entrega se comprobará con la lista de revisión del riesgo 3.24.2 que la región y el proveedor siguen siendo los acordados y que solo accede al servidor el equipo.
-* **3.44.3 Gestión:** Si se descubre que los datos están alojados fuera de la UE o sin garantías, se migran a una región de la UE y, si hubo exposición de datos, se aplica el protocolo del riesgo 3.24.3.
-### Riesgo 3.45: Copias de seguridad que dejan de funcionar con PostgreSQL
-* **3.45.1 Reducción:** `backup_bd.py` copia el archivo SQLite, así que se reescribirá (o se añadirá `backup_pg.py`) para usar `pg_dump --format=custom` hacia una carpeta fuera del repositorio. Se documentará cómo restaurar con `pg_restore` y qué retención de copias automáticas ofrece el proveedor.
-* **3.45.2 Supervisión:** Se probará una restauración en una base de pruebas y se comprobarán el tamaño y la fecha de cada copia nueva (igual que en 3.9.2).
-* **3.45.3 Gestión:** Si una copia está vacía o dañada, se usa la anterior o la copia automática del proveedor y se restaura con `pg_restore`. Después se pide a los supervisores que verifiquen el estado de sus dependientes (como en 3.9.3).
-### Riesgo 3.46: Caché de la PWA con datos antiguos
-* **3.46.1 Reducción:** El *service worker* solo guardará en caché los archivos estáticos (CSS, JS e iconos) y nunca las rutas `/api/*`, y mostrará una página «Sin conexión» cuando falle una navegación. La caché estará versionada (`CACHE_VERSION`) y se borrarán las versiones anteriores al activarse una nueva.
-* **3.46.2 Supervisión:** Con Lighthouse y en un móvil real se comprobará, tras cambiar de versión y en modo avión, que no se muestran alertas ni datos de salud antiguos.
-* **3.46.3 Gestión:** Si se sirven datos antiguos, se incrementa `CACHE_VERSION` y se despliega para que todos los clientes borren la caché.
+### Riesgo 3.23: Incumplimiento del RGPD (datos de salud)
+* **3.23.1 Reducción:** Los datos de salud son una categoría especial. La aplicación recoge solo los datos necesarios, guarda las contraseñas cifradas (hash), exige el vínculo autorizado por el paciente para que un supervisor vea sus datos, permite revocarlo por ambas partes y mantiene un historial de vínculos. Además, no se suben datos reales al repositorio (riesgo 3.20).
+* **3.23.2 Supervisión:** Antes de cada entrega se comprobará con una lista de revisión que cada dato de salud solo es visible para el propio paciente y para sus supervisores vinculados.
+* **3.23.3 Gestión:** Ante una brecha de seguridad se aplica el protocolo del riesgo 3.5.3: aislar, restaurar una copia sana, cambiar la `SECRET_KEY` y notificar a los afectados y a la AEPD en un máximo de 72 horas. Se atenderán las solicitudes de acceso o supresión de datos de los usuarios.
+### Riesgo 3.24: Accesibilidad insuficiente para personas mayores
+* **3.24.1 Reducción:** Se añadirá un panel de «Ajustes de visualización» con tamaño de letra, alto contraste, modo oscuro y opción de reducir animaciones (aprovechando las variables CSS de `base.css`). El aviso de alarma se leerá en voz alta (`speechSynthesis`), se usarán regiones `aria-live` y etiquetas en todos los campos, los estados no dependerán solo del color y los botones pequeños tendrán un tamaño táctil mínimo de 44×44 px.
+* **3.24.2 Supervisión:** Se pasarán Lighthouse y axe DevTools antes y después de los cambios, y se documentarán los resultados. Las sesiones con usuarios de la tercera edad (riesgo 3.10) servirán también para validar la accesibilidad.
+* **3.24.3 Gestión:** Los fallos graves de accesibilidad detectados se corregirán en el siguiente Sprint, empezando por el botón SOS y el aviso de alarma. Los cambios de tamaño y contraste se pueden aplicar rápidamente modificando las variables CSS centrales.
+### Riesgo 3.25: Pérdida de datos al migrar el esquema
+* **3.25.1 Reducción:** Antes de cualquier cambio de esquema se hace una copia con `python backup_bd.py`. Las columnas nuevas se añaden con `ALTER TABLE ... ADD COLUMN` desde `actualizar_columnas()`, que nunca borra tablas ni columnas existentes (en el Sprint 4 pasarán a añadirse con migraciones de Flask-Migrate, ver riesgo 3.27).
+* **3.25.2 Supervisión:** Se comprueba el tamaño y la fecha de modificación de `app_salud.db` antes y después de cada cambio de esquema. Al arrancar, `comprobar_esquema()` detiene la aplicación si el esquema no coincide con los modelos.
+* **3.25.3 Gestión:** Si una migración daña los datos, se detiene la aplicación, se restaura la última copia (`python backup_bd.py --restaurar`) y se revierte el cambio hasta corregirlo.
+### Riesgo 3.26: Tests que destruyen la base de datos real
+* **3.26.1 Reducción:** Los tests fijan `DATABASE_URL` en `sqlite:///:memory:` **antes** de importar `app`, de modo que nunca tocan `app_salud.db`. Los tests nuevos heredan de `BaseTest` (`base_tests.py`), que se niega a arrancar si la base de datos no es la de memoria.
+* **3.26.2 Supervisión:** Los tests se ejecutan en GitHub Actions en cada *push*, con una base de datos en memoria. Antes de ejecutarlos en local se hace una copia con `python backup_bd.py`, y después se comprueba que el tamaño y la fecha de `app_salud.db` no han cambiado.
+* **3.26.3 Gestión:** Si un test destruye la base de datos, se restaura la última copia con `python backup_bd.py --restaurar` y se corrige el test antes de volver a ejecutarlo.
+### Riesgo 3.27: Fallo al migrar de SQLite a PostgreSQL
+* **3.27.1 Reducción:** Se normalizará la URL de la base (`postgres://` a `postgresql://`), se aplicará `check_same_thread` solo con SQLite y se sustituirá el SQL no portable (`DEFAULT 0` por `DEFAULT FALSE`, `activa = 1` por `activa = TRUE`). Las columnas nuevas pasarán a añadirse con migraciones de Flask-Migrate (Alembic) en lugar de `actualizar_columnas()`. Antes de migrar se hará una copia con `python backup_bd.py`, y el script `migrar_sqlite_a_postgres.py` copiará las tablas en orden de dependencias y reajustará las secuencias de los `id`.
+* **3.27.2 Supervisión:** El script compara el número de filas de cada tabla (origen y destino) y termina con error y `ROLLBACK` si no coinciden. Se probará con una copia de la base de cada miembro y con `seed.py`, y la integración continua ejecutará los tests con SQLite en memoria y con PostgreSQL.
+* **3.27.3 Gestión:** Si la migración falla, se sigue trabajando con la base SQLite anterior, que no se borra, y se rehace la migración tras corregir la causa. Si se dañan datos, se restaura la última copia (riesgo 3.44).
+### Riesgo 3.28: El servidor gratuito se «duerme»
+* **3.28.1 Reducción:** Se creará una ruta `GET /salud` que comprueba la base de datos y responde `{"ok": true}`, y el cron externo de la tarea periódica (riesgo 3.36) la llamará cada minuto para que el servicio no se duerma. Si no es suficiente, el equipo valorará un plan de pago mínimo.
+* **3.28.2 Supervisión:** Cada Sprint se medirá el tiempo de la primera petición tras un rato sin tráfico y el tiempo que tarda el aviso de un SOS en llegar al supervisor, que debe ser inferior a 10 segundos.
+* **3.28.3 Gestión:** Si el servidor no responde, a los 5 segundos el paciente ve el error y el botón «Llamar al 112» (riesgo 3.1.3), y el equipo reinicia o despierta el servicio.
+### Riesgo 3.29: Dependencia de servicios de terceros
+* **3.29.1 Reducción:** Antes de elegir proveedor se comprobarán las condiciones vigentes de los planes gratuitos. Las variables de entorno y los pasos de despliegue se documentarán en el README, las credenciales se guardarán en el gestor de contraseñas del equipo y el código seguirá admitiendo SQLite en local mediante `DATABASE_URL`, para poder cambiar de proveedor.
+* **3.29.2 Supervisión:** En cada Sprint Planning se revisarán el estado y las condiciones de los servicios usados (hosting, base de datos, Firebase y cron).
+* **3.29.3 Gestión:** Si un servicio cae o cambia sus condiciones, se desplegará en el proveedor alternativo (por ejemplo, Supabase con Railway o Fly.io) usando la última copia de seguridad (riesgo 3.44). Mientras tanto, las alarmas nativas y el botón «Llamar al 112» siguen funcionando.
+### Riesgo 3.30: Notificaciones push que no llegan o llegan tarde
+* **3.30.1 Reducción:** El aviso del SOS se enviará con prioridad alta y en un canal (`sos`) de importancia máxima, con sonido y vibración, y desde un hilo para que el SOS no espere a Firebase. Antes de pedir el permiso de notificaciones (Android 13+) se mostrará una explicación y, si está denegado, el estado visible «Notificaciones desactivadas». Los tokens inválidos se borrarán automáticamente de la tabla de dispositivos.
+* **3.30.2 Supervisión:** Se probará en móviles reales, con la aplicación cerrada y la pantalla bloqueada, en al menos 2 modelos distintos, midiendo que el aviso llega en menos de 10 segundos. Los tests simulan Firebase y comprueban que se envía un aviso por cada supervisor vinculado.
+* **3.30.3 Gestión:** Si el aviso no llega, el SOS queda registrado igualmente como alerta «ACTIVA» y el supervisor la ve con sonido en el panel (riesgos 3.4 y 3.8.3).
+### Riesgo 3.31: Alarmas nativas que no suenan o se retrasan
+* **3.31.1 Reducción:** Se programarán las alarmas como notificaciones locales del sistema (funcionan con la pantalla bloqueada, la aplicación cerrada y sin internet), en un canal (`alarmas`) de importancia máxima con sonido y vibración. Se pedirán con una explicación clara el permiso de notificaciones y, en Android 12 o superior, el de alarmas exactas, y se solicitará el permiso para reprogramarlas al reiniciar el móvil.
+* **3.31.2 Supervisión:** Se probará una alarma a los 2 minutos con la pantalla bloqueada, la aplicación cerrada y en segundo plano, con el ahorro de batería activado y tras reiniciar el móvil, en al menos 2 modelos. Los resultados se anotarán en `doc/Riesgo-3.12-Notificaciones-locales.md`.
+* **3.31.3 Gestión:** Si una alarma no suena, siguen vigentes las medidas de los riesgos 3.7.3 (tomas pendientes de las últimas 6 horas) y 3.12.3 (el supervisor ve las alarmas sin sonar a los 15 minutos).
+### Riesgo 3.32: Alarmas nativas mal programadas
+* **3.32.1 Reducción:** Python numera los días desde el lunes = 0 y Capacitor desde el domingo = 1, por lo que se usará una única función de conversión (`((diaPython + 1) % 7) + 1`). `sincronizarAlarmas()` cancelará y volverá a programar todas las alarmas cada vez que se cree, pause, elimine o restaure una alarma y cuando suene, con un identificador estable por alarma. Con la aplicación nativa se desactivará el sonido web para que no se duplique con la notificación local.
+* **3.32.2 Supervisión:** Se probarán los tres tipos de alarma (una vez, diaria y días elegidos) en todos los días de la semana y en el cambio de hora, comparando con `siguiente_fecha()` (riesgo 3.13.2).
+* **3.32.3 Gestión:** Si una alarma suena un día incorrecto o duplicada, se corrige y, al abrir la aplicación, la sincronización completa deja las alarmas coherentes con las del servidor. Mientras tanto, el supervisor ve las tomas sin confirmar.
+### Riesgo 3.33: Datos médicos visibles en la pantalla de bloqueo
+* **3.33.1 Reducción:** Regla de equipo: ninguna notificación incluirá datos médicos (medicamento, dosis o diagnóstico), solo el nombre del paciente y el tipo de aviso («Aviso de María»). El detalle se ve al abrir la aplicación con la sesión iniciada.
+* **3.33.2 Supervisión:** Un segundo miembro revisará los textos de cada notificación nueva en `notificaciones.py` y los tests comprobarán que el título y el cuerpo no contienen campos médicos.
+* **3.33.3 Gestión:** Si una notificación expone datos médicos, se corrige el texto y se despliega de inmediato; si hubo datos reales expuestos, se aplica el protocolo del riesgo 3.23.3.
+### Riesgo 3.34: Avisos o datos para quien ya no debería recibirlos
+* **3.34.1 Reducción:** Al cerrar sesión se llamará a `DELETE /api/dispositivos` para borrar el token del móvil, y si un móvil cambia de cuenta su token se reasigna al nuevo usuario. Al desvincular a un supervisor se revoca su acceso a los datos y a las alertas, y cada envío consulta los vínculos vigentes del paciente.
+* **3.34.2 Supervisión:** Tests de que un supervisor no vinculado o desvinculado no recibe avisos ni ve datos, y de que tras cerrar sesión desaparece el token del móvil.
+* **3.34.3 Gestión:** Si un aviso llega a la persona equivocada, se borra el token, se revoca el vínculo, se cambia la contraseña de la cuenta implicada y se avisa al paciente (como en el riesgo 3.22.3).
+### Riesgo 3.35: Avisos duplicados o repetidos
+* **3.35.1 Reducción:** Una tabla de avisos enviados (único por tipo y clave) con las funciones `ya_avisado` y `marcar_avisado` evitará repetir un aviso. La tarea periódica la llamará un cron externo y el servidor arrancará con un solo proceso (`--workers 1`), en lugar de usar un planificador interno que duplicaría los avisos con varios procesos.
+* **3.35.2 Supervisión:** Tests de idempotencia: una toma sin confirmar genera un único aviso y otra toma genera otro distinto. El log de envíos (solo tipo e id) se revisará en cada Sprint.
+* **3.35.3 Gestión:** Si el supervisor recibe avisos repetidos, se desactiva el envío del tipo afectado mientras se corrige. Los avisos del SOS no se desactivan nunca.
+### Riesgo 3.36: La tarea periódica del servidor no se ejecuta
+* **3.36.1 Reducción:** Un endpoint `POST /interno/tick`, protegido con un token en la cabecera `X-Cron-Token`, ejecutará las comprobaciones (tomas sin confirmar, alarmas sin sonar y check-in no realizado). Lo llamará cada minuto un cron externo gratuito (cron-job.org o un Cron Job de Render), que además mantiene despierto el servicio (riesgo 3.28).
+* **3.36.2 Supervisión:** Se registrará con logging cada ejecución y se comprobará que no pasan más de 5 minutos sin ejecutarse. El token no se subirá al repositorio (riesgo 3.15).
+* **3.36.3 Gestión:** Si la tarea no se ejecuta, el panel del supervisor sigue mostrando las tomas sin confirmar y las alarmas sin sonar al abrirlo (riesgos 3.7.2 y 3.12.3), y el equipo lanza la tarea a mano mientras se repara el cron.
+### Riesgo 3.37: Falsa sensación de seguridad con el check-in
+* **3.37.1 Reducción:** El check-in se presentará siempre como un complemento y no como un sustituto del SOS ni de la confirmación de tomas. El panel del supervisor mostrará su estado junto a las tomas y las alertas. Se registrará un solo «Estoy bien» al día, con su hora y un estado de ánimo opcional.
+* **3.37.2 Supervisión:** En las sesiones con usuarios (riesgo 3.10) se comprobará si pacientes y supervisores interpretan bien el check-in, y se revisará si se pulsa por costumbre, siempre a la misma hora y sin variar el estado de ánimo.
+* **3.37.3 Gestión:** Si se detecta un uso rutinario, se ajusta el diseño (por ejemplo, haciendo obligatorio el estado de ánimo). Ante cualquier duda, el supervisor llamará al paciente, y seguirá recibiendo los avisos de tomas sin confirmar.
+### Riesgo 3.38: La cuenta atrás del SOS retrasa una emergencia real
+* **3.38.1 Reducción:** La cuenta atrás será de solo 3 segundos, con un botón «Cancelar» grande y lectura en voz alta si el paciente la tiene activada. Si no se cancela, la alerta se envía al terminar sin ningún retraso adicional, y el SOS no dependerá de nada más de la pantalla (riesgo 3.18).
+* **3.38.2 Supervisión:** En las pruebas con usuarios de la tercera edad (riesgo 3.10) se comprobará si entienden la cuenta atrás y si pueden cancelar o dejarla pasar, midiendo el tiempo desde que pulsan hasta que la alerta aparece en el panel.
+* **3.38.3 Gestión:** Si la cuenta atrás retrasa o confunde, se reduce su duración o se elimina, volviendo al envío inmediato.
+### Riesgo 3.39: Bloqueos entre paquetes de trabajo del sprint
+* **3.39.1 Reducción:** Los contratos entre paquetes se acuerdan el primer día y no se cambian sin avisar (URL pública y base PostgreSQL y proyecto móvil el día 3, y funciones de notificación primero como *stub*). Cada persona trabajará en archivos nuevos y con cambios mínimos en `app.py` y `conexion.js`, un único responsable editará `AndroidManifest.xml` y `build.gradle`, y los *pull requests* serán pequeños y revisados por otra persona.
+* **3.39.2 Supervisión:** Daily con 3 frases por persona (qué hice, qué haré y qué me bloquea) y revisión de los hitos de los días 3, 5, 7 y 9. Si algo se retrasa, se avisa ese mismo día.
+* **3.39.3 Gestión:** Quien dependa de un paquete retrasado trabaja con *stubs*, con tests de servidor o con la URL local, y las tareas pequeñas se pasan a quien vaya más desahogado. Si aun así no se llega, se aplica el recorte de funciones del riesgo 3.6.3.
+### Riesgo 3.40: Curva de aprendizaje de tecnologías nuevas
+* **3.40.1 Reducción:** Las tareas se dividen en bloques de 3 a 10 horas con una explicación paso a paso, se documenta cada tecnología nueva en el README o la wiki y se reutiliza el código existente (Capacitor carga la web ya desplegada en lugar de reescribir la aplicación).
+* **3.40.2 Supervisión:** En el Daily se comprobará si alguien lleva más de 24 horas atascado (riesgo 3.6.2), y se estimarán las tareas con Planning Poker en el Sprint Planning.
+* **3.40.3 Gestión:** Se pide ayuda a otro miembro del equipo o al profesor y se reparten las tareas pequeñas. Si no se llega, se prioriza lo crítico (SOS, alarmas y avisos al supervisor) sobre lo accesorio (check-in y PWA).
+### Riesgo 3.41: Aplicación móvil en blanco o con el SOS inutilizable
+* **3.41.1 Reducción:** La aplicación mostrará una pantalla propia («Sin conexión, reintentando…») cuando no pueda cargar el servidor, el botón «Llamar al 112» (enlace `tel:`) seguirá disponible en una pantalla ya cargada y se declarará el permiso de cámara, con un plugin nativo de escaneo como alternativa si la cámara del `WebView` falla.
+* **3.41.2 Supervisión:** Pruebas en al menos 2 modelos de móvil (instalar, iniciar sesión, SOS, QR, botón atrás, modo avión y cierre y reapertura), que se anotarán en la sección «App móvil» de `doc/PRUEBAS_MANUALES.md`.
+* **3.41.3 Gestión:** Si la aplicación falla, el paciente usa el navegador o la PWA y llama al 112. Como la aplicación carga la web desplegada, la mayoría de las correcciones se publican en el servidor sin recompilar el APK.
+### Riesgo 3.42: Usuarios de iPhone sin cobertura completa
+* **3.42.1 Reducción:** La aplicación nativa es solo para Android, así que se ofrecerá la PWA como alternativa para quien no pueda instalar el APK. En el README se documentará que en iPhone no hay avisos push con la aplicación cerrada y se recomendará Android al supervisor que los necesite.
+* **3.42.2 Supervisión:** Prueba manual de la PWA en Safari de un iPhone y revisión con Lighthouse. Se preguntará a los usuarios de prueba qué móviles utilizan.
+* **3.42.3 Gestión:** Si un supervisor solo tiene iPhone, se le indica que mantenga el panel abierto con el sonido activado (riesgos 3.4 y 3.8) y se valorará añadir una aplicación iOS con Capacitor o el aviso por correo (3.4.3) en un Sprint posterior.
+### Riesgo 3.43: Datos de salud alojados fuera de la UE o sin garantías
+* **3.43.1 Reducción:** El servidor y la base de datos en la nube se crearán en una región de la Unión Europea (Frankfurt) y se comprobarán las condiciones del proveedor (contrato y copias). Las copias de seguridad se guardarán fuera del repositorio y las notificaciones no incluirán datos médicos (riesgo 3.33).
+* **3.43.2 Supervisión:** Antes de cada entrega se comprobará con la lista de revisión del riesgo 3.23.2 que la región y el proveedor siguen siendo los acordados y que solo accede al servidor el equipo.
+* **3.43.3 Gestión:** Si se descubre que los datos están alojados fuera de la UE o sin garantías, se migran a una región de la UE y, si hubo exposición de datos, se aplica el protocolo del riesgo 3.23.3.
+### Riesgo 3.44: Copias de seguridad que dejan de funcionar con PostgreSQL
+* **3.44.1 Reducción:** `backup_bd.py` copia el archivo SQLite, así que se reescribirá (o se añadirá `backup_pg.py`) para usar `pg_dump --format=custom` hacia una carpeta fuera del repositorio. Se documentará cómo restaurar con `pg_restore` y qué retención de copias automáticas ofrece el proveedor.
+* **3.44.2 Supervisión:** Se probará una restauración en una base de pruebas y se comprobarán el tamaño y la fecha de cada copia nueva (igual que en 3.9.2).
+* **3.44.3 Gestión:** Si una copia está vacía o dañada, se usa la anterior o la copia automática del proveedor y se restaura con `pg_restore`. Después se pide a los supervisores que verifiquen el estado de sus dependientes (como en 3.9.3).
+### Riesgo 3.45: Caché de la PWA con datos antiguos
+* **3.45.1 Reducción:** El *service worker* solo guardará en caché los archivos estáticos (CSS, JS e iconos) y nunca las rutas `/api/*`, y mostrará una página «Sin conexión» cuando falle una navegación. La caché estará versionada (`CACHE_VERSION`) y se borrarán las versiones anteriores al activarse una nueva.
+* **3.45.2 Supervisión:** Con Lighthouse y en un móvil real se comprobará, tras cambiar de versión y en modo avión, que no se muestran alertas ni datos de salud antiguos.
+* **3.45.3 Gestión:** Si se sirven datos antiguos, se incrementa `CACHE_VERSION` y se despliega para que todos los clientes borren la caché.
 ---
  
 ## 4. Planificación Temporal
