@@ -1,8 +1,43 @@
-## 1. Objetivos del Sprint 2
+## 1. Sprint Planning
 
-**Propósito principal:** Corregir los errores detectados en el Sprint 1 y añadir las funcionalidades que dan sentido a la aplicación: un sistema de inicio de sesión para que cada usuario acceda solo a su información y esta se guarde de forma persistente. Además, se busca terminar por completo la funcionalidad base de las alarmas, reforzar la fiabilidad del sistema mediante gestión de riesgos y pruebas, y mejorar la documentación de la Wiki, principalmente las historias de usuario que guían el desarrollo.
+**Objetivos del sprint (Sprint Goal):**
+Propósito principal: Corregir los errores detectados en el Sprint 1 y añadir las funcionalidades que dan sentido a la aplicación: un sistema de inicio de sesión para que cada usuario acceda solo a su información y esta se guarde de forma persistente. Además, se busca terminar por completo la funcionalidad base de las alarmas, reforzar la fiabilidad del sistema mediante gestión de riesgos y pruebas, y mejorar la documentación de la Wiki, principalmente las historias de usuario que guían el desarrollo.
 
 Las modificaciones se basan en los comentarios de mejora recibidos al exponer el Sprint 1 y en los puntos a mejorar de su Review.
+
+**Roles Scrum:** los definidos en el README del repositorio.
+
+**Entradas:** Product Backlog, Incremento del Sprint 1, comentarios del cliente al exponerlo, puntos a mejorar de su Review y acciones de su Retrospectiva.
+
+**¿Qué se puede hacer en este sprint?** El equipo seleccionó estas historias:
+
+| ID | Historia | Tamaño | Prioridad |
+|---|---|---|---|
+| 17 | Inicio de sesión seguro | Grande | Muy alta |
+| 25 | Solo supervisores vinculados atienden alertas | Pequeño | Muy alta |
+| 26 | Nadie más modifica mis alarmas | Pequeño | Alta |
+| 16 | Crear alarma sencilla | Pequeño | Muy alta |
+| 6 | Alarma a la hora programada | Grande | Muy alta |
+| 7 | Activar y desactivar alarmas | Mediano | Media |
+| 8 | Consultar alarmas programadas | Pequeño | Media |
+| 10 | Alarmas repetitivas | Mediano | Alta |
+| 27 | Validación de hora, fecha y descripción | Pequeño | Media |
+| 12 | Confirmar la toma de medicación | Mediano | Muy alta |
+| 29 | Ver tomas sin confirmar de las últimas 6 h | Pequeño | Alta |
+| 30 | Supervisor: tomas sin confirmar de 24 h | Pequeño | Alta |
+| 31 | Consultar mis datos de salud | Pequeño | Media |
+| 32 | Registro de mis tomas | Pequeño | Media |
+| 9 | Registrar peso con gráfica (parte del paciente) | Mediano | Media |
+| 14 | Pantalla de inicio clara | Pequeño | Media |
+| 18 | Copias de seguridad | Pequeño | Alta |
+
+Además: gestión de riesgos (Plan RSGR), pruebas unitarias y mejora de la documentación de la Wiki (historias con INVEST, Reviews y Retrospectivas).
+
+**¿Cómo se hará el trabajo?** Todos participan en todas las partes y el resto revisa los cambios. El trabajo de riesgos se reparte entre varios integrantes (identificación, análisis y plan de acción) y se conecta con el código.
+
+**Mejoras de proceso incluidas (Retrospectiva del Sprint 1):** mantener el Daily Scrum para comentar avances y riesgos, y revisión cruzada de los cambios.
+
+**Definición de "Terminado":** versión 2 de la [Definición de Terminado](Definicion-de-Terminado).
 
 ## 2. Trabajo realizado y logros del Sprint
 
@@ -45,6 +80,9 @@ Se ha completado el sistema de alarmas, tanto la parte visual como su funcionami
 * **Mejora de las Reviews.** Se han reescrito las Reviews de los Sprints anteriores para que se centren en la reflexión sobre los avances del producto.
 * **Mejora de las Retrospectivas.** Se han revisado las Retrospectivas anteriores para analizar mejor la organización del equipo, los problemas encontrados y las acciones de mejora.
 
+### F. Incremento del sprint
+
+El incremento añade a la aplicación del Sprint 1: usuarios reales con inicio de sesión y permisos por rol, sistema de alarmas completo con registro de tomas, panel del supervisor con datos reales, apartado "Mi salud" y un primer conjunto de pruebas automáticas. Es utilizable y se puede demostrar al cliente.
 
 ## 3. Retrospectiva
 
@@ -68,6 +106,16 @@ Se ha completado el sistema de alarmas, tanto la parte visual como su funcionami
 3. Acordar una norma simple para evitar pisarnos al subir cambios (avisar en el Daily antes de tocar un archivo compartido).
 
 ## 4. Review
+
+**Asistentes:** Equipo Scrum y cliente.
+
+**Demostración:** inicio de sesión por rol, ciclo completo de una alarma (crear, sonar, confirmar o posponer), tomas sin confirmar en el panel del supervisor y gráficas de "Mi salud".
+
+**Historias terminadas:** 5, 6, 7, 8, 9, 10, 12, 14, 16, 17, 18, 25, 26, 27, 29, 30, 31 y 32.
+
+**No terminadas, vuelven al Product Backlog:** registro y vinculación desde la app (11), registro diario de sueño y ánimo (35) y notificaciones con la pantalla bloqueada (34). También quedan avisos en tiempo real, actividad reciente real y seguridad de despliegue.
+
+**Product Backlog revisado:** el Product Owner las prioriza para el Sprint Planning del Sprint 3.
 
 **Qué ha ido bien**
 
