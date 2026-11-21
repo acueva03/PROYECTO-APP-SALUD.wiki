@@ -3,7 +3,6 @@ Para realizar este análisis proactivo de riesgos, el equipo ha recopilado infor
 1. **Análisis del código:** Revisión de nuestro código actual (Flask, SQLite, JavaScript, HTML/CSS).
 2. **Herramientas relevantes:** Uso de la tabla de los *"Top 10 Software Risk Items"* de Barry Boehm y la taxonomía de la USAF/SEI exigida en la asignatura.
 3. **Consulta a IA y Casos de Estudio e-Health:** Análisis de riesgos comunes en aplicaciones médicas móviles (latencia de red, falsos positivos, accesibilidad para la tercera edad).
-
 En concreto, hemos clasificado cada riesgo con el uso de las herramientas comentadas (taxonomía USAF/SEI y la tabla de Boehm). En concreto, de este último, hemos cogido las siguientes ideas:
 * R06 → Personnel shortfalls
 * R14 → Unrealistic schedules and budgets
@@ -11,18 +10,17 @@ En concreto, hemos clasificado cada riesgo con el uso de las herramientas coment
 * R07 → Continuing stream of requirements changes
 * R19 → Shortfalls in externally furnished components
 * R10 y R21 → Real-time performance shortfalls
-
 Además, la valoración de la probabilidad y severidad se estiman antes de aplicar medidas.
-
+ 
 ## 2. Identificación y Análisis de Riesgos (Matriz SQAS-SEI)
 Se han identificado varios riesgos potenciales a lo largo de todo el ciclo de vida del proyecto. 
-
+ 
 **Leyenda de Probabilidad:** (F) Frecuente, (P) Probable, (O) Ocasional, (R) Remoto, (I) Improbable.
-
+ 
 **Leyenda de Severidad:** (Cat) Catastrófica, (Cri) Crítica, (Ser) Seria, (Men) Menor, (Ins) Insignificante.
-
+ 
 **Niveles:** (IN) Intolerable, (H) Alto, (M) Medio, (L) Bajo, (T) Tolerable.
-
+ 
 | ID | Riesgo Identificado | Tipo | Origen de la idea | Prob. | Severidad | Nivel |
 |---|---|---|---|---|---|---|
 | **R01** | **Corte de red móvil al emitir SOS.** El `fetch` falla y el servidor no recibe la alerta. | Técnico | IA / e-Health | F | Cat | **IN** |
@@ -67,8 +65,31 @@ Se han identificado varios riesgos potenciales a lo largo de todo el ciclo de vi
 | **R40** | **Accesibilidad insuficiente para personas mayores.** Tamaño de letra, contraste o botones que los mayores no pueden usar bien. | Negocio | e-Health UX | P | Ser | **H** |
 | **R41** | **Pérdida de datos al migrar el esquema.** Un cambio en las tablas de la base de datos borra o daña datos existentes. | Técnico | Análisis BD | O | Cri | **H** |
 | **R42** | **Tests que destruyen la base de datos real.** Al ejecutar los tests se borra o modifica `app_salud.db`. | Técnico | Incidente en pruebas | P | Cri | **IN** |
-
+| **R43** | **Fallo al migrar de SQLite a PostgreSQL.** Hay SQL que solo funciona en SQLite (`DEFAULT 0`, `activa = 1`, `check_same_thread`) y las secuencias de `id` pueden quedar desajustadas: el servidor devuelve error 500 o se pierden filas al copiar los datos. | Técnico | Plan del Sprint 4 / Historia 38 | P | Cri | **IN** |
+| **R44** | **El servidor gratuito se «duerme».** Tras un rato sin tráfico, la primera petición tarda de 30 a 60 segundos, más que los 5 segundos tras los que el SOS muestra error, y el supervisor no recibe la alerta a tiempo. | Técnico | Plan del Sprint 4 / Historia 38 | P | Cri | **IN** |
+| **R45** | **Dependencia de servicios de terceros.** Una caída o un cambio de condiciones del hosting, de la base de datos gestionada, de Firebase o del cron externo deja la aplicación sin servidor o sin avisos push. | Proyecto | Boehm Top 10 (R19) | O | Cri | **H** |
+| **R46** | **Notificaciones push que no llegan o llegan tarde.** Con el permiso de notificaciones denegado (Android 13+), el ahorro de batería del fabricante o un token no registrado, el supervisor no se entera del SOS con la aplicación cerrada. | Técnico | Plan del Sprint 4 / Historia 36 | P | Cat | **IN** |
+| **R47** | **Alarmas nativas que no suenan o se retrasan.** Sin el permiso de alarmas exactas, con el canal de notificaciones silenciado o con el ahorro de batería activo, la notificación local llega con minutos de retraso o no llega (continúa R24 en la aplicación móvil). | Técnico | Plan del Sprint 4 / Historia 34 | P | Cri | **IN** |
+| **R48** | **Alarmas nativas mal programadas.** Python numera los días desde el lunes = 0 y Capacitor desde el domingo = 1, el sonido web y la notificación local pueden duplicarse, y hay que reprogramar las alarmas al crear, pausar, eliminar o reiniciar el móvil. | Técnico | Plan del Sprint 4 / Historia 34 | P | Cri | **IN** |
+| **R49** | **Datos médicos visibles en la pantalla de bloqueo.** Un aviso con detalles (por ejemplo, el medicamento olvidado) lo puede leer cualquiera que tenga el móvil a la vista. | Negocio | Normativa (R39) / Historias 36, 46 y 51 | O | Cri | **H** |
+| **R50** | **Avisos o datos para quien ya no debería recibirlos.** El token de notificaciones no se borra al cerrar sesión (móviles compartidos) o un supervisor desvinculado sigue recibiendo alertas o viendo datos. | Técnico | Historias 36 y 42 | O | Cri | **H** |
+| **R51** | **Avisos duplicados o repetidos.** La tarea periódica que se ejecuta cada minuto, sin control de los avisos ya enviados o con varios procesos, repite el mismo aviso y el supervisor deja de hacer caso a las notificaciones. | Técnico | Plan del Sprint 4 / Historia 46 | P | Ser | **H** |
+| **R52** | **La tarea periódica del servidor no se ejecuta.** Si falla el cron externo o el servidor está dormido, no hay avisos de tomas sin confirmar ni de check-in no realizado y nadie se entera. | Técnico | Plan del Sprint 4 / Historias 46 y 51 | O | Cri | **H** |
+| **R53** | **Endpoint de la tarea periódica expuesto.** Si se filtra el `CRON_TOKEN` o no se comprueba, cualquiera puede lanzar la tarea y generar avisos falsos. | Técnico | Plan del Sprint 4 | O | Ser | **M** |
+| **R54** | **Falsos avisos de check-in.** El paciente está de viaje, se acuesta tarde o falla la hora del servidor, y el supervisor recibe un aviso sin motivo. | Negocio | Historias 49, 50 y 51 | P | Men | **M** |
+| **R55** | **Falsa sensación de seguridad con el check-in.** El paciente pulsa «Estoy bien» por costumbre sin estarlo, o el supervisor confía en el check-in y deja de revisar las tomas y las alertas. | Negocio | e-Health UX / Historia 49 | P | Ser | **H** |
+| **R56** | **La cuenta atrás del SOS retrasa una emergencia real.** Los 3 segundos de cancelación se suman al envío, y una persona que se asusta o no puede pulsar «Cancelar» pierde tiempo. | Negocio | Historia 33 | O | Cri | **H** |
+| **R57** | **Bloqueos entre paquetes de trabajo del sprint.** Si se retrasan la URL del servidor o el proyecto móvil, no se pueden probar las notificaciones ni las alarmas nativas, y varios miembros modifican `app.py`, `conexion.js` y `AndroidManifest.xml`. | Proyecto | Plan del Sprint 4 | P | Ser | **H** |
+| **R58** | **Curva de aprendizaje de tecnologías nuevas.** PostgreSQL, Alembic, Capacitor, Firebase y los service workers son nuevos para el equipo, y las tareas tardan más de lo estimado. | Proyecto | Boehm Top 10 (R06, R14) | P | Ser | **H** |
+| **R59** | **Aplicación móvil en blanco o con el SOS inutilizable.** La aplicación carga la web desplegada: si cae el servidor, falla el `WebView` o no se concede el permiso de cámara, el paciente se queda sin pantalla ni plan B. | Técnico | Plan del Sprint 4 / Historia 44 | O | Cri | **H** |
+| **R60** | **Usuarios de iPhone sin cobertura completa.** La aplicación nativa es solo para Android y la PWA no recibe las notificaciones push del plan, así que un supervisor con iPhone solo se entera de las alertas con la aplicación abierta. | Negocio | Plan del Sprint 4 / Historia 43 | P | Ser | **H** |
+| **R61** | **Datos de salud alojados fuera de la UE o sin garantías.** Elegir una región o un proveedor que no cumple el RGPD (ubicación, contrato, copias) para el servidor y la base de datos en la nube. | Negocio | Normativa (R39) / Historia 38 | O | Cri | **H** |
+| **R62** | **Copias de seguridad que dejan de funcionar con PostgreSQL.** `backup_bd.py` copia el archivo SQLite: tras migrar, las copias se hacen de una base vacía o no se hacen, sin que nadie lo note. | Técnico | Plan del Sprint 4 / Historia 18 | O | Cri | **H** |
+| **R63** | **Caché de la PWA con datos antiguos.** El service worker sirve pantallas o datos de alertas y salud obsoletos y el supervisor decide con información que ya no es real. | Técnico | Plan del Sprint 4 / Historia 43 | O | Cri | **H** |
+| **R64** | **Lectura en voz alta no disponible en la aplicación móvil.** La síntesis de voz puede no funcionar igual en el `WebView` de todos los Android, y el paciente con problemas de visión pierde esa ayuda. | Técnico | Historia 23 | O | Ser | **M** |
+| **R65** | **Documentación desactualizada.** La wiki, las historias de usuario y este documento dejan de reflejar el código (por ejemplo, la numeración de los riesgos o el estado de las historias) y se pierde la trazabilidad. | Proyecto | Revisión de historias | P | Men | **M** |
+ 
 ## 3. Priorización (Principio de Pareto)
 Al ordenar los riesgos por nivel, aplicando la regla 80-20, hemos fijado la línea de corte en el nivel Alto. Por lo tanto, hemos filtrado esta lista para descartar los riesgos de nivel (M), (L) y (T). Es por esto que, estos últimos no se documentan en el plan; simplemente, se revisan en cada Sprint Retrospective y se documentan en caso de que cambie su probabilidad o severidad.
-
+ 
 **Nuestro Plan RSGR documentará exclusivamente las acciones de contención para los riesgos de nivel IN y H** que suponen un peligro crítico para la salud del paciente o la viabilidad del proyecto.
