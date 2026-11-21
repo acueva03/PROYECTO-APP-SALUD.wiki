@@ -2,6 +2,8 @@
 * [Página Principal](Home)
 ### Historias de usuario
 * [Listado de historias de usuario](Historias-de-Usuario)
+### Definición de terminado
+* [actualización por sprints de la definicón de Terminado](Definición-de-Terminado)
 ### Gestión de Riesgos
 * [Fase 1: Análisis y Valoración](Análisis-y-Valoración-de-Riesgos)
 * [Fase 2: Plan RSGR Oficial](Plan-RSGR-(Plan-de-Reducción,-Supervisión-y-Gestión-del-Riesgo))
