@@ -53,6 +53,11 @@ Sin embargo, al finalizar esta primera etapa, nos dimos cuenta de que esta forma
 
 En general, el Sprint 0 nos ha servido para establecer las bases del proyecto y, sobre todo, para identificar algunos aspectos de nuestra organización que debíamos mejorar. De cara al siguiente sprint, intentaremos fomentar una participación más compartida, mejorar la comunicación entre los integrantes y organizar las tareas de manera que todos podamos conocer y revisar las distintas partes del proyecto.
 
+**Acciones de mejora para el Sprint 1** (pasan a su Sprint Backlog):
+1. Repartir el trabajo de forma que todos participen en todas las partes del proyecto y el resto revise los cambios de cada integrante.
+2. Concretar las historias de usuario con criterios de aceptación medibles y verificables.
+3. Mantener el Daily Scrum para comunicar avances y dudas.
+
 ## 4. Review
 **Asistentes:** Equipo Scrum.
 
