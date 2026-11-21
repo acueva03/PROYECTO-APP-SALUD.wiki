@@ -1,6 +1,6 @@
 En este apartado de la Wiki, se recogen las historias de usuario de nuestro proyecto. Cada historia de usuario cuenta con una descripción que justifica que sigue el criterio INVEST, los criterios de aceptación, el tamaño y la prioridad.
 
-Estados: **[COMPLETADA]** cumple todos sus criterios de aceptación; **[PENDIENTE]** aún sin desarrollar (Product Backlog). Historias revisadas con INVEST y Scrum, en orden: **de la 1 a la 9 (20/11/2026)** y **de la 10 a la 42 (21/11/2026)**.
+Estados: **[COMPLETADA]** cumple todos sus criterios de aceptación; **[PENDIENTE]** aún sin desarrollar (Product Backlog). Historias revisadas con INVEST y Scrum.
 
 Escala de prioridad: MUY ALTA, ALTA, MEDIA y BAJA. Escala de tamaño: PEQUEÑO, MEDIANO y GRANDE.
 
