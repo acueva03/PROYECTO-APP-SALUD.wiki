@@ -21,7 +21,6 @@ Prioridad: MUY ALTA (Ya que se trata de una aplicación de salud, es vital que t
 
 ***
 
-
 **[COMPLETADA] 2. Como usuario supervisor, quiero ver un panel interactivo que se actualice en tiempo real para conocer el estado de las alertas de mi familiar al instante.**
 
 Descripción: Esta historia contempla el desarrollo del monitoreo activo del supervisor como un módulo autónomo, donde la apariencia visual y la tecnología en tiempo real se pueden consensuar según las necesidades del equipo. Aporta el beneficio clave de permitir una intervención inmediata ante emergencias, con notificaciones e indicadores sonoros y permite comprobar su funcionamiento simulando el envío de señales.
@@ -87,12 +86,12 @@ Prioridad: MUY ALTA (Es fundamental para que un usuario pueda utilizar la aplica
 Descripción: Esta historia establece un mecanismo de tiempo que actúa mientras la aplicación está abierta para asegurar el cumplimiento de rutinas médicas o avisos importantes. Aporta un valor práctico diario mediante una lógica centrada en la activación del reloj del dispositivo, de manera que se puede verificar su correcto disparo programando un aviso a una hora concreta.
 
 Criterios de aceptación:
-* La alarma debe sonar a la hora programada con la aplicación abierta; si el navegador bloquea el sonido, la pantalla ofrece un botón para activarlo (que suene con la pantalla bloqueada o la aplicación cerrada es la historia 34).
+* La alarma debe sonar a la hora programada con la aplicación abierta; si el navegador bloquea el sonido, la pantalla ofrece un botón para activarlo.
 * El aviso debe mostrarse como un mensaje visual destacado en pantalla y con sonido, y leerse en voz alta si el usuario lo tiene activado (ver historia 23).
 
 Tamaño: GRANDE (Lo más complicado es la gestión del reloj del sistema y la activación de notificaciones/sonidos a la hora precisa)
 
-Prioridad: MUY ALTA (Recuerda a los usuarios acciones vitales como la ingesta de medicamentos o las citas médicas, y crear alarmas (historia 16, MUY ALTA) no tendría valor si después no suenan)
+Prioridad: MUY ALTA (Recuerda a los usuarios acciones vitales como la ingesta de medicamentos o las citas médicas, y crear alarmas no tendría valor si después no suenan)
 
 ***
 
@@ -156,13 +155,12 @@ Prioridad: ALTA (Garantiza la fiabilidad absoluta del motor de tiempo, evitando 
 ***
 
 ## Bloque C: Métricas de Salud y Enlaces Familiares
-***
 
 **[COMPLETADA] 9. Como usuario, quiero registrar mi peso para generar estadísticas básicas sobre mi evolución.**
 
 Descripción: Esta historia de usuario permite al usuario realizar un seguimiento de su estado de salud y observar su evolución a lo largo del tiempo. Tiene un alcance definido al centrarse en una métrica concreta, el peso, y aporta un valor directo al usuario. Además, puede desarrollarse y probarse de forma independiente, comprobando que los datos se guardan correctamente y que las estadísticas se generan a partir de ellos.
-Criterios de aceptación:
 
+Criterios de aceptación:
 * El usuario debe disponer de un apartado donde registrar diariamente su peso.
 * La aplicación debe generar una gráfica de la evolución del peso a partir de los datos registrados, que consulta el supervisor vinculado en su pestaña de salud. En la pantalla del paciente solo se muestran sus datos más recientes.
 
@@ -177,9 +175,8 @@ Prioridad: MEDIA (Es una funcionalidad que aporta valor al permitir al usuario c
 Descripción: Esta historia de usuario tiene como objetivo facilitar que el usuario mantenga sus rutinas sin tener que crear constantemente nuevas alarmas. Se trata de una funcionalidad independiente que aporta un valor claro y cuyo funcionamiento puede delimitarse mediante la configuración de un intervalo de repetición. Además, permite cierta flexibilidad, ya que el usuario puede elegir la frecuencia de los avisos, y su correcto funcionamiento puede comprobarse fácilmente verificando que los avisos se generan en los momentos establecidos.
 
 Criterios de aceptación:
-
 * El usuario debe poder crear una alarma indicando su descripción y el intervalo de tiempo con el que desea que se repita.
-* La aplicación debe generar automáticamente un aviso cada vez que se cumpla el intervalo configurado, con la aplicación abierta (con la pantalla bloqueada o la aplicación cerrada, ver historia 34).
+* La aplicación debe generar automáticamente un aviso cada vez que se cumpla el intervalo configurado.
 * El usuario debe poder consultar las alarmas periódicas que ha creado.
 * El usuario debe poder activar y desactivar estas alarmas para controlar cuándo desea recibir los avisos.
 
@@ -194,37 +191,35 @@ Prioridad: ALTA (Esta funcionalidad permite establecer rutinas y mantener hábit
 Descripción: Esta historia de usuario permite establecer una conexión entre el supervisor y su familiar dependiente, algo fundamental para el funcionamiento de las características de seguimiento de la aplicación. Tiene un objetivo concreto y aporta valor a ambos usuarios, respetando la privacidad del dependiente, ya que solo se vincula quien recibe el código que genera el propio dependiente. Además, puede dividirse en tareas sencillas, como generar el código, validarlo y guardar la vinculación, por lo que su desarrollo y comprobación son asumibles.
 
 Criterios de aceptación:
-
 * El familiar dependiente debe poder generar un código de vinculación único y compartirlo con su supervisor.
 * El supervisor debe poder introducir el código para solicitar la vinculación. Si el código es válido, el sistema debe guardar la vinculación y permitir al supervisor acceder a la información autorizada.
 * Si el código es erróneo o ha caducado, no debe establecerse ninguna vinculación.
 
 Tamaño: MEDIANO (Es necesario generar y validar códigos únicos, gestionar las solicitudes y almacenar correctamente las relaciones entre las cuentas en la base de datos. Aunque requiere conectar varias partes de la aplicación, su complejidad es asumible).
 
-Prioridad: ALTA (Es una funcionalidad fundamental para el propósito de la aplicación, ya que permite conectar las cuentas de los familiares y hace posible que el supervisor reciba alertas y realice un seguimiento del dependiente. Sin esta vinculación, muchas de las funciones del supervisor no tendrían utilidad).
+Prioridad: ALTA (Es una funcionalidad fundamental para el propósito de la aplicación, ya que permite conectar las cuentas de los familiares y hace posible que el supervisor reciba alertas y realice un seguimiento del dependiente).
 
 ***
 
 **[COMPLETADA] 12. Como usuario dependiente, quiero poder confirmar la toma de mi medicación tras una alarma para que quede registrada.**
 
-Descripción: Esta historia de usuario responde a una necesidad concreta del usuario dependiente y tiene un objetivo claramente delimitado: registrar si una toma de medicación se ha realizado. Su implementación aporta un valor importante tanto al paciente como al supervisor, ya que permite disponer de información fiable sobre el cumplimiento del tratamiento. Además, puede desarrollarse y probarse de manera independiente una vez esté disponible el sistema de alarmas, comprobando que cada confirmación queda almacenada correctamente junto con su fecha y hora.
+Descripción: Esta historia de usuario responde a una necesidad concreta del usuario dependiente y tiene un objetivo claramente delimitado: registrar si una toma de medicación se ha realizado. Su implementación aporta un valor importante tanto al paciente como al supervisor, ya que permite disponer de información fiable sobre el cumplimiento del tratamiento. Además, puede desarrollarse y probarse de manera independiente una vez esté disponible el sistema de alarmas.
 
 Criterios de aceptación:
 * Cuando se active una alarma de medicación, el usuario debe poder visualizar un botón para confirmar que ha tomado la medicación.
 * Al pulsar el botón de confirmación, la aplicación debe registrar correctamente la toma de la medicación.
 * El sistema debe guardar la fecha y la hora en la que se ha confirmado la toma.
 * La aplicación debe mostrar al usuario una confirmación de que el registro se ha guardado correctamente.
-* El sistema no debe registrar una toma como confirmada si el usuario no ha realizado la acción correspondiente.
 
-Tamaño: MEDIANO (La interfaz de confirmación es sencilla, pero es necesario conectar esta acción con el sistema de alarmas y la base de datos para almacenar correctamente la información de cada toma, incluyendo su fecha y hora).
+Tamaño: MEDIANO (La interfaz de confirmación es sencilla, pero es necesario conectar esta acción con el sistema de alarmas y la base de datos para almacenar correctamente la información de cada toma).
 
-Prioridad: MUY ALTA (Es una funcionalidad fundamental para controlar el cumplimiento de los tratamientos médicos. Además, proporciona la información necesaria para que posteriormente el supervisor pueda consultar si el usuario está siguiendo correctamente su medicación).
+Prioridad: MUY ALTA (Es una funcionalidad fundamental para controlar el cumplimiento de los tratamientos médicos).
 
 ***
 
 **[COMPLETADA] 13. Como usuario supervisor, quiero visualizar un historial y una gráfica de adherencia de los últimos 14 días para comprobar si se está cumpliendo correctamente con la medicación.**
 
-Descripción: Esta historia de usuario busca facilitar al supervisor el seguimiento del tratamiento médico de su familiar mediante información clara y organizada. Su alcance está definido al limitar la consulta a los últimos 14 días, lo que permite estimar el trabajo necesario y dividirlo en tareas concretas, como recuperar los registros, calcular los porcentajes y generar la gráfica. Además, aporta un valor directo al supervisor, ya que podrá identificar posibles problemas de adherencia, y su resultado será verificable comparando la información representada con los registros almacenados. Esta historia depende de que previamente se hayan implementado las confirmaciones de medicación (historia 12), por lo que ambas funcionalidades deberán coordinarse.
+Descripción: Esta historia de usuario busca facilitar al supervisor el seguimiento del tratamiento médico de su familiar mediante información clara y organizada. Su alcance está definido al limitar la consulta a los últimos 14 días, lo que permite estimar el trabajo necesario y dividirlo en tareas concretas.
 
 Criterios de aceptación:
 * El usuario supervisor debe poder consultar el historial de medicación del familiar dependiente que tenga vinculado a su cuenta.
@@ -232,14 +227,15 @@ Criterios de aceptación:
 * Cada registro debe indicar la fecha, la hora y el estado de la toma (confirmada o sin confirmar).
 * La aplicación debe mostrar una gráfica que represente la evolución diaria de la adherencia a la medicación.
 
-Tamaño: GRANDE (Es necesario recuperar y organizar los datos históricos de la base de datos, calcular los porcentajes de adherencia y representar los resultados mediante una gráfica. Además, toda esta información debe estar conectada con los registros de medicación del usuario dependiente).
+Tamaño: GRANDE (Es necesario recuperar y organizar los datos históricos de la base de datos, calcular los porcentajes de adherencia y representar los resultados mediante una gráfica).
 
-Prioridad: ALTA (Esta funcionalidad permite al supervisor realizar un seguimiento más completo del tratamiento médico de su familiar. Gracias al historial y a la representación gráfica, podrá detectar posibles irregularidades y conocer la evolución de la adherencia a la medicación).
+Prioridad: ALTA (Esta funcionalidad permite al supervisor realizar un seguimiento más completo del tratamiento médico de su familiar).
 
 ***
+
 **[COMPLETADA] 20. Como usuario dependiente, quiero poder generar un código seguro o mostrar un código QR de un solo uso para que mi supervisor se vincule a mí, garantizando que nadie más acceda a mis datos.**
 
-Descripción: Expande la historia original de vinculación (historia 11) detallando los requisitos de privacidad (Riesgo 3.15). Cumple INVEST porque su valor reside en blindar la información del usuario, es independiente y testeable forzando ataques de adivinación.
+Descripción: Expande la historia original de vinculación detallando los requisitos de privacidad (Riesgo 3.15). Cumple INVEST porque su valor reside en blindar la información del usuario, es independiente y testeable forzando ataques de adivinación.
 
 Criterios de aceptación:
 * El código generado debe tener 8 caracteres y omitir letras ambiguas (O/0, I/1) para facilitar su lectura.
@@ -270,543 +266,454 @@ Prioridad: ALTA (Previene la corrupción de datos médicos por interacciones no 
 
 **[COMPLETADA] 22. Como usuario supervisor, quiero vincular y gestionar a varios familiares dependientes a la vez, organizándolos por pestañas en mi panel para supervisarlos simultáneamente de forma cómoda.**
 
-Descripción: Contempla la gestión multipaciente por parte del supervisor, permitiéndole enlazar y administrar a varios familiares dependientes desde un panel unificado para realizar un seguimiento simultáneo y eficiente. Asimismo, aporta un alto valor práctico al centralizar el cuidado de varias personas a la vez. Su alcance está acotado a la adición y gestión de vinculaciones, lo que permite evaluar el esfuerzo necesario para completarla dentro de un Sprint y validar su comportamiento verificando la correcta visualización e integración de los perfiles asociados en el sistema.
+Descripción: Contempla la gestión multipaciente por parte del supervisor, permitiéndole enlazar y administrar a varios familiares dependientes desde un panel unificado.
 
 Criterios de aceptación:
-* Un supervisor puede vincular a más de un familiar dependiente (cada uno con su propio código, ver historia 20).
+* Un supervisor puede vincular a más de un familiar dependiente.
 * El panel debe mostrar pestañas o elementos de navegación separados por cada paciente vinculado.
-* Si cualquier paciente emite un SOS (aunque no sea el de la pestaña actualmente activa), el panel debe hacer sonar la alarma y mostrar un aviso global ineludible.
+* Si cualquier paciente emite un SOS, el panel debe hacer sonar la alarma y mostrar un aviso global ineludible.
 
-Tamaño: GRANDE (Afecta transversalmente a la arquitectura de la base de datos, las consultas a la API y la renderización dinámica de componentes visuales en el panel del supervisor).
+Tamaño: GRANDE (Afecta transversalmente a la arquitectura de la base de datos, las consultas a la API y la renderización dinámica de componentes visuales).
 
-Prioridad: MEDIA (La aplicación ya era plenamente funcional para el seguimiento 1-a-1; la multigestión amplía su utilidad a quien cuida de varias personas, pero no era imprescindible para las funciones principales).
+Prioridad: MEDIA (La multigestión amplía la utilidad a quien cuida de varias personas, pero la aplicación ya era funcional para el seguimiento 1-a-1).
 
 ***
 
 ## Bloque D: Interfaz Visual Básica, Perfiles y Alertas
-***
 
 **[COMPLETADA] 14. Como usuario, quiero visualizar una pantalla de inicio clara para entender rápidamente el diseño general y cómo usar la aplicación.**
 
-Descripción: Esta historia de usuario busca facilitar la navegación por la aplicación mediante una interfaz sencilla e intuitiva. Tiene un alcance concreto, ya que se centra en la creación de una pantalla de inicio con accesos directos a las diferentes secciones, y aporta un valor inmediato al usuario al permitirle comprender rápidamente cómo utilizar la aplicación. Además, es una funcionalidad independiente, fácil de estimar y cuyo resultado puede comprobarse verificando que los botones permiten acceder correctamente a las distintas partes de la aplicación.
+Descripción: Busca facilitar la navegación por la aplicación mediante una interfaz sencilla e intuitiva. Tiene un alcance concreto y aporta un valor inmediato al usuario.
 
 Criterios de aceptación:
 * El panel de inicio debe ser visual y permitir al usuario acceder a las diferentes partes de la aplicación mediante botones directos.
-* La pantalla de inicio debe mantener una estructura fija: los accesos y la disposición son siempre los mismos, y lo único que cambia es la información personal del usuario con la sesión iniciada (como su nombre).
-* La interfaz debe ser clara, intuitiva y adaptarse correctamente a los distintos tamaños de pantalla.
+* La pantalla de inicio debe mantener una estructura fija, cambiando solo la información personal.
+* La interfaz debe ser clara, intuitiva y adaptarse a los distintos tamaños de pantalla.
 
-Tamaño: PEQUEÑO (La pantalla de inicio consiste principalmente en organizar visualmente los elementos y crear accesos directos a las diferentes secciones. No requiere una lógica compleja ni una conexión específica con la base de datos).
+Tamaño: PEQUEÑO (Consiste principalmente en organizar visualmente los elementos).
 
-Prioridad: MEDIA (Es importante para facilitar la navegación y mejorar la experiencia del usuario, pero no es imprescindible para el funcionamiento de las características principales, como el envío de alertas SOS o la gestión de alarmas).
+Prioridad: MEDIA (Importante para la experiencia del usuario, pero no imprescindible para funciones principales).
 
 ***
 
 **[COMPLETADA] 15. Como usuario, quiero registrar mi perfil con datos básicos (nombre, edad, peso y tipo de cuenta) para disponer de un registro propio en el sistema.**
 
-Descripción: Esta historia de usuario permite que cada persona disponga de un perfil propio dentro de la aplicación, facilitando la personalización de sus funcionalidades. Su alcance está claramente definido al centrarse en un conjunto concreto de datos personales y aporta un valor fundamental para identificar a los usuarios y diferenciar sus permisos. Además, es una funcionalidad estimable y comprobable, ya que se puede verificar que los datos se almacenan correctamente, se mantienen al cerrar la aplicación y pueden actualizarse posteriormente.
+Descripción: Permite que cada persona disponga de un perfil propio dentro de la aplicación, facilitando la personalización. 
 
 Criterios de aceptación:
-* Al acceder por primera vez a la aplicación, el usuario debe poder introducir sus datos básicos mediante un formulario.
-* La información del perfil debe guardarse en la base de datos y mantenerse disponible aunque se cierre o reinicie la aplicación.
+* Al acceder por primera vez, el usuario debe poder introducir sus datos básicos mediante un formulario.
+* La información debe guardarse en la base de datos.
 * El usuario debe poder consultar y actualizar sus datos personales.
 
-Tamaño: PEQUEÑO (El registro de un perfil requiere un formulario sencillo y el almacenamiento de los datos en la base de datos. Además, el modelo de usuarios ya está preparado, por lo que su implementación no presenta una complejidad elevada).
+Tamaño: PEQUEÑO (Formulario sencillo y almacenamiento básico).
 
-Prioridad: MUY ALTA (Es una funcionalidad esencial para identificar a cada usuario y personalizar la aplicación según su tipo de cuenta. Además, constituye la base para otras funcionalidades, como la creación de alarmas, el registro de métricas y la vinculación entre supervisores y dependientes).
+Prioridad: MUY ALTA (Esencial para identificar al usuario y personalizar la app).
 
 ***
 
 **[COMPLETADA] 16. Como usuario, quiero crear una alarma sencilla especificando la hora y una descripción para definir mis primeros recordatorios diarios.**
 
-Descripción: Esta historia de usuario cubre una necesidad básica de la aplicación y constituye una funcionalidad independiente, con un alcance muy concreto: permitir crear una alarma indicando únicamente una hora y una descripción. Su utilidad para el usuario es inmediata, ya que le permite organizar sus actividades y recordatorios diarios. Además, es una historia sencilla de estimar y desarrollar, cuyos resultados pueden comprobarse verificando que los datos introducidos se guardan correctamente y aparecen en el listado de alarmas.
+Descripción: Cubre una necesidad básica y constituye una funcionalidad independiente con un alcance muy concreto.
 
 Criterios de aceptación:
 * El usuario debe poder acceder a un apartado desde el que crear nuevas alarmas.
-* La aplicación debe permitir introducir una hora y una descripción para cada alarma.
-* Las alarmas creadas deben quedar guardadas en la base de datos y aparecer en el listado de alarmas del usuario.
+* La aplicación debe permitir introducir una hora y una descripción.
+* Las alarmas creadas deben quedar guardadas y aparecer en el listado.
 
-Tamaño: PEQUEÑO (Se trata de una funcionalidad relativamente sencilla, ya que consiste en introducir dos datos, validarlos y almacenarlos en la base de datos. Además, el modelo de datos necesario para gestionar las alarmas ya está preparado).
+Tamaño: PEQUEÑO (Introducir dos datos, validarlos y almacenarlos).
 
-Prioridad: MUY ALTA (La creación de alarmas constituye una de las funciones principales de la aplicación, ya que permite al usuario organizar sus actividades y establecer recordatorios personalizados. También sirve como base para funcionalidades posteriores, como las alarmas de medicación y los avisos periódicos).
+Prioridad: MUY ALTA (Función principal para organizar actividades y base para funcionalidades posteriores).
 
 ***
 
 **[COMPLETADA] 17. Como usuario, quiero iniciar sesión de forma segura utilizando una contraseña para asegurar que mi perfil y mis datos médicos son privados y no se cruzan con los de otros pacientes.**
 
-Descripción: Esta historia de usuario responde a una necesidad imprescindible para garantizar la privacidad de los usuarios y proteger sus datos personales y médicos. Su objetivo está claramente definido: permitir el acceso a cada cuenta mediante credenciales personales y limitar la información visible según los permisos correspondientes. Aunque requiere varios elementos técnicos, puede dividirse en tareas más pequeñas, como la validación de credenciales, la gestión de sesiones y el control de permisos. Además, su correcto funcionamiento puede comprobarse mediante pruebas de acceso con credenciales válidas e incorrectas y verificando que los usuarios no pueden consultar datos ajenos.
+Descripción: Responde a una necesidad imprescindible para garantizar la privacidad y proteger los datos personales.
 
 Criterios de aceptación:
-* La aplicación debe disponer de una pantalla de inicio de sesión en la que el usuario pueda introducir su identificador de cuenta y contraseña.
-* El sistema debe comprobar que las credenciales introducidas son correctas antes de permitir el acceso.
-* Las contraseñas deben almacenarse de forma segura mediante un sistema de hash y cada usuario debe poder acceder únicamente a la información que le corresponde según su cuenta y sus permisos.
-* Una persona sin la sesión iniciada no puede acceder a las pantallas ni a los datos privados de la aplicación y es redirigida a la pantalla de inicio de sesión.
+* Pantalla de inicio de sesión con identificador y contraseña.
+* Validación de credenciales antes del acceso.
+* Contraseñas almacenadas de forma segura (hash) y acceso limitado según permisos.
+* Redirección a inicio de sesión si no se está autenticado.
 
-Tamaño: GRANDE (La implementación de un sistema de autenticación requiere gestionar las credenciales, validar las contraseñas, mantener las sesiones de los usuarios y establecer controles de acceso. Además, es necesario adaptar las diferentes funcionalidades de la aplicación para que trabajen con el usuario que ha iniciado sesión, en lugar de utilizar identificadores fijados directamente en el código).
+Tamaño: GRANDE (Implementación completa de autenticación y gestión de sesiones).
 
-Prioridad: MUY ALTA (Es una funcionalidad imprescindible para garantizar la privacidad y seguridad de los datos personales y médicos de los usuarios. Sin un sistema de autenticación, cualquier persona podría acceder a información que no le corresponde y la aplicación no podría ofrecer un servicio de seguimiento personalizado de forma segura).
+Prioridad: MUY ALTA (Imprescindible para seguridad y privacidad).
 
 ***
 
 **[COMPLETADA] 23. Como usuario dependiente con dificultades de visión, quiero que los avisos de mis alarmas se lean en voz alta y tener un modo de alto contraste para poder utilizar la aplicación de forma autónoma.**
 
-Descripción: Esta historia da respuesta al requisito de accesibilidad para personas mayores o con dificultades visuales. Cumple el criterio INVEST: es independiente al articularse mediante variables CSS modulares y APIs nativas del navegador; aporta un valor indispensable de inclusión y autonomía personal para el colectivo de pacientes dependientes; es estimable; y es totalmente testeable mediante lectores de pantalla, auditorías automáticas de accesibilidad con axe-core (WCAG 2.2 AA) y mediciones de contraste de color. Al abarcar voz, contraste, tamaño de letra y accesibilidad por teclado/lector de pantalla, es la historia más amplia del Bloque D, y en una futura iteración podría dividirse en «ajustes visuales» y «lectura en voz alta».
+Descripción: Da respuesta al requisito de accesibilidad. Cumple INVEST: es independiente, aporta un valor indispensable de inclusión, es estimable y testeable.
 
 Criterios de aceptación:
-* La interfaz dispone de un panel desplegable de «Ajustes de letra, contraste y voz» que permite seleccionar entre tamaño de letra normal, grande (125 %) o muy grande (150 %), activar el modo de alto contraste, activar la lectura en voz alta de los avisos y desactivar animaciones.
-* Las preferencias de accesibilidad del usuario se guardan de forma persistente en el dispositivo del paciente (`localStorage`) y se restablecen automáticamente en posteriores visitas.
-* Al activarse cualquier aviso de alarma o recordatorio, el sistema lo lee en voz alta mediante síntesis de voz (`speechSynthesis`) en español y a velocidad moderada, atenuando temporalmente el volumen de la alarma sonora mientras habla para que el mensaje sea comprensible. Se incluye además un botón interactivo para releer el aviso en voz alta a petición del usuario.
-* El contraste de color satisface las pautas WCAG 2.2 AA y la auditoría automática con axe-core arroja 0 fallos de accesibilidad. Valores medidos: bordes de campos 4,76:1 sobre blanco (mínimo exigido 3:1); botón SOS 4,98:1 en modo normal y 9,6:1 en alto contraste (texto negro sobre blanco 21:1).
-* Los elementos interactivos y botones táctiles poseen unas dimensiones mínimas de 44×44 px, garantizando su pulsación táctil sin dificultad y evitando el desplazamiento (scroll) horizontal en pantallas móviles estrechas incluso con el tamaño de letra al 150 %.
-* Se definen dos regiones `aria-live` (educada y urgente) permanentes en el DOM, y los avisos de alarma emplean el patrón de accesibilidad `alertdialog` asignando el foco automáticamente al primer botón de acción.
+* Panel desplegable de «Ajustes de letra, contraste y voz» (letra normal, grande 125%, muy grande 150%, alto contraste, lectura de voz, desactivar animaciones).
+* Preferencias guardadas persistentemente en `localStorage`.
+* Síntesis de voz para leer avisos en alto atenuando el sonido de la alarma.
+* Contraste de color satisface WCAG 2.2 AA. Botones de acción mínimos de 44x44px.
 
-Tamaño: GRANDE (Conlleva integrar la Web Speech API con gestión de volúmenes de audio, atributos ARIA, reestructuración accesible de estilos CSS, persistencia en cliente y una auditoría de accesibilidad sobre todas las pantallas).
+Tamaño: GRANDE (Integrar Web Speech API, ARIA, CSS accesible, persistencia y auditoría de accesibilidad).
 
-Prioridad: MUY ALTA (La accesibilidad es indispensable para que los pacientes de edad avanzada o con deterioro visual puedan utilizar la plataforma de forma segura y sin asistencia continua).
+Prioridad: MUY ALTA (Accesibilidad indispensable para pacientes de edad avanzada o con deterioro visual).
 
 ***
 
 ## Bloque E: Privacidad y Fiabilidad de las Rutinas
-***
 
 **[COMPLETADA] 24. Como usuario supervisor, quiero que, si mi familiar pulsa el botón SOS varias veces seguidas, me aparezca una única alerta, para no confundirme ni saturarme sobre cuántas emergencias hay realmente.**
 
-Descripción: Esta historia evita que los nervios de una persona en apuros llenen el panel del supervisor de avisos repetidos de la misma emergencia. Es independiente del resto de funcionalidades, aporta claridad al supervisor en un momento crítico, es pequeña y estimable, y se verifica pulsando el botón SOS dos veces seguidas y comprobando cuántas alertas aparecen.
+Descripción: Evita que los nervios llenen el panel de avisos repetidos. Es independiente, pequeña y estimable.
 
 Criterios de aceptación:
-* Mientras una alerta SOS siga sin atender, nuevas pulsaciones del botón no generan alertas adicionales en el panel del supervisor.
-* El paciente recibe igualmente la confirmación de que su petición de ayuda ha sido enviada.
+* Mientras una alerta SOS siga sin atender, nuevas pulsaciones no generan alertas adicionales.
+* El paciente recibe confirmación de que su petición ha sido enviada.
 
-Tamaño: PEQUEÑO (Solo hay que comprobar si ya existe una alerta activa del paciente antes de crear otra).
+Tamaño: PEQUEÑO (Comprobar si existe alerta activa).
 
-Prioridad: ALTA (En una emergencia, un panel con avisos duplicados puede hacer perder tiempo o hacer pensar al supervisor que hay varios problemas distintos).
+Prioridad: ALTA (Aporta claridad crítica).
 
 ***
 
 **[COMPLETADA] 25. Como usuario dependiente, quiero que solo mis supervisores vinculados puedan marcar mis alertas SOS como atendidas, para que nadie ajeno pueda dar por cerrada mi petición de ayuda.**
 
-Descripción: Esta historia protege la integridad de las emergencias: una alerta solo debe poder cerrarla quien realmente se encarga de cuidar al paciente. Es independiente, aporta una garantía de seguridad al paciente, es pequeña y estimable, y se verifica intentando atender una alerta con una cuenta que no está vinculada al paciente.
+Descripción: Protege la integridad de las emergencias. Es independiente, pequeña y estimable.
 
 Criterios de aceptación:
-* Solo un supervisor vinculado al paciente puede marcar como atendida una alerta de ese paciente.
-* Un supervisor que no esté vinculado al paciente no puede atender sus alertas, y la alerta sigue activa.
-* El propio paciente tampoco puede marcar su alerta como atendida.
-* Una persona que no ha iniciado sesión no puede atender ninguna alerta.
+* Solo un supervisor vinculado puede marcar como atendida la alerta.
+* Supervisor no vinculado, el propio paciente o persona sin sesión no pueden atenderla.
 
-Tamaño: PEQUEÑO (Se trata de comprobar el rol y el vínculo del usuario antes de cambiar el estado de la alerta).
+Tamaño: PEQUEÑO (Comprobar rol y vínculo antes de cambiar estado).
 
-Prioridad: MUY ALTA (Si cualquiera pudiera cerrar una alerta SOS, una emergencia real podría quedar sin atender).
+Prioridad: MUY ALTA (Evita que emergencias reales queden sin atender).
 
 ***
 
 **[COMPLETADA] 26. Como usuario dependiente, quiero que nadie más pueda desactivar ni borrar mis alarmas de medicación, para que mis recordatorios solo cambien cuando yo lo decida.**
 
-Descripción: Esta historia protege las rutinas médicas del paciente frente a cambios hechos desde otra cuenta. Es independiente, aporta confianza en que los recordatorios de medicación son fiables, es pequeña y estimable, y se verifica iniciando sesión con otra cuenta e intentando modificar una alarma ajena.
+Descripción: Protege las rutinas médicas frente a cambios externos. 
 
 Criterios de aceptación:
-* Un usuario solo puede activar, desactivar o eliminar sus propias alarmas.
-* Si alguien intenta modificar la alarma de otra persona, la operación se rechaza y la alarma sigue igual.
-* Una persona que no ha iniciado sesión no puede tocar ninguna alarma.
+* Un usuario solo puede modificar sus propias alarmas.
+* Intentos ajenos son rechazados.
 
-Tamaño: PEQUEÑO (Consiste en comprobar que la alarma pertenece al usuario que realiza la acción).
+Tamaño: PEQUEÑO (Comprobar propiedad de la alarma).
 
-Prioridad: ALTA (Una alarma de medicación desactivada por error o por otra persona puede suponer una toma olvidada).
+Prioridad: ALTA (Evita tomas olvidadas por error de terceros).
 
 ***
 
-**[COMPLETADA] 27. Como usuario dependiente, quiero que la aplicación me avise si intento crear una alarma con una hora o una fecha imposible, o sin descripción, para no guardar un recordatorio que nunca sonaría o que no sabría para qué era.**
+**[COMPLETADA] 27. Como usuario dependiente, quiero que la aplicación me avise si intento crear una alarma con una hora o una fecha imposible, o sin descripción.**
 
-Descripción: Esta historia evita que el paciente crea tener un recordatorio activo cuando en realidad no es válido. Es independiente, aporta tranquilidad al usuario, es pequeña y estimable, y se verifica intentando crear alarmas con datos incorrectos y comprobando que se rechazan.
+Descripción: Evita crear recordatorios no válidos.
 
 Criterios de aceptación:
-* La aplicación rechaza horas que no existen (por ejemplo, 24:00 o 25:99) y las que no tienen el formato correcto.
-* La aplicación rechaza fechas inexistentes (por ejemplo, el 30 de febrero) y fechas ya pasadas (se admite hasta el día anterior para evitar problemas por la zona horaria).
-* La aplicación rechaza alarmas sin descripción, o con una descripción formada solo por espacios.
-* Las horas válidas, desde las 00:00 hasta las 23:59, se aceptan sin problema.
+* Rechazar horas inexistentes/mal formato.
+* Rechazar fechas inexistentes o pasadas (se admite día anterior).
+* Rechazar alarmas sin descripción.
 
-Tamaño: PEQUEÑO (Consiste en validar los datos antes de guardar la alarma y mostrar el mensaje de error).
+Tamaño: PEQUEÑO (Validación de datos y manejo de errores).
 
-Prioridad: MEDIA (Es una ayuda importante, pero el usuario ya ve el resultado en el listado de alarmas).
+Prioridad: MEDIA (Ayuda al usuario).
 
 ***
 
-**[COMPLETADA] 28. Como usuario dependiente, quiero que mis alarmas repetitivas suenen solo en los días que he elegido, incluso si las empiezo en fin de semana o cambia la hora del reloj, para no recibir avisos en días que no corresponden.**
+**[COMPLETADA] 28. Como usuario dependiente, quiero que mis alarmas repetitivas suenen solo en los días que he elegido, incluso si las empiezo en fin de semana o cambia la hora del reloj.**
 
-Descripción: Esta historia garantiza que las alarmas de medicación recurrentes (por ejemplo, de lunes a viernes) respeten el calendario del usuario. Es independiente, aporta fiabilidad en las rutinas diarias, es estimable y se verifica creando alarmas que empiezan en sábado o domingo y comprobando la fecha de su primer aviso.
+Descripción: Garantiza que las alarmas recurrentes respeten el calendario del usuario.
 
 Criterios de aceptación:
-* Una alarma de lunes a viernes que se empieza a configurar en sábado o domingo suena por primera vez el lunes.
-* Una alarma de lunes a viernes que ya ha sonado un viernes pasa al lunes siguiente.
-* Una alarma sin días concretos elegidos suena todos los días.
-* Los cambios de hora (horario de verano e invierno) no hacen que ninguna alarma se salte un día ni suene dos veces en el mismo día.
+* Alarma de L-V iniciada en S-D suena primero el lunes.
+* Cambios de horario verano/invierno no saltan días ni duplican avisos.
 
-Tamaño: MEDIANO (Hay que calcular correctamente la siguiente fecha en muchos casos distintos: fines de semana, cambio de semana y cambio de horario).
+Tamaño: MEDIANO (Cálculo complejo de fechas).
 
-Prioridad: ALTA (Una alarma de medicación en un día incorrecto, o que no suena el día que debe, afecta directamente al tratamiento).
+Prioridad: ALTA (Afecta directamente al tratamiento).
 
 ***
 
 **[COMPLETADA] 29. Como usuario dependiente, quiero ver al volver a abrir la aplicación las tomas de las últimas 6 horas que dejé sin confirmar, para poder tomar o confirmar una medicación que se me pasó.**
 
-Descripción: Esta historia cubre el caso en que el paciente no estaba delante del móvil cuando sonó la alarma. Es independiente, aporta una segunda oportunidad de cumplir el tratamiento, es pequeña y estimable, y se verifica dejando una toma sin confirmar y volviendo a abrir la aplicación.
+Descripción: Cubre el caso en que el paciente no estaba delante del móvil.
 
 Criterios de aceptación:
-* Al abrir la aplicación aparecen las tomas sin confirmar de las últimas 6 horas.
-* Las tomas más antiguas de 6 horas no se muestran.
-* Las tomas ya confirmadas no aparecen en la lista de pendientes.
+* Mostrar tomas sin confirmar de las últimas 6 horas al abrir la app.
+* Tomas más antiguas o ya confirmadas no aparecen.
 
-Tamaño: PEQUEÑO (Consiste en consultar las tomas sin confirmar dentro de una ventana de tiempo y mostrarlas).
+Tamaño: PEQUEÑO (Consulta filtrada por tiempo).
 
-Prioridad: ALTA (Permite recuperar a tiempo una medicación olvidada, que es la razón de ser de la aplicación).
+Prioridad: ALTA (Permite recuperar medicación olvidada).
 
 ***
 
 **[COMPLETADA] 30. Como usuario supervisor, quiero ver los recordatorios de medicación que mi familiar ha dejado sin confirmar en las últimas 24 horas, para poder llamarle si se le ha olvidado una toma.**
 
-Descripción: Esta historia amplía el seguimiento del supervisor a un día completo, de modo que pueda detectar olvidos aunque no estuviera pendiente del panel en el momento. Depende de las confirmaciones de medicación (historia 12), es estimable y se verifica creando tomas sin confirmar de distinta antigüedad.
+Descripción: Amplía el seguimiento del supervisor para detectar olvidos.
 
 Criterios de aceptación:
-* El panel del supervisor muestra los recordatorios sin confirmar de las últimas 24 horas de los familiares que tiene vinculados.
-* Los recordatorios más antiguos de 24 horas y los ya confirmados no aparecen.
-* Un supervisor sin pacientes vinculados no ve ningún recordatorio.
+* Panel muestra recordatorios sin confirmar de las últimas 24 horas de familiares vinculados.
+* Tomas más antiguas o confirmadas no aparecen.
 
-Tamaño: PEQUEÑO (Es una consulta sobre los registros de toma ya existentes, filtrada por pacientes vinculados y por tiempo).
+Tamaño: PEQUEÑO (Consulta sobre registros de toma).
 
-Prioridad: ALTA (Es la herramienta con la que el supervisor puede reaccionar a una medicación olvidada).
+Prioridad: ALTA (Permite reaccionar a una medicación olvidada).
 
 ***
 
 **[COMPLETADA] 31. Como usuario dependiente, quiero consultar mis datos de salud (edad, peso, altura, IMC, grupo sanguíneo, alergias y medicación) en un solo apartado, para tenerlos siempre a mano.**
 
-Descripción: Esta historia reúne en una sola pantalla la información de salud básica del paciente. Es independiente, aporta comodidad y utilidad en una visita médica o ante una emergencia, es pequeña y estimable, y se verifica comparando lo que muestra la aplicación con los datos guardados.
+Descripción: Reúne en una sola pantalla la información de salud básica.
 
 Criterios de aceptación:
-* El apartado "Mi salud" muestra los datos del usuario y, si no hay un dato, muestra un guion en su lugar.
-* El IMC se calcula correctamente a partir del peso y la altura.
-* Solo el propio paciente puede ver este apartado; un supervisor no accede a él desde la pantalla del paciente (la vista del supervisor es la de la historia 21).
-* Una persona que no ha iniciado sesión no puede ver estos datos.
+* Mostrar datos o guion si están vacíos.
+* IMC calculado correctamente.
+* Solo visible para el propio paciente.
 
-Tamaño: PEQUEÑO (Consiste en leer los datos del usuario y de su ficha médica, y calcular el IMC).
+Tamaño: PEQUEÑO (Lectura y cálculo de IMC).
 
-Prioridad: MEDIA (Es útil, pero no es imprescindible para el funcionamiento de las funciones principales).
+Prioridad: MEDIA (Útil, no imprescindible).
 
 ***
 
 **[COMPLETADA] 32. Como usuario dependiente, quiero consultar el registro de mis tomas de medicación de los últimos días, para saber qué he tomado y qué no.**
 
-Descripción: Esta historia permite al paciente revisar su propio cumplimiento del tratamiento. Es independiente, aporta autonomía y control, es pequeña y estimable, y se verifica registrando tomas en distintos días y comprobando cuáles aparecen en el registro.
+Descripción: Permite revisar el cumplimiento del tratamiento.
 
 Criterios de aceptación:
-* El registro muestra, por defecto, las tomas de los últimos 30 días, con su fecha, hora, medicamento y si fue confirmada o no.
-* Las tomas más antiguas del periodo consultado no aparecen.
-* La aplicación sigue funcionando si se pide un periodo no válido, usando el valor por defecto.
+* Registro por defecto de los últimos 30 días (fecha, hora, medicamento, confirmación).
+* Manejo de periodos no válidos usando valor por defecto.
 
-Tamaño: PEQUEÑO (Es una consulta de los registros de toma del propio usuario, filtrada por fechas).
+Tamaño: PEQUEÑO (Consulta filtrada por fechas).
 
-Prioridad: MEDIA (Complementa la gráfica de adherencia, pero no es imprescindible para el uso diario).
+Prioridad: MEDIA (Complementa gráfica de adherencia).
 
 ***
 
-## Bloque F: Nuevas historias del Product Backlog
+## Bloque F y G Unificados: Funciones Avanzadas, Integración Móvil y Servidor
 
-Salen de lo que las historias 1, 2, 4, 6 y 9 pedían pero aún no está desarrollado. Cada una queda como **[PENDIENTE]**.
+*Nota: Se han unificado las historias de usuario redundantes o evolucionadas entre los sprints para mantener la coherencia del Backlog y evitar la duplicidad, fusionando los requerimientos de infraestructura y notificaciones con las necesidades de los usuarios.*
 
 ***
 
 **[PENDIENTE] 33. Como usuario dependiente, quiero poder cancelar un SOS que he pulsado sin querer durante los 3 segundos siguientes, para no alarmar a mi supervisor por error.**
 
-Descripción: Sale de la historia 1, donde figuraba como criterio sin llegar a desarrollarse. Es **independiente** (el botón SOS ya existe y solo se le añade una cuenta atrás), **valiosa** (evita falsas alarmas), **pequeña** y **estimable**, y **testable** (se pulsa SOS, se cancela y se comprueba que el supervisor no recibe nada).
+Descripción: Sale de la historia 1. Es independiente, valiosa (evita falsas alarmas), pequeña, estimable y testable.
 
 Criterios de aceptación:
 * Al pulsar SOS aparece una cuenta atrás de 3 segundos con un botón grande «Cancelar».
-* Si el paciente pulsa «Cancelar» antes de que termine, no se envía ninguna alerta y se le confirma que se ha cancelado.
-* Si no cancela, la alerta se envía al terminar la cuenta atrás, sin ningún retraso adicional, y a partir de ese momento se aplican los avisos de la historia 3 (los 5 segundos de espera máxima se cuentan desde el envío).
-* La cuenta atrás se lee en voz alta si el paciente tiene la voz activada (ver historia 23).
+* Si cancela, no se envía alerta.
+* Si no cancela, la alerta se envía al terminar la cuenta atrás y aplican avisos de la historia 3.
+* Cuenta atrás leída en voz alta (historia 23).
 
-Tamaño: PEQUEÑO (Consiste en una cuenta atrás y un botón de cancelar en el botón SOS que ya existe)
+Tamaño: PEQUEÑO (Cuenta atrás y botón).
 
-Prioridad: MEDIA (Evita falsas alarmas, pero añade 3 segundos de espera a un SOS real, por lo que no es más importante que la fiabilidad del envío)
-
-***
-
-**[PENDIENTE] 34. Como usuario dependiente, quiero que mis alarmas suenen aunque la pantalla esté bloqueada o la aplicación cerrada, para no olvidar una toma de medicación.**
-
-Descripción: Sale de la historia 6 y resuelve el riesgo 3.12, el principal punto a mejorar de las Reviews de los Sprints 2 y 3. Es **valiosa** y **testable** con los criterios de abajo. Depende de que la aplicación esté instalada en el móvil (historia 39) y de que el servidor esté siempre disponible (historia 38), por lo que no es del todo **independiente**, y se puede dividir en tareas de menos de 2 días (programar los avisos, tocar la notificación y permisos).
-
-Criterios de aceptación:
-* Con una alarma programada a las HH:MM y el móvil bloqueado, la notificación suena y vibra a las HH:MM (con un margen de ±1 minuto).
-* Lo mismo ocurre con la aplicación cerrada y después de reiniciar el móvil.
-* Al tocar la notificación se abre el aviso con «Ya lo hice» y «Posponer 10 minutos», y la toma queda registrada igual que ahora.
-* Si el usuario no ha concedido el permiso de notificaciones, la aplicación se lo explica y muestra el estado «Notificaciones desactivadas».
-
-Tamaño: GRANDE (Hay que programar los avisos en el sistema del móvil para los tres tipos de repetición, reprogramarlos al crear, pausar o eliminar una alarma y probarlos en móviles distintos)
-
-Prioridad: MUY ALTA (Una alarma de medicación que no suena porque el móvil está bloqueado es una toma olvidada, que es justo lo que la aplicación debe evitar)
+Prioridad: MEDIA (Evita falsas alarmas).
 
 ***
 
 **[PENDIENTE] 35. Como usuario dependiente, quiero registrar cada día mis horas de sueño y mi estado de ánimo, y recibir un recordatorio diario, para conocer mi evolución.**
 
-Descripción: Sale de la historia 9, que pedía tres métricas y solo tiene desarrollado el peso. El modelo `HealthMetric` ya existe, pero no hay pantalla ni servicio para registrarlas. Es **valiosa**, **estimable** y **testable** (se registran valores y se comprueba la gráfica y el recordatorio).
+Descripción: Es valiosa, estimable y testable. Amplía la monitorización del paciente.
 
 Criterios de aceptación:
-* El paciente puede registrar cada día sus horas de sueño (entre 0 y 24) y su estado de ánimo (en una escala fija de 1 a 5), y modificarlos durante ese mismo día.
-* La aplicación muestra una gráfica de los últimos 14 días con ambas métricas.
-* El paciente recibe un recordatorio diario, a una hora configurable, para registrar sus métricas (necesita las notificaciones de la historia 34).
-* El supervisor solo puede consultar estas métricas en modo lectura, dentro de la pestaña de salud de la historia 21, que se ampliará con ellas.
+* Registro de horas de sueño (0-24) y estado de ánimo (1-5), modificables el mismo día.
+* Gráfica de últimos 14 días.
+* Recordatorio diario a hora configurable.
+* Supervisor solo consulta en modo lectura.
 
-Tamaño: MEDIANO (Hay que crear el servicio y la pantalla de registro, las gráficas y el recordatorio diario)
+Tamaño: MEDIANO (Servicio, pantalla, gráficas y recordatorio).
 
-Prioridad: MEDIA (Aporta valor para conocer la evolución, pero no es imprescindible para las funciones principales)
-
-***
-
-**[PENDIENTE] 36. Como usuario supervisor, quiero recibir una notificación en mi móvil cuando mi familiar pulse SOS, aunque la aplicación esté cerrada, para poder actuar de inmediato.**
-
-Descripción: Sale de la historia 2: hoy el panel solo avisa con su pestaña abierta (el README lo advierte) y las Reviews de los Sprints 2 y 3 piden notificaciones. Es **valiosa** al máximo y **testable** midiendo el tiempo de llegada. Depende de la aplicación móvil (historia 39) y de un servidor accesible desde internet (historia 38).
-
-Criterios de aceptación:
-* Cuando un familiar vinculado pulsa SOS, el supervisor recibe una notificación en su móvil en menos de 10 segundos, con la aplicación cerrada y la pantalla bloqueada.
-* La notificación suena y vibra con prioridad alta y, al tocarla, abre el panel con la alerta.
-* Si el paciente pulsa SOS varias veces seguidas, el supervisor recibe una sola notificación (ver historia 24).
-* Un supervisor que no está vinculado al paciente no recibe ninguna notificación (ver historia 25).
-* La notificación solo muestra el nombre del paciente, sin datos médicos, porque se ve con el móvil bloqueado.
-
-Tamaño: GRANDE (Hay que registrar el móvil de cada usuario, enviar la notificación desde el servidor y probarla con la aplicación cerrada en móviles reales)
-
-Prioridad: MUY ALTA (Hoy un SOS pasa desapercibido si el supervisor no tiene el panel abierto, que es el mayor punto débil de la aplicación)
+Prioridad: MEDIA (Aporta valor, no imprescindible).
 
 ***
 
 **[PENDIENTE] 37. Como usuario supervisor, quiero ver quién y cuándo ha atendido cada alerta SOS, para coordinarme con otros supervisores y tener un historial.**
 
-Descripción: Sale de la historia 4: hoy la alerta solo guarda cuándo se emitió y el panel solo muestra las alertas activas. Es **valiosa** cuando un paciente tiene varios supervisores, **pequeña** y **testable** (se atiende una alerta y se comprueba el registro).
+Descripción: Valiosa para múltiples supervisores, pequeña y testable.
 
 Criterios de aceptación:
-* Al marcar una alerta como atendida se guarda la fecha y hora y qué supervisor la atendió.
-* El supervisor puede consultar las alertas atendidas de sus pacientes de los últimos 30 días, con su fecha de emisión, su fecha de atención y quién la atendió.
-* Un supervisor solo ve las alertas de sus propios pacientes, igual que en la historia 25.
+* Guardar fecha, hora y supervisor que atendió al marcar alerta.
+* Consulta de alertas atendidas en los últimos 30 días.
+* Visibilidad limitada a pacientes vinculados.
 
-Tamaño: PEQUEÑO (Hay que guardar dos datos más al atender la alerta y mostrar una lista de consulta)
+Tamaño: PEQUEÑO (Guardar datos y mostrar lista).
 
-Prioridad: MEDIA (Mejora la coordinación entre supervisores, pero no afecta a la seguridad del paciente)
+Prioridad: MEDIA (Mejora coordinación).
 
 ***
 
-## Bloque G: Infraestructura, identidad y control del usuario
+**[COMPLETADA] 38-43 (Unificada). Como usuario/paciente, quiero que mis alarmas, alertas y datos estén guardados en una base de datos en un servidor en la nube siempre disponible, para no perderlos si cambio de dispositivo y asegurar que mis avisos lleguen siempre.**
 
-Salen de los cambios previstos para el siguiente sprint (base de datos en servidor, app móvil, logo y nombre) y de huecos detectados en la revisión de las historias anteriores. Cada una queda como **[PENDIENTE]**.
+Descripción: Esta historia unifica la necesidad de migrar el almacenamiento local a una base de datos universal en la nube (PostgreSQL) y desplegar el servidor para que esté accesible de forma ininterrumpida. Su objetivo es asegurar la persistencia y disponibilidad global de la información. Cumple INVEST: es valiosa para la fiabilidad, estimable y testeable verificando la sincronización de sesión.
+
+Criterios de aceptación:
+- Un usuario puede iniciar sesión con la misma cuenta desde distintos dispositivos y ver la misma información sincronizada en tiempo real.
+- El servicio está accesible sin encendido manual, se recupera tras reinicio del servidor y la comunicación viaja cifrada (HTTPS).
+- Al crear, editar o eliminar una alarma o dato, el cambio se procesa y persiste en el servidor central.
+
+Tamaño: GRANDE (Requiere configurar base de datos, desplegar servidor, migraciones y asegurar acceso HTTPS).
+
+Prioridad: MUY ALTA (Es la base estructural imprescindible para notificaciones móviles y fiabilidad).
 
 ***
 
-**[PENDIENTE] 38. Como usuario, quiero que mis datos y alertas estén en un servidor siempre disponible, para poder usar la aplicación desde cualquier dispositivo sin que nadie tenga que encender nada manualmente.**
+**[COMPLETADA] 39-45 (Unificada). Como usuario/paciente, quiero instalar la aplicación en mi móvil y abrirla desde un icono a pantalla completa como una app más, para tenerla siempre a mano y usarla sin depender del navegador.**
 
-Descripción: Hoy la aplicación depende de un servidor que hay que encender a mano y de una base de datos local, por lo que un SOS no llegaría si ese ordenador está apagado. Esta historia lleva el servicio y la base de datos a un servidor accesible desde internet. Aporta un gran valor de **fiabilidad**, es **estimable** y **testable** (se accede con la misma cuenta desde dos dispositivos y se reinicia el servidor). Es prerrequisito de las historias 34 y 36, por lo que no es del todo **independiente**, y se puede dividir en tareas más pequeñas (migrar la base de datos, desplegar el servidor y configurar el acceso seguro).
+Descripción: Esta historia dota a la aplicación web de capacidades instalables (creando app nativa con Capacitor/APK y PWA). Mejora radicalmente la accesibilidad y UX. Es estimable y testable realizando la instalación en un dispositivo móvil.
 
 Criterios de aceptación:
-* Un usuario puede iniciar sesión con la misma cuenta desde dos dispositivos distintos y ver los mismos datos, alarmas y alertas.
-* El servicio está accesible sin que ningún miembro del equipo lo encienda manualmente y se recupera por sí solo tras un reinicio del servidor.
-* Toda la comunicación entre la aplicación y el servidor viaja cifrada (HTTPS).
-* Las copias de seguridad de la historia 18 siguen funcionando con la nueva base de datos.
+- La aplicación se puede instalar en móviles mediante APK o guardando la PWA y se abre desde un icono propio.
+- El icono abre la aplicación a pantalla completa manteniendo sesión iniciada (cookies persistentes de 30 días).
+- Se conservan funciones (SOS, alarmas, panel) y accesibilidad de historia 23, adaptado a interfaz móvil.
 
-Tamaño: GRANDE (Hay que migrar la base de datos local a una base de datos de servidor, desplegar la aplicación, asegurar el acceso y volver a comprobar las funciones críticas, como el SOS y las alarmas)
+Tamaño: GRANDE (Adaptar interfaz, compilar con Capacitor, implementar Service Worker).
 
-Prioridad: MUY ALTA (Sin un servidor siempre disponible, las alertas SOS y los avisos no son fiables y no se pueden desarrollar las notificaciones)
+Prioridad: MUY ALTA (Experiencia de usuario móvil indispensable y base para notificaciones).
 
 ***
 
-**[PENDIENTE] 39. Como usuario, quiero instalar la aplicación en mi móvil y abrirla como una app más, para tenerla siempre a mano.**
+**[COMPLETADA] 34-46 (Unificada). Como paciente, quiero que mis alarmas de medicación suenen y vibren aunque tenga la pantalla bloqueada o la aplicación cerrada, para no olvidar nunca una toma.**
 
-Descripción: Sale del paso de aplicación solo web a aplicación móvil funcional en todo momento. Es **valiosa** para pacientes y supervisores, **estimable** y **testeable** (se instala en un móvil y se comprueban sus funciones principales). Depende de la historia 38 y es la base de las historias 34 y 36, por lo que no es del todo **independiente**.
+Descripción: Soluciona el riesgo crítico de depender de tener la web abierta, utilizando notificaciones locales del sistema operativo para disparar avisos en segundo plano. Es valiosa, estimable y depende de la app móvil.
 
 Criterios de aceptación:
-* La aplicación se puede instalar en los móviles de prueba del equipo y se abre desde un icono propio, sin pasar por el navegador.
-* Con la sesión iniciada, el usuario puede usar el botón SOS, las alarmas, la confirmación de tomas y el panel del supervisor con las mismas funciones que en la versión web.
-* La sesión se mantiene al cerrar y volver a abrir la aplicación.
-* La aplicación mantiene las opciones de accesibilidad de la historia 23 y un diseño adaptado a pantallas pequeñas.
+- Con alarma programada, al llegar la hora el aviso suena y vibra ininterrumpidamente (notificación local nativa) incluso con pantalla bloqueada o app cerrada.
+- Al tocar la notificación se abre el aviso con opciones como «Ya lo hice» y «Posponer», registrando la toma.
+- Reprogramación automática ante reinicios del móvil o cambios en la alarma.
 
-Tamaño: GRANDE (Hay que adaptar la interfaz web a una aplicación móvil, gestionar la sesión y probarla en móviles reales)
+Tamaño: GRANDE (Requiere desarrollo específico en Capacitor para permisos de batería y notificaciones nativas).
 
-Prioridad: MUY ALTA (Sin la aplicación móvil no se pueden entregar las notificaciones con la pantalla bloqueada de las historias 34 y 36)
+Prioridad: MUY ALTA (Supera el mayor riesgo de diseño: sin esto los avisos no son fiables).
 
 ***
 
-**[PENDIENTE] 40. Como usuario, quiero ver el nombre y el logo de la aplicación en sus pantallas y en su icono, para reconocerla fácilmente y confiar en ella.**
+**[COMPLETADA] 36-47 (Unificada). Como supervisor, quiero recibir una notificación Push inmediata en mi móvil cuando mi familiar pulse SOS, aunque yo tenga la app cerrada, para poder actuar de urgencia.**
 
-Descripción: Da identidad visual a la aplicación al elegir un nombre y un logo. Es **independiente** (no cambia ninguna funcionalidad), aporta reconocimiento y confianza, es **pequeña**, **estimable** y **testable** (se revisan las pantallas y el icono).
+Descripción: Implementa el sistema de notificaciones Push (Firebase/FCM) para alertas críticas. Garantiza que el aviso llegue en segundo plano y no dependa de estar mirando el panel activo. Valiosísima para la seguridad y testable.
 
 Criterios de aceptación:
-* El nombre de la aplicación aparece en la pantalla de inicio de sesión y en la pantalla de inicio.
-* El logo aparece en la cabecera de la aplicación y como icono de la aplicación instalada (historia 39).
-* El logo y el nombre respetan los contrastes de la historia 23, también en el modo de alto contraste.
+- Cuando el paciente pulsa SOS, el servidor reenvía la alerta vía Firebase y el móvil del supervisor recibe la notificación Push en menos de 10 segundos, con app cerrada o bloqueada.
+- Notificación con sonido de prioridad alta que abre el panel al tocarla, mostrando solo el nombre (por privacidad en bloqueo).
+- Solo recibe notificación el supervisor vinculado (y solo 1 vez por alerta, historia 24).
 
-Tamaño: PEQUEÑO (Consiste en elegir el nombre y el logo y colocarlos en las pantallas ya existentes)
+Tamaño: GRANDE (Involucra Firebase Cloud Messaging, tokens y backend).
 
-Prioridad: BAJA (Mejora la imagen de la aplicación, pero no afecta a ninguna función ni a la seguridad)
+Prioridad: MUY ALTA (Resuelve la mayor debilidad del sistema original para emergencias).
+
+***
+
+**[COMPLETADA] 40. Como usuario, quiero ver el nombre y el logo de la aplicación en sus pantallas y en su icono, para reconocerla fácilmente y confiar en ella.**
+
+Descripción: Da identidad visual a la aplicación. Independiente, pequeña, estimable y testable.
+
+Criterios de aceptación:
+* Nombre y logo aparecen en inicio de sesión, pantalla de inicio e icono de app (historia 39-45).
+* Respetan contrastes (historia 23).
+
+Tamaño: PEQUEÑO (Elegir y colocar recursos visuales).
+
+Prioridad: BAJA (Mejora imagen, no funcionalidad).
 
 ***
 
 **[COMPLETADA] 41. Como usuario dependiente, quiero modificar mis datos de la ficha médica desde una pantalla específica, para que la pantalla principal solo muestre mis datos y no se edite nada por error.**
 
-Descripción: Separa la consulta de los datos de salud (historia 31) de su edición. Es **independiente** (reorganiza pantallas ya existentes), aporta claridad y evita cambios accidentales, es **pequeña**, **estimable** y **testable** (se modifica un dato y se comprueba en la pantalla principal).
+Descripción: Separa la consulta de la edición de datos. Aporta claridad y evita cambios accidentales.
 
 Criterios de aceptación:
-* Bajo los datos médicos de la pantalla principal del paciente hay un botón «Modificar datos de la ficha médica» que abre una pantalla específica.
-* En esa pantalla se pueden modificar los datos de la ficha médica (altura, grupo sanguíneo y alergias) y el peso (ver historia 9).
-* Al guardar, la pantalla principal muestra los datos actualizados y el IMC recalculado.
-* Un supervisor no puede acceder a esta pantalla.
+* Botón «Modificar datos» en pantalla principal abre pantalla específica.
+* Se pueden modificar altura, sangre, alergias y peso.
+* Al guardar, pantalla principal muestra datos actualizados.
+* Supervisor no accede a esta pantalla.
 
-Tamaño: PEQUEÑO (Consiste en mover a una pantalla nueva formularios que ya existen y conectar el botón)
+Tamaño: PEQUEÑO (Mover formularios y conectar botón).
 
-Prioridad: MEDIA (Mejora la claridad y reduce errores, pero la funcionalidad de editar ya existe)
+Prioridad: MEDIA (Mejora claridad).
 
 ***
 
 **[COMPLETADA] 42. Como usuario dependiente, quiero poder desvincular a un supervisor, para decidir quién puede ver mis datos y recibir mis alertas.**
 
-Descripción: Completa el control de la privacidad de las historias 20 y 21: hoy un dependiente puede vincular a un supervisor, pero no hay una historia que le permita retirar ese acceso. Es **independiente**, aporta control y confianza, es **estimable** y **testable** (se desvincula a un supervisor y se comprueba que ya no ve nada).
+Descripción: Completa el control de la privacidad. Independiente, aporta control, estimable y testable.
 
 Criterios de aceptación:
-* El paciente puede consultar la lista de supervisores vinculados a su cuenta.
-* El paciente puede desvincular a un supervisor tras una confirmación previa.
-* Tras desvincularlo, el supervisor deja de ver sus datos (historias 13, 21 y 30) y de recibir sus alertas (historias 2 y 36), y su pestaña desaparece del panel (historia 22).
-* Para volver a vincularse, el supervisor necesita un código nuevo (historia 20).
+* Consulta de lista de supervisores vinculados y opción de desvincular tras confirmación.
+* Supervisor desvinculado deja de ver datos, recibir alertas y pierde la pestaña en su panel.
 
-Tamaño: PEQUEÑO (Consiste en eliminar la relación entre las dos cuentas y comprobar que los permisos ya existentes dejan de aplicarse)
+Tamaño: PEQUEÑO (Eliminar relación y verificar permisos).
 
-Prioridad: ALTA (Es un derecho básico de privacidad en una aplicación con datos médicos y permite corregir una vinculación hecha por error)
-
-***
-**[COMPLETADA] 43. Como paciente, quiero que mis alarmas y mis datos estén guardados en un servidor, para no perderlos si cambio de móvil o de ordenador.**
-
-Descripción: Esta historia de usuario aborda la necesidad de migrar el almacenamiento de información a una base de datos universal en la nube (PostgreSQL). Su objetivo es asegurar la persistencia y disponibilidad de la información independientemente del dispositivo. Es testable verificando la sincronización de la sesión entre distintos equipos al iniciar sesión.
-
-Criterios de aceptación:
-- El paciente debe acceder con su cuenta a la aplicación web o móvil.
-- Al crear, editar o eliminar una alarma de medicación, el cambio se procesa en la base de datos del servidor.
-- Los datos y alarmas guardados son accesibles y se muestran de forma idéntica al iniciar sesión en cualquier otro terminal diferente.
-
-Tamaño: GRANDE (Requiere configurar la base de datos PostgreSQL, desplegar el servidor Flask en la nube mediante HTTPS y ajustar las migraciones con Alembic)
-
-Prioridad: ALTA (Es la base estructural para que el sistema funcione en internet de forma global y no dependa del ordenador de cada persona)
+Prioridad: ALTA (Derecho básico de privacidad).
 
 ***
 
 **[COMPLETADA] 44. Como supervisor, quiero vincularme con mi familiar desde mi propio móvil, para no depender de estar delante del mismo ordenador.**
 
-Descripción: Esta historia de usuario facilita la conexión entre las cuentas del paciente y del supervisor utilizando la cámara del dispositivo móvil para escanear un código QR. Permite la vinculación remota sin requerir que ambos compartan la misma red local. Es testable emparejando dos dispositivos distintos geográficamente separados.
+Descripción: Facilita la conexión usando la cámara para escanear código QR, permitiendo vinculación remota.
 
 Criterios de aceptación:
-- El paciente debe mostrar su código QR o tener sus credenciales disponibles en pantalla.
-- Al escanear el código QR con la cámara del móvil o ingresar el código manualmente, se envía la petición de emparejamiento al sistema.
-- Ambas cuentas quedan vinculadas de forma permanente en el servidor central.
+- Paciente muestra QR/credenciales.
+- Escaneo con cámara o ingreso manual envía petición al sistema.
+- Cuentas vinculadas permanentemente en servidor central.
 
-Tamaño: MEDIANO (Implica integrar los permisos de cámara en el móvil y gestionar la lógica de emparejamiento en el backend)
+Tamaño: MEDIANO (Integrar permisos de cámara y lógica backend).
 
-Prioridad: ALTA (Aporta mucha flexibilidad a los usuarios y elimina el problema del sprint anterior de tener que usar la misma red wifi local)
-
-***
-
-**[COMPLETADA] 45. Como paciente, quiero abrir la aplicación desde un icono en mi móvil, para usarla sin buscarla en el navegador.**
-
-Descripción: Esta historia de usuario dota a la aplicación web de capacidades instalables, creando una app Android con Capacitor y una PWA de respaldo. Busca mejorar la accesibilidad para el paciente, permitiendo un acceso directo desde la pantalla de inicio y manteniendo la sesión activa. Es testable realizando la instalación en un dispositivo móvil Android.
-
-Criterios de aceptación:
-- El usuario debe acceder al sistema desde su teléfono móvil.
-- Al instalar el APK nativo o guardar la PWA desde el navegador, se genera un acceso directo.
-- El icono creado en la pantalla de inicio abre la aplicación a pantalla completa, embebiendo la web desplegada y manteniendo la sesión abierta mediante cookies persistentes (30 días).
-
-Tamaño: MEDIANO (Requiere configurar Capacitor, compilar el APK para Android e implementar un Service Worker para la PWA)
-
-Prioridad: ALTA (Mejora radicalmente la accesibilidad y la experiencia de usuario haciéndola sentir como una aplicación móvil real)
-
-***
-
-**[COMPLETADA] 46. Como paciente, quiero que mis alarmas de medicación suenen con la pantalla bloqueada, para no olvidar ninguna toma.**
-
-Descripción: Esta historia de usuario soluciona una de las dependencias técnicas más críticas: asegurar que los avisos de medicación funcionen en segundo plano utilizando notificaciones locales del sistema operativo. Es testable programando una alarma y apagando la pantalla del dispositivo.
-
-Criterios de aceptación:
-- La aplicación debe tener programada la hora exacta para la toma de una medicación.
-- Al llegar la hora, aunque el teléfono del paciente tenga la pantalla bloqueada o la app cerrada, el aviso se dispara en segundo plano.
-- El sistema operativo lanza una notificación local nativa que emite sonido y vibra de forma ininterrumpida.
-
-Tamaño: GRANDE (Lidiar con los permisos de Android y las restricciones de batería para lanzar alarmas exactas requiere bastante desarrollo específico en Capacitor)
-
-Prioridad: MUY ALTA (Supera el mayor riesgo de diseño previo; sin esto, los avisos dependen de tener el navegador abierto, lo que hace inútil la alarma)
-
-***
-
-**[COMPLETADA] 47. Como supervisor, quiero recibir una notificación cuando mi familiar pulse SOS, aunque tenga la app cerrada, para poder actuar de inmediato.**
-
-Descripción: Esta historia de usuario implementa el sistema de notificaciones Push vía Firebase (FCM) para alertas críticas de emergencia. Garantiza que el supervisor reciba el aviso de forma inmediata independientemente del estado de su teléfono. Es testable enviando una señal de SOS y verificando la recepción en el móvil bloqueado del supervisor.
-
-Criterios de aceptación:
-- El paciente debe pulsar el botón de emergencia SOS en su aplicación.
-- El sistema envía la alerta al servidor, el cual la procesa y reenvía vía Firebase.
-- El dispositivo móvil del supervisor recibe una notificación Push inmediata (menos de 10 segundos), independientemente de si la app está cerrada o en segundo plano.
-
-Tamaño: GRANDE (Involucra la configuración de Firebase Cloud Messaging, la gestión de tokens en el backend y pruebas exhaustivas en dispositivos físicos)
-
-Prioridad: MUY ALTA (Las alertas de emergencia son críticas; un retraso o fallo aquí al tener la app cerrada invalida el propósito de seguridad)
+Prioridad: ALTA (Flexibilidad para usuarios).
 
 ***
 
 **[COMPLETADA] 48. Como supervisor, quiero que me avisen si una toma lleva 15 minutos sin confirmar, para poder llamar a mi familiar.**
 
-Descripción: Esta historia de usuario establece un sistema de monitorización pasiva que evalúa continuamente el cumplimiento de las tomas mediante un cronjob interno. Sirve para alertar al supervisor ante posibles olvidos o problemas. Es testable dejando pasar el tiempo límite de una alarma programada.
+Descripción: Monitorización pasiva evaluando el cumplimiento de tomas mediante un cronjob. Alerta ante posibles olvidos.
 
 Criterios de aceptación:
-- El paciente debe tener una alarma de medicación programada cuya hora ya ha pasado.
-- El sistema evalúa internamente (endpoint /interno/tick cada minuto) que han transcurrido más de 15 minutos sin confirmación de la toma.
-- Se envía automáticamente una alerta Push al dispositivo del supervisor informando del olvido.
+- Paciente con alarma programada cuya hora ha pasado.
+- Cronjob del servidor detecta más de 15 min sin confirmación.
+- Envío automático de alerta Push al supervisor informando del olvido.
 
-Tamaño: MEDIANO (Implica crear el cronjob de evaluación de tiempos en el backend y conectarlo al sistema de notificaciones Push)
+Tamaño: MEDIANO (Cronjob y conexión a Push).
 
-Prioridad: MEDIA (Añade una capa de seguridad pasiva muy útil, pero no es tan inminente como la pulsación directa del botón SOS)
+Prioridad: MEDIA (Capa de seguridad pasiva útil).
 
 ***
 
 **[COMPLETADA] 49. Como usuario, quiero elegir qué notificaciones recibo (menos las de SOS), para no sentirme saturado.**
 
-Descripción: Esta historia de usuario añade un panel de preferencias para gestionar el volumen de avisos. Asegura una experiencia de usuario menos intrusiva, blindando siempre las alertas críticas para que no puedan apagarse por error. Es testable modificando las opciones en la configuración de la cuenta.
+Descripción: Panel de preferencias para gestionar avisos, blindando las alertas críticas.
 
 Criterios de aceptación:
-- El usuario debe acceder al apartado de configuración de su perfil en la aplicación.
-- Al desactivar ciertas notificaciones opcionales mediante los controles, las preferencias se guardan en el servidor.
-- El sistema deja de enviar las notificaciones desactivadas, garantizando siempre que las notificaciones de SOS permanezcan activas y no se puedan apagar.
+- Acceso a configuración en perfil para desactivar notificaciones opcionales (se guarda en servidor).
+- Sistema deja de enviar desactivadas.
+- Notificaciones SOS siempre activas sin poder apagarse.
 
-Tamaño: PEQUEÑO (Solo requiere añadir los controles en el frontend y un filtro en el backend antes de enviar el aviso)
+Tamaño: PEQUEÑO (Controles frontend y filtro backend).
 
-Prioridad: BAJA (Mejora la calidad de vida del usuario y evita molestias, pero la app funciona correctamente sin esta configuración inicial)
+Prioridad: BAJA (Mejora UX sin afectar función base).
 
 ***
 
 **[COMPLETADA] 50. Como paciente, quiero pulsar «Estoy bien» una vez al día, para que mi familiar sepa que todo va bien sin tener que llamarme.**
 
-Descripción: Esta historia de usuario introduce una mecánica de "Check-in" diario preventivo en el panel del paciente. Permite al paciente transmitir tranquilidad de forma rápida y sencilla, registrando un historial de actividad. Es testable pulsando la acción en el panel principal y visualizando el cambio en la cuenta del supervisor.
+Descripción: Mecánica de "Check-in" diario preventivo. Aporta tranquilidad y registro de actividad.
 
 Criterios de aceptación:
-- El paciente debe entrar al panel principal de su aplicación.
-- Al pulsar el botón específico de la tarjeta «Estoy bien» o Check-in, la acción se envía al servidor.
-- Se registra el evento en un historial visual (últimos 14 días) y el estado se actualiza instantáneamente para el supervisor sin necesidad de recargar la página.
+- Paciente accede al panel y pulsa botón «Estoy bien».
+- Evento registrado en historial visual (14 días).
+- Estado actualizado instantáneamente para supervisor sin recargar página.
 
-Tamaño: MEDIANO (Requiere crear la interfaz de la tarjeta para el paciente, el modelo en la base de datos y el visor del historial para el supervisor)
+Tamaño: MEDIANO (Interfaz paciente, modelo BBDD y visor supervisor).
 
-Prioridad: ALTA (Es una funcionalidad proactiva muy valiosa que aporta tranquilidad extra y previene emergencias silenciosas)
+Prioridad: ALTA (Funcionalidad proactiva que previene emergencias silenciosas).
 
 ***
 
 **[COMPLETADA] 51. Como supervisor, quiero que me avisen si mi familiar no hace su check-in antes de su hora límite, para comprobar que está bien.**
 
-Descripción: Esta historia de usuario complementa la función del Check-in diario actuando como un sistema de monitorización pasiva. Avisa proactivamente al supervisor si se supera un horario determinado sin noticias del paciente. Es testable configurando una hora límite cercana y esperando a que el sistema la evalúe.
+Descripción: Monitorización pasiva del Check-in diario. Avisa si se supera horario sin noticias.
 
 Criterios de aceptación:
-- El paciente debe tener configurada una hora límite diaria para hacer el Check-in.
-- El cronjob del servidor detecta que se ha superado dicha hora y comprueba que no existe registro del evento «Estoy bien».
-- El sistema envía automáticamente una notificación alertando al supervisor de la omisión para que pueda comprobar que su familiar está bien.
+- Paciente tiene hora límite diaria para Check-in.
+- Cronjob detecta hora superada sin registro «Estoy bien».
+- Envío automático de alerta Push al supervisor.
 
-Tamaño: MEDIANO (Implica añadir la evaluación del Check-in en el endpoint del cronjob y disparar las alertas Push si se supera la hora)
+Tamaño: MEDIANO (Evaluación cronjob y disparo Push).
 
-Prioridad: ALTA (Cierra el ciclo del Check-in, dándole verdadero valor al avisar de forma automática si el paciente queda incapacitado para avisar)
-
-***
+Prioridad: ALTA (Cierra ciclo del Check-in dando valor preventivo automático).
