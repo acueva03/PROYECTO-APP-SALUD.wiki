@@ -18,7 +18,7 @@ Propósito Principal: Planificar la estructura del proyecto, configurar la infra
 
 **¿Cómo se hará el trabajo?** Las tareas se repartieron entre los integrantes según lo que había que preparar, y se coordinaron en las reuniones de Daily Scrum.
 
-**Definición de "Terminado":** versión 1 de la [Definición de Terminado](Definicion-de-Terminado).
+#### **Definición de "Terminado":** versión 1 de la [Definición de Terminado](Definicion-de-Terminado).
 ---
 
 ## 2. Trabajo Realizado y Logros del Sprint
