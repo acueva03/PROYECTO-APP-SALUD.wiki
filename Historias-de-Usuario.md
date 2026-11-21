@@ -676,3 +676,137 @@ Tamaño: PEQUEÑO (Consiste en eliminar la relación entre las dos cuentas y com
 Prioridad: ALTA (Es un derecho básico de privacidad en una aplicación con datos médicos y permite corregir una vinculación hecha por error)
 
 ***
+**[COMPLETADA] 43. Como paciente, quiero que mis alarmas y mis datos estén guardados en un servidor, para no perderlos si cambio de móvil o de ordenador.**
+
+Descripción: Esta historia de usuario aborda la necesidad de migrar el almacenamiento de información a una base de datos universal en la nube (PostgreSQL). Su objetivo es asegurar la persistencia y disponibilidad de la información independientemente del dispositivo. Es testable verificando la sincronización de la sesión entre distintos equipos al iniciar sesión.
+
+Criterios de aceptación:
+- El paciente debe acceder con su cuenta a la aplicación web o móvil.
+- Al crear, editar o eliminar una alarma de medicación, el cambio se procesa en la base de datos del servidor.
+- Los datos y alarmas guardados son accesibles y se muestran de forma idéntica al iniciar sesión en cualquier otro terminal diferente.
+
+Tamaño: GRANDE (Requiere configurar la base de datos PostgreSQL, desplegar el servidor Flask en la nube mediante HTTPS y ajustar las migraciones con Alembic)
+
+Prioridad: ALTA (Es la base estructural para que el sistema funcione en internet de forma global y no dependa del ordenador de cada persona)
+
+***
+
+**[COMPLETADA] 44. Como supervisor, quiero vincularme con mi familiar desde mi propio móvil, para no depender de estar delante del mismo ordenador.**
+
+Descripción: Esta historia de usuario facilita la conexión entre las cuentas del paciente y del supervisor utilizando la cámara del dispositivo móvil para escanear un código QR. Permite la vinculación remota sin requerir que ambos compartan la misma red local. Es testable emparejando dos dispositivos distintos geográficamente separados.
+
+Criterios de aceptación:
+- El paciente debe mostrar su código QR o tener sus credenciales disponibles en pantalla.
+- Al escanear el código QR con la cámara del móvil o ingresar el código manualmente, se envía la petición de emparejamiento al sistema.
+- Ambas cuentas quedan vinculadas de forma permanente en el servidor central.
+
+Tamaño: MEDIANO (Implica integrar los permisos de cámara en el móvil y gestionar la lógica de emparejamiento en el backend)
+
+Prioridad: ALTA (Aporta mucha flexibilidad a los usuarios y elimina el problema del sprint anterior de tener que usar la misma red wifi local)
+
+***
+
+**[COMPLETADA] 45. Como paciente, quiero abrir la aplicación desde un icono en mi móvil, para usarla sin buscarla en el navegador.**
+
+Descripción: Esta historia de usuario dota a la aplicación web de capacidades instalables, creando una app Android con Capacitor y una PWA de respaldo. Busca mejorar la accesibilidad para el paciente, permitiendo un acceso directo desde la pantalla de inicio y manteniendo la sesión activa. Es testable realizando la instalación en un dispositivo móvil Android.
+
+Criterios de aceptación:
+- El usuario debe acceder al sistema desde su teléfono móvil.
+- Al instalar el APK nativo o guardar la PWA desde el navegador, se genera un acceso directo.
+- El icono creado en la pantalla de inicio abre la aplicación a pantalla completa, embebiendo la web desplegada y manteniendo la sesión abierta mediante cookies persistentes (30 días).
+
+Tamaño: MEDIANO (Requiere configurar Capacitor, compilar el APK para Android e implementar un Service Worker para la PWA)
+
+Prioridad: ALTA (Mejora radicalmente la accesibilidad y la experiencia de usuario haciéndola sentir como una aplicación móvil real)
+
+***
+
+**[COMPLETADA] 46. Como paciente, quiero que mis alarmas de medicación suenen con la pantalla bloqueada, para no olvidar ninguna toma.**
+
+Descripción: Esta historia de usuario soluciona una de las dependencias técnicas más críticas: asegurar que los avisos de medicación funcionen en segundo plano utilizando notificaciones locales del sistema operativo. Es testable programando una alarma y apagando la pantalla del dispositivo.
+
+Criterios de aceptación:
+- La aplicación debe tener programada la hora exacta para la toma de una medicación.
+- Al llegar la hora, aunque el teléfono del paciente tenga la pantalla bloqueada o la app cerrada, el aviso se dispara en segundo plano.
+- El sistema operativo lanza una notificación local nativa que emite sonido y vibra de forma ininterrumpida.
+
+Tamaño: GRANDE (Lidiar con los permisos de Android y las restricciones de batería para lanzar alarmas exactas requiere bastante desarrollo específico en Capacitor)
+
+Prioridad: MUY ALTA (Supera el mayor riesgo de diseño previo; sin esto, los avisos dependen de tener el navegador abierto, lo que hace inútil la alarma)
+
+***
+
+**[COMPLETADA] 47. Como supervisor, quiero recibir una notificación cuando mi familiar pulse SOS, aunque tenga la app cerrada, para poder actuar de inmediato.**
+
+Descripción: Esta historia de usuario implementa el sistema de notificaciones Push vía Firebase (FCM) para alertas críticas de emergencia. Garantiza que el supervisor reciba el aviso de forma inmediata independientemente del estado de su teléfono. Es testable enviando una señal de SOS y verificando la recepción en el móvil bloqueado del supervisor.
+
+Criterios de aceptación:
+- El paciente debe pulsar el botón de emergencia SOS en su aplicación.
+- El sistema envía la alerta al servidor, el cual la procesa y reenvía vía Firebase.
+- El dispositivo móvil del supervisor recibe una notificación Push inmediata (menos de 10 segundos), independientemente de si la app está cerrada o en segundo plano.
+
+Tamaño: GRANDE (Involucra la configuración de Firebase Cloud Messaging, la gestión de tokens en el backend y pruebas exhaustivas en dispositivos físicos)
+
+Prioridad: MUY ALTA (Las alertas de emergencia son críticas; un retraso o fallo aquí al tener la app cerrada invalida el propósito de seguridad)
+
+***
+
+**[COMPLETADA] 48. Como supervisor, quiero que me avisen si una toma lleva 15 minutos sin confirmar, para poder llamar a mi familiar.**
+
+Descripción: Esta historia de usuario establece un sistema de monitorización pasiva que evalúa continuamente el cumplimiento de las tomas mediante un cronjob interno. Sirve para alertar al supervisor ante posibles olvidos o problemas. Es testable dejando pasar el tiempo límite de una alarma programada.
+
+Criterios de aceptación:
+- El paciente debe tener una alarma de medicación programada cuya hora ya ha pasado.
+- El sistema evalúa internamente (endpoint /interno/tick cada minuto) que han transcurrido más de 15 minutos sin confirmación de la toma.
+- Se envía automáticamente una alerta Push al dispositivo del supervisor informando del olvido.
+
+Tamaño: MEDIANO (Implica crear el cronjob de evaluación de tiempos en el backend y conectarlo al sistema de notificaciones Push)
+
+Prioridad: MEDIA (Añade una capa de seguridad pasiva muy útil, pero no es tan inminente como la pulsación directa del botón SOS)
+
+***
+
+**[COMPLETADA] 49. Como usuario, quiero elegir qué notificaciones recibo (menos las de SOS), para no sentirme saturado.**
+
+Descripción: Esta historia de usuario añade un panel de preferencias para gestionar el volumen de avisos. Asegura una experiencia de usuario menos intrusiva, blindando siempre las alertas críticas para que no puedan apagarse por error. Es testable modificando las opciones en la configuración de la cuenta.
+
+Criterios de aceptación:
+- El usuario debe acceder al apartado de configuración de su perfil en la aplicación.
+- Al desactivar ciertas notificaciones opcionales mediante los controles, las preferencias se guardan en el servidor.
+- El sistema deja de enviar las notificaciones desactivadas, garantizando siempre que las notificaciones de SOS permanezcan activas y no se puedan apagar.
+
+Tamaño: PEQUEÑO (Solo requiere añadir los controles en el frontend y un filtro en el backend antes de enviar el aviso)
+
+Prioridad: BAJA (Mejora la calidad de vida del usuario y evita molestias, pero la app funciona correctamente sin esta configuración inicial)
+
+***
+
+**[COMPLETADA] 50. Como paciente, quiero pulsar «Estoy bien» una vez al día, para que mi familiar sepa que todo va bien sin tener que llamarme.**
+
+Descripción: Esta historia de usuario introduce una mecánica de "Check-in" diario preventivo en el panel del paciente. Permite al paciente transmitir tranquilidad de forma rápida y sencilla, registrando un historial de actividad. Es testable pulsando la acción en el panel principal y visualizando el cambio en la cuenta del supervisor.
+
+Criterios de aceptación:
+- El paciente debe entrar al panel principal de su aplicación.
+- Al pulsar el botón específico de la tarjeta «Estoy bien» o Check-in, la acción se envía al servidor.
+- Se registra el evento en un historial visual (últimos 14 días) y el estado se actualiza instantáneamente para el supervisor sin necesidad de recargar la página.
+
+Tamaño: MEDIANO (Requiere crear la interfaz de la tarjeta para el paciente, el modelo en la base de datos y el visor del historial para el supervisor)
+
+Prioridad: ALTA (Es una funcionalidad proactiva muy valiosa que aporta tranquilidad extra y previene emergencias silenciosas)
+
+***
+
+**[COMPLETADA] 51. Como supervisor, quiero que me avisen si mi familiar no hace su check-in antes de su hora límite, para comprobar que está bien.**
+
+Descripción: Esta historia de usuario complementa la función del Check-in diario actuando como un sistema de monitorización pasiva. Avisa proactivamente al supervisor si se supera un horario determinado sin noticias del paciente. Es testable configurando una hora límite cercana y esperando a que el sistema la evalúe.
+
+Criterios de aceptación:
+- El paciente debe tener configurada una hora límite diaria para hacer el Check-in.
+- El cronjob del servidor detecta que se ha superado dicha hora y comprueba que no existe registro del evento «Estoy bien».
+- El sistema envía automáticamente una notificación alertando al supervisor de la omisión para que pueda comprobar que su familiar está bien.
+
+Tamaño: MEDIANO (Implica añadir la evaluación del Check-in en el endpoint del cronjob y disparar las alertas Push si se supera la hora)
+
+Prioridad: ALTA (Cierra el ciclo del Check-in, dándole verdadero valor al avisar de forma automática si el paciente queda incapacitado para avisar)
+
+***
