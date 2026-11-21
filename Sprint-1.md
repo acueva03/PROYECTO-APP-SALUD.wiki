@@ -69,7 +69,7 @@ Se han completado las cuatro historias de usuario del bloque:
 
 ### F. Incremento del sprint
 
-Primer incremento funcional del producto: una aplicación web en la que el paciente pulsa SOS y recibe confirmación, y el supervisor ve la alerta en su panel en pocos segundos y puede marcarla como atendida. El incremento está respaldado por una base de datos inicial.
+Primer incremento funcional del producto: una aplicación web en la que el paciente pulsa SOS y recibe confirmación, y el supervisor ve la alerta en su panel en pocos segundos y puede marcarla como atendida. El incremento está respaldado por una base de datos inicial y es utilizable y demostrable al cliente.
 
 ## 3. Retrospectiva
 
