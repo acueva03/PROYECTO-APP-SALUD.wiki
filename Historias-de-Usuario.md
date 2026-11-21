@@ -56,7 +56,7 @@ Descripción: Esta historia de usuario contempla la gestión y resolución de em
 
 Criterios de aceptación:
 * El supervisor debe ver una opción de «Marcar como atendida» en cada alerta activa y, al pulsarla, el estado de la alerta pasa inmediatamente a «Atendida» (en pantalla y en la base de datos).
-* La alerta conserva la fecha y hora en que se emitió (la fecha y hora de atención y el supervisor que la atendió se registran en la historia 37).
+* La alerta conserva la fecha y hora en que se emitió (la fecha y hora de atención y el supervisor que la atendió se registran en la historia 35).
 * Solo un supervisor vinculado al paciente puede atender la alerta (ver historia 25).
 
 Tamaño: PEQUEÑO (Solo requiere modificar el estado de la alerta en el sistema)
@@ -73,7 +73,7 @@ Descripción: Esta historia aborda el almacenamiento persistente del perfil y pr
 
 Criterios de aceptación:
 * Si se cierra la aplicación o se reinicia el servidor, no se deben perder los datos.
-* Se debe poder modificar la información personal por si hubiera algún cambio (ver historia 15).
+* Se debe poder modificar la información personal por si hubiera algún cambio (ver historia 20).
 
 Tamaño: MEDIANO (La parte compleja es la creación de una base de datos que no cambie aunque la aplicación se cierre)
 
@@ -124,7 +124,7 @@ Prioridad: MEDIA (Aporta cierta organización para revisar los avisos pendientes
 
 ***
 
-**[COMPLETADA] 18. Como usuario, quiero que mis datos de salud, alarmas y configuración estén respaldados periódicamente para no perder mi historial médico ni mis rutinas en caso de un fallo crítico del sistema.**
+**[COMPLETADA] 9. Como usuario, quiero que mis datos de salud, alarmas y configuración estén respaldados periódicamente para no perder mi historial médico ni mis rutinas en caso de un fallo crítico del sistema.**
 
 Descripción: Esta historia nace para mitigar el Riesgo 3.9 (Pérdida de datos) enfocándose en la resiliencia del servicio para el usuario. Cumple el criterio INVEST ya que aporta un gran valor de seguridad y confianza, es totalmente independiente de la interfaz, es estimable y su funcionalidad es verificable restaurando los datos.
 
@@ -139,7 +139,7 @@ Prioridad: ALTA (Crucial para garantizar que los pacientes no pierdan sus rutina
 
 ***
 
-**[COMPLETADA] 19. Como usuario dependiente, quiero recibir una advertencia visual si el reloj de mi dispositivo está desajustado respecto a la hora real, para evitar que mis alarmas suenen a horas incorrectas.**
+**[COMPLETADA] 10. Como usuario dependiente, quiero recibir una advertencia visual si el reloj de mi dispositivo está desajustado respecto a la hora real, para evitar que mis alarmas suenen a horas incorrectas.**
 
 Descripción: Funcionalidad orientada a resolver el Riesgo 3.13 protegiendo la rutina médica del paciente. Cumple INVEST al ser una historia valiosa, pequeña, independiente y fácilmente testeable forzando una hora incorrecta en el cliente.
 
@@ -156,7 +156,7 @@ Prioridad: ALTA (Garantiza la fiabilidad absoluta del motor de tiempo, evitando 
 
 ## Bloque C: Métricas de Salud y Enlaces Familiares
 
-**[COMPLETADA] 9. Como usuario, quiero registrar mi peso para generar estadísticas básicas sobre mi evolución.**
+**[COMPLETADA] 11. Como usuario, quiero registrar mi peso para generar estadísticas básicas sobre mi evolución.**
 
 Descripción: Esta historia de usuario permite al usuario realizar un seguimiento de su estado de salud y observar su evolución a lo largo del tiempo. Tiene un alcance definido al centrarse en una métrica concreta, el peso, y aporta un valor directo al usuario. Además, puede desarrollarse y probarse de forma independiente, comprobando que los datos se guardan correctamente y que las estadísticas se generan a partir de ellos.
 
@@ -170,7 +170,7 @@ Prioridad: MEDIA (Es una funcionalidad que aporta valor al permitir al usuario c
 
 ***
 
-**[COMPLETADA] 10. Como usuario, quiero configurar alarmas que se repitan solas (como recordar beber agua cada 2 horas) para recibir avisos periódicos.**
+**[COMPLETADA] 12. Como usuario, quiero configurar alarmas que se repitan solas (como recordar beber agua cada 2 horas) para recibir avisos periódicos.**
 
 Descripción: Esta historia de usuario tiene como objetivo facilitar que el usuario mantenga sus rutinas sin tener que crear constantemente nuevas alarmas. Se trata de una funcionalidad independiente que aporta un valor claro y cuyo funcionamiento puede delimitarse mediante la configuración de un intervalo de repetición. Además, permite cierta flexibilidad, ya que el usuario puede elegir la frecuencia de los avisos, y su correcto funcionamiento puede comprobarse fácilmente verificando que los avisos se generan en los momentos establecidos.
 
@@ -186,7 +186,7 @@ Prioridad: ALTA (Esta funcionalidad permite establecer rutinas y mantener hábit
 
 ***
 
-**[COMPLETADA] 11. Como usuario supervisor, quiero vincular mi cuenta a la de un familiar dependiente para establecer un seguimiento constante de sus rutinas.**
+**[COMPLETADA] 13. Como usuario supervisor, quiero vincular mi cuenta a la de un familiar dependiente para establecer un seguimiento constante de sus rutinas.**
 
 Descripción: Esta historia de usuario permite establecer una conexión entre el supervisor y su familiar dependiente, algo fundamental para el funcionamiento de las características de seguimiento de la aplicación. Tiene un objetivo concreto y aporta valor a ambos usuarios, respetando la privacidad del dependiente, ya que solo se vincula quien recibe el código que genera el propio dependiente. Además, puede dividirse en tareas sencillas, como generar el código, validarlo y guardar la vinculación, por lo que su desarrollo y comprobación son asumibles.
 
@@ -201,7 +201,7 @@ Prioridad: ALTA (Es una funcionalidad fundamental para el propósito de la aplic
 
 ***
 
-**[COMPLETADA] 12. Como usuario dependiente, quiero poder confirmar la toma de mi medicación tras una alarma para que quede registrada.**
+**[COMPLETADA] 14. Como usuario dependiente, quiero poder confirmar la toma de mi medicación tras una alarma para que quede registrada.**
 
 Descripción: Esta historia de usuario responde a una necesidad concreta del usuario dependiente y tiene un objetivo claramente delimitado: registrar si una toma de medicación se ha realizado. Su implementación aporta un valor importante tanto al paciente como al supervisor, ya que permite disponer de información fiable sobre el cumplimiento del tratamiento. Además, puede desarrollarse y probarse de manera independiente una vez esté disponible el sistema de alarmas.
 
@@ -217,7 +217,7 @@ Prioridad: MUY ALTA (Es una funcionalidad fundamental para controlar el cumplimi
 
 ***
 
-**[COMPLETADA] 13. Como usuario supervisor, quiero visualizar un historial y una gráfica de adherencia de los últimos 14 días para comprobar si se está cumpliendo correctamente con la medicación.**
+**[COMPLETADA] 15. Como usuario supervisor, quiero visualizar un historial y una gráfica de adherencia de los últimos 14 días para comprobar si se está cumpliendo correctamente con la medicación.**
 
 Descripción: Esta historia de usuario busca facilitar al supervisor el seguimiento del tratamiento médico de su familiar mediante información clara y organizada. Su alcance está definido al limitar la consulta a los últimos 14 días, lo que permite estimar el trabajo necesario y dividirlo en tareas concretas.
 
@@ -233,9 +233,9 @@ Prioridad: ALTA (Esta funcionalidad permite al supervisor realizar un seguimient
 
 ***
 
-**[COMPLETADA] 20. Como usuario dependiente, quiero poder generar un código seguro o mostrar un código QR de un solo uso para que mi supervisor se vincule a mí, garantizando que nadie más acceda a mis datos.**
+**[COMPLETADA] 16. Como usuario dependiente, quiero poder generar un código seguro o mostrar un código QR de un solo uso para que mi supervisor se vincule a mí, garantizando que nadie más acceda a mis datos.**
 
-Descripción: Expande la historia original de vinculación detallando los requisitos de privacidad (Riesgo 3.15). Cumple INVEST porque su valor reside en blindar la información del usuario, es independiente y testeable forzando ataques de adivinación.
+Descripción: Expande la historia original de vinculación (historia 13) detallando los requisitos de privacidad (Riesgo 3.15). Cumple INVEST porque su valor reside en blindar la información del usuario, es independiente y testeable forzando ataques de adivinación.
 
 Criterios de aceptación:
 * El código generado debe tener 8 caracteres y omitir letras ambiguas (O/0, I/1) para facilitar su lectura.
@@ -248,7 +248,7 @@ Prioridad: MUY ALTA (Protege la privacidad médica, un requisito legal y funcion
 
 ***
 
-**[COMPLETADA] 21. Como usuario, quiero que mi supervisor solo pueda consultar mis gráficas y datos de salud en modo lectura, sin capacidad para modificarlos, para evitar que mi historial se altere por accidente.**
+**[COMPLETADA] 17. Como usuario, quiero que mi supervisor solo pueda consultar mis gráficas y datos de salud en modo lectura, sin capacidad para modificarlos, para evitar que mi historial se altere por accidente.**
 
 Descripción: Refuerza la privacidad médica definiendo un límite de permisos claro para el rol del supervisor. Cumple INVEST al ser un incremento concreto, testeable a nivel de backend y muy valioso para la integridad de los datos.
 
@@ -264,12 +264,12 @@ Prioridad: ALTA (Previene la corrupción de datos médicos por interacciones no 
 
 ***
 
-**[COMPLETADA] 22. Como usuario supervisor, quiero vincular y gestionar a varios familiares dependientes a la vez, organizándolos por pestañas en mi panel para supervisarlos simultáneamente de forma cómoda.**
+**[COMPLETADA] 18. Como usuario supervisor, quiero vincular y gestionar a varios familiares dependientes a la vez, organizándolos por pestañas en mi panel para supervisarlos simultáneamente de forma cómoda.**
 
 Descripción: Contempla la gestión multipaciente por parte del supervisor, permitiéndole enlazar y administrar a varios familiares dependientes desde un panel unificado.
 
 Criterios de aceptación:
-* Un supervisor puede vincular a más de un familiar dependiente.
+* Un supervisor puede vincular a más de un familiar dependiente (cada uno con su propio código, ver historia 16).
 * El panel debe mostrar pestañas o elementos de navegación separados por cada paciente vinculado.
 * Si cualquier paciente emite un SOS, el panel debe hacer sonar la alarma y mostrar un aviso global ineludible.
 
@@ -281,7 +281,7 @@ Prioridad: MEDIA (La multigestión amplía la utilidad a quien cuida de varias p
 
 ## Bloque D: Interfaz Visual Básica, Perfiles y Alertas
 
-**[COMPLETADA] 14. Como usuario, quiero visualizar una pantalla de inicio clara para entender rápidamente el diseño general y cómo usar la aplicación.**
+**[COMPLETADA] 19. Como usuario, quiero visualizar una pantalla de inicio clara para entender rápidamente el diseño general y cómo usar la aplicación.**
 
 Descripción: Busca facilitar la navegación por la aplicación mediante una interfaz sencilla e intuitiva. Tiene un alcance concreto y aporta un valor inmediato al usuario.
 
@@ -296,7 +296,7 @@ Prioridad: MEDIA (Importante para la experiencia del usuario, pero no imprescind
 
 ***
 
-**[COMPLETADA] 15. Como usuario, quiero registrar mi perfil con datos básicos (nombre, edad, peso y tipo de cuenta) para disponer de un registro propio en el sistema.**
+**[COMPLETADA] 20. Como usuario, quiero registrar mi perfil con datos básicos (nombre, edad, peso y tipo de cuenta) para disponer de un registro propio en el sistema.**
 
 Descripción: Permite que cada persona disponga de un perfil propio dentro de la aplicación, facilitando la personalización. 
 
@@ -311,7 +311,7 @@ Prioridad: MUY ALTA (Esencial para identificar al usuario y personalizar la app)
 
 ***
 
-**[COMPLETADA] 16. Como usuario, quiero crear una alarma sencilla especificando la hora y una descripción para definir mis primeros recordatorios diarios.**
+**[COMPLETADA] 21. Como usuario, quiero crear una alarma sencilla especificando la hora y una descripción para definir mis primeros recordatorios diarios.**
 
 Descripción: Cubre una necesidad básica y constituye una funcionalidad independiente con un alcance muy concreto.
 
@@ -326,7 +326,7 @@ Prioridad: MUY ALTA (Función principal para organizar actividades y base para f
 
 ***
 
-**[COMPLETADA] 17. Como usuario, quiero iniciar sesión de forma segura utilizando una contraseña para asegurar que mi perfil y mis datos médicos son privados y no se cruzan con los de otros pacientes.**
+**[COMPLETADA] 22. Como usuario, quiero iniciar sesión de forma segura utilizando una contraseña para asegurar que mi perfil y mis datos médicos son privados y no se cruzan con los de otros pacientes.**
 
 Descripción: Responde a una necesidad imprescindible para garantizar la privacidad y proteger los datos personales.
 
@@ -466,7 +466,7 @@ Descripción: Reúne en una sola pantalla la información de salud básica.
 Criterios de aceptación:
 * Mostrar datos o guion si están vacíos.
 * IMC calculado correctamente.
-* Solo visible para el propio paciente.
+* Solo visible para el propio paciente (supervisor accede a través de la historia 17).
 
 Tamaño: PEQUEÑO (Lectura y cálculo de IMC).
 
@@ -490,7 +490,7 @@ Prioridad: MEDIA (Complementa gráfica de adherencia).
 
 ## Bloque F y G Unificados: Funciones Avanzadas, Integración Móvil y Servidor
 
-*Nota: Se han unificado las historias de usuario redundantes o evolucionadas entre los sprints para mantener la coherencia del Backlog y evitar la duplicidad, fusionando los requerimientos de infraestructura y notificaciones con las necesidades de los usuarios.*
+*Nota: Se han unificado las historias de usuario redundantes o evolucionadas entre los sprints para mantener la coherencia del Backlog, renumerando los elementos del 33 al 47.*
 
 ***
 
@@ -510,7 +510,7 @@ Prioridad: MEDIA (Evita falsas alarmas).
 
 ***
 
-**[PENDIENTE] 35. Como usuario dependiente, quiero registrar cada día mis horas de sueño y mi estado de ánimo, y recibir un recordatorio diario, para conocer mi evolución.**
+**[PENDIENTE] 34. Como usuario dependiente, quiero registrar cada día mis horas de sueño y mi estado de ánimo, y recibir un recordatorio diario, para conocer mi evolución.**
 
 Descripción: Es valiosa, estimable y testable. Amplía la monitorización del paciente.
 
@@ -526,7 +526,7 @@ Prioridad: MEDIA (Aporta valor, no imprescindible).
 
 ***
 
-**[PENDIENTE] 37. Como usuario supervisor, quiero ver quién y cuándo ha atendido cada alerta SOS, para coordinarme con otros supervisores y tener un historial.**
+**[PENDIENTE] 35. Como usuario supervisor, quiero ver quién y cuándo ha atendido cada alerta SOS, para coordinarme con otros supervisores y tener un historial.**
 
 Descripción: Valiosa para múltiples supervisores, pequeña y testable.
 
@@ -541,7 +541,7 @@ Prioridad: MEDIA (Mejora coordinación).
 
 ***
 
-**[COMPLETADA] 38-43 (Unificada). Como usuario/paciente, quiero que mis alarmas, alertas y datos estén guardados en una base de datos en un servidor en la nube siempre disponible, para no perderlos si cambio de dispositivo y asegurar que mis avisos lleguen siempre.**
+**[COMPLETADA] 36. Como usuario/paciente, quiero que mis alarmas, alertas y datos estén guardados en una base de datos en un servidor en la nube siempre disponible, para no perderlos si cambio de dispositivo y asegurar que mis avisos lleguen siempre.**
 
 Descripción: Esta historia unifica la necesidad de migrar el almacenamiento local a una base de datos universal en la nube (PostgreSQL) y desplegar el servidor para que esté accesible de forma ininterrumpida. Su objetivo es asegurar la persistencia y disponibilidad global de la información. Cumple INVEST: es valiosa para la fiabilidad, estimable y testeable verificando la sincronización de sesión.
 
@@ -556,7 +556,7 @@ Prioridad: MUY ALTA (Es la base estructural imprescindible para notificaciones m
 
 ***
 
-**[COMPLETADA] 39-45 (Unificada). Como usuario/paciente, quiero instalar la aplicación en mi móvil y abrirla desde un icono a pantalla completa como una app más, para tenerla siempre a mano y usarla sin depender del navegador.**
+**[COMPLETADA] 37. Como usuario/paciente, quiero instalar la aplicación en mi móvil y abrirla desde un icono a pantalla completa como una app más, para tenerla siempre a mano y usarla sin depender del navegador.**
 
 Descripción: Esta historia dota a la aplicación web de capacidades instalables (creando app nativa con Capacitor/APK y PWA). Mejora radicalmente la accesibilidad y UX. Es estimable y testable realizando la instalación en un dispositivo móvil.
 
@@ -571,7 +571,7 @@ Prioridad: MUY ALTA (Experiencia de usuario móvil indispensable y base para not
 
 ***
 
-**[COMPLETADA] 34-46 (Unificada). Como paciente, quiero que mis alarmas de medicación suenen y vibren aunque tenga la pantalla bloqueada o la aplicación cerrada, para no olvidar nunca una toma.**
+**[COMPLETADA] 38. Como paciente, quiero que mis alarmas de medicación suenen y vibren aunque tenga la pantalla bloqueada o la aplicación cerrada, para no olvidar nunca una toma.**
 
 Descripción: Soluciona el riesgo crítico de depender de tener la web abierta, utilizando notificaciones locales del sistema operativo para disparar avisos en segundo plano. Es valiosa, estimable y depende de la app móvil.
 
@@ -586,7 +586,7 @@ Prioridad: MUY ALTA (Supera el mayor riesgo de diseño: sin esto los avisos no s
 
 ***
 
-**[COMPLETADA] 36-47 (Unificada). Como supervisor, quiero recibir una notificación Push inmediata en mi móvil cuando mi familiar pulse SOS, aunque yo tenga la app cerrada, para poder actuar de urgencia.**
+**[COMPLETADA] 39. Como supervisor, quiero recibir una notificación Push inmediata en mi móvil cuando mi familiar pulse SOS, aunque yo tenga la app cerrada, para poder actuar de urgencia.**
 
 Descripción: Implementa el sistema de notificaciones Push (Firebase/FCM) para alertas críticas. Garantiza que el aviso llegue en segundo plano y no dependa de estar mirando el panel activo. Valiosísima para la seguridad y testable.
 
@@ -606,7 +606,7 @@ Prioridad: MUY ALTA (Resuelve la mayor debilidad del sistema original para emerg
 Descripción: Da identidad visual a la aplicación. Independiente, pequeña, estimable y testable.
 
 Criterios de aceptación:
-* Nombre y logo aparecen en inicio de sesión, pantalla de inicio e icono de app (historia 39-45).
+* Nombre y logo aparecen en inicio de sesión, pantalla de inicio e icono de app (historia 37).
 * Respetan contrastes (historia 23).
 
 Tamaño: PEQUEÑO (Elegir y colocar recursos visuales).
@@ -620,8 +620,8 @@ Prioridad: BAJA (Mejora imagen, no funcionalidad).
 Descripción: Separa la consulta de la edición de datos. Aporta claridad y evita cambios accidentales.
 
 Criterios de aceptación:
-* Botón «Modificar datos» en pantalla principal abre pantalla específica.
-* Se pueden modificar altura, sangre, alergias y peso.
+* Botón «Modificar datos» en pantalla principal abre pantalla específica (historia 31).
+* Se pueden modificar altura, sangre, alergias y peso (ver historia 11).
 * Al guardar, pantalla principal muestra datos actualizados.
 * Supervisor no accede a esta pantalla.
 
@@ -637,7 +637,8 @@ Descripción: Completa el control de la privacidad. Independiente, aporta contro
 
 Criterios de aceptación:
 * Consulta de lista de supervisores vinculados y opción de desvincular tras confirmación.
-* Supervisor desvinculado deja de ver datos, recibir alertas y pierde la pestaña en su panel.
+* Supervisor desvinculado deja de ver datos (historias 15, 17 y 30), recibir alertas (historias 2 y 39) y pierde la pestaña en su panel (historia 18).
+* Para volver a vincularse, necesita un código nuevo (historia 16).
 
 Tamaño: PEQUEÑO (Eliminar relación y verificar permisos).
 
@@ -645,7 +646,7 @@ Prioridad: ALTA (Derecho básico de privacidad).
 
 ***
 
-**[COMPLETADA] 44. Como supervisor, quiero vincularme con mi familiar desde mi propio móvil, para no depender de estar delante del mismo ordenador.**
+**[COMPLETADA] 43. Como supervisor, quiero vincularme con mi familiar desde mi propio móvil, para no depender de estar delante del mismo ordenador.**
 
 Descripción: Facilita la conexión usando la cámara para escanear código QR, permitiendo vinculación remota.
 
@@ -660,7 +661,7 @@ Prioridad: ALTA (Flexibilidad para usuarios).
 
 ***
 
-**[COMPLETADA] 48. Como supervisor, quiero que me avisen si una toma lleva 15 minutos sin confirmar, para poder llamar a mi familiar.**
+**[COMPLETADA] 44. Como supervisor, quiero que me avisen si una toma lleva 15 minutos sin confirmar, para poder llamar a mi familiar.**
 
 Descripción: Monitorización pasiva evaluando el cumplimiento de tomas mediante un cronjob. Alerta ante posibles olvidos.
 
@@ -675,7 +676,7 @@ Prioridad: MEDIA (Capa de seguridad pasiva útil).
 
 ***
 
-**[COMPLETADA] 49. Como usuario, quiero elegir qué notificaciones recibo (menos las de SOS), para no sentirme saturado.**
+**[COMPLETADA] 45. Como usuario, quiero elegir qué notificaciones recibo (menos las de SOS), para no sentirme saturado.**
 
 Descripción: Panel de preferencias para gestionar avisos, blindando las alertas críticas.
 
@@ -690,7 +691,7 @@ Prioridad: BAJA (Mejora UX sin afectar función base).
 
 ***
 
-**[COMPLETADA] 50. Como paciente, quiero pulsar «Estoy bien» una vez al día, para que mi familiar sepa que todo va bien sin tener que llamarme.**
+**[COMPLETADA] 46. Como paciente, quiero pulsar «Estoy bien» una vez al día, para que mi familiar sepa que todo va bien sin tener que llamarme.**
 
 Descripción: Mecánica de "Check-in" diario preventivo. Aporta tranquilidad y registro de actividad.
 
@@ -705,7 +706,7 @@ Prioridad: ALTA (Funcionalidad proactiva que previene emergencias silenciosas).
 
 ***
 
-**[COMPLETADA] 51. Como supervisor, quiero que me avisen si mi familiar no hace su check-in antes de su hora límite, para comprobar que está bien.**
+**[COMPLETADA] 47. Como supervisor, quiero que me avisen si mi familiar no hace su check-in antes de su hora límite, para comprobar que está bien.**
 
 Descripción: Monitorización pasiva del Check-in diario. Avisa si se supera horario sin noticias.
 
