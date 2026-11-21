@@ -1,8 +1,46 @@
-## 1. Objetivos del Sprint 3
+## 1. Sprint Planning
 
-**Propósito principal:** Convertir la aplicación en un producto utilizable por usuarios reales: que cualquier persona pueda crear su cuenta de forma segura, que el supervisor pueda vincularse con sus pacientes desde la propia aplicación y supervisar a varios a la vez, y que la pantalla del paciente sea accesible para personas mayores. Además, se busca cerrar los riesgos pendientes del Plan RSGR, ampliar las funcionalidades de salud y reforzar la calidad del código mediante pruebas aisladas de la base de datos real e infraestructura de calidad.
+**Objetivos del sprint (Sprint Goal):**
+Propósito principal: Convertir la aplicación en un producto utilizable por usuarios reales: que cualquier persona pueda crear su cuenta de forma segura, que el supervisor pueda vincularse con sus pacientes desde la propia aplicación y supervisar a varios a la vez, y que la pantalla del paciente sea accesible para personas mayores. Además, se busca cerrar los riesgos pendientes del Plan RSGR, ampliar las funcionalidades de salud y reforzar la calidad del código mediante pruebas aisladas de la base de datos real e infraestructura de calidad.
 
 Las modificaciones se basan en los puntos a mejorar y en los objetivos para el siguiente sprint definidos en la Review del Sprint 2, y en el análisis del código realizado al inicio del Sprint 3.
+
+**Roles Scrum:** los definidos en el README del repositorio.
+
+**Entradas:** Product Backlog, Incremento del Sprint 2, puntos a mejorar y objetivos de su Review, acciones de su Retrospectiva y análisis del código hecho al inicio del sprint.
+
+**¿Qué se puede hacer en este sprint?** El equipo seleccionó estas historias:
+
+| ID | Historia | Tamaño | Prioridad |
+|---|---|---|---|
+| 11 | Vincular supervisor con familiar dependiente | Mediano | Alta |
+| 20 | Código seguro o QR de un solo uso | Mediano | Muy alta |
+| 42 | Desvincular a un supervisor | Pequeño | Alta |
+| 22 | Supervisor con varios pacientes por pestañas | Grande | Media |
+| 21 | Supervisor ve la salud en solo lectura | Mediano | Alta |
+| 13 | Historial y gráfica de adherencia (14 días) | Grande | Alta |
+| 23 | Accesibilidad: voz, alto contraste y tamaño de letra | Grande | Muy alta |
+| 19 | Aviso de reloj desajustado | Pequeño | Alta |
+| 28 | Días de repetición correctos de las alarmas | Mediano | Alta |
+| 41 | Editar la ficha médica en una pantalla específica | Pequeño | Media |
+
+Además: cierre de los riesgos del Plan RSGR (3.12 a 3.20) y aislamiento de las pruebas e infraestructura de calidad.
+
+**Capacidad y reparto:** el trabajo se organizó en cinco bloques de carga similar, con tareas de un máximo de 2 días (riesgo 3.6).
+
+| Bloque | Contenido | 
+|---|---|
+| 1 | Accesibilidad y riesgos de la pantalla del paciente (3.12, 3.14, 3.16, 3.18) |
+| 2 | Cuentas seguras, código/QR de vinculación y riesgos 3.15 y 3.17 |
+| 3 | Supervisor con varios pacientes (backend + interfaz) |
+| 4 | Gráficos del supervisor, funcionalidades nuevas y riesgo 3.13 |
+| 5 | Pruebas, infraestructura de calidad y revisión del documento de riesgos |
+
+**¿Cómo se hará el trabajo?** Primero el aislamiento de las pruebas de la base de datos real y el helper de permisos. Después, los bloques 1, 2 y 3 en paralelo y el bloque 4 cuando exista el helper. Al final, integración de pruebas, sesión con usuarios mayores y actualización de riesgos. Hubo una reunión corta inicial para acordar el esquema nuevo de la base de datos, y cada integrante escribe al menos 3 pruebas por funcionalidad que programa.
+
+**Mejoras de proceso incluidas (Retrospectiva del Sprint 2):** pruebas a la vez que cada funcionalidad, Wiki actualizada al cambiar el código y aviso en el Daily antes de tocar un archivo compartido.
+
+**Definición de "Terminado":** versión 3 de la [Definición de Terminado](Definicion-de-Terminado).
 
 ## 2. Trabajo realizado y logros del Sprint
 
@@ -64,6 +102,10 @@ Las modificaciones se basan en los puntos a mejorar y en los objetivos para el s
 * **Wiki actualizada.** Se ha actualizado el análisis de riesgos y el Plan RSGR con el nuevo estado de cada riesgo.
 * **Historias de usuario.** Se han añadido las historias de los nuevos objetivos del sprint con tareas de un tamaño máximo de 2 días, tal como establece el riesgo 3.6.
 
+### I. Incremento del sprint
+
+El incremento añade al producto del Sprint 2: registro de usuarios y vinculación supervisor-paciente por código/QR desde la aplicación, panel del supervisor con varios pacientes y gráficas de salud, pantalla del paciente accesible, edición de la ficha médica, cierre de los riesgos principales del Plan RSGR y una base de calidad con pruebas aisladas, integración continua y guía de pruebas manuales. Es utilizable y se puede demostrar al cliente.
+
 ## 3. Retrospectiva
 
 **Cómo hemos trabajado.** En este Sprint dividimos el trabajo en cinco bloques con responsables claros (accesibilidad, cuentas y vinculación, supervisor con varios pacientes, gráficos y funcionalidades nuevas, y pruebas y calidad). Cada persona escribió los tests de lo que programaba y el resto revisó los cambios. Al inicio acordamos el esquema nuevo de la base de datos en una reunión corta y se hizo primero la reorganización del código y el aislamiento de las pruebas, para que los demás pudieran trabajar en paralelo.
@@ -90,6 +132,14 @@ Las modificaciones se basan en los puntos a mejorar y en los objetivos para el s
 4. Trabajar de manera eficiente (tema a tratar en la planificación del siguiente sprint), para que nadie se quede bloqueado esperando a otra persona.
 
 ## 4. Review
+
+**Asistentes:** Equipo Scrum y cliente.
+
+**Demostración:** registro y vinculación por código/QR, supervisión de varios pacientes con alertas simultáneas, ajustes de accesibilidad y gráficas de salud en el panel del supervisor.
+
+**Historias terminadas:** 11, 13, 19, 20, 21, 22, 23, 28, 41 y 42.
+
+**Product Backlog revisado, pendientes para el Sprint Planning del Sprint 4:**
 
 **Qué ha ido bien**
 
