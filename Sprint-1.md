@@ -1,6 +1,31 @@
-## 1. Objetivos del Sprint 1
+## 1. Sprint Planning
 
-**Propósito principal:** Desarrollar la interfaz inicial de la aplicación y las funciones básicas del Bloque A (Sistema de Alertas): que el paciente pueda enviar una señal SOS y que su supervisor la vea y la gestione desde su panel. Además, construir la base de datos y el backend sobre los que se apoyarán los siguientes sprints.
+**Objetivos del sprint (Sprint Goal):**
+Propósito principal: Desarrollar la interfaz inicial de la aplicación y las funciones básicas del Bloque A (Sistema de Alertas): que el paciente pueda enviar una señal SOS y que su supervisor la vea y la gestione desde su panel. Además, construir la base de datos y el backend sobre los que se apoyarán los siguientes sprints.
+
+**Roles Scrum:** los definidos en el README del repositorio.
+
+**Entradas:** Product Backlog inicial, mejoras de la Retrospectiva del Sprint 0 y capacidad del equipo.
+
+**¿Qué se puede hacer en este sprint?** El equipo seleccionó estas historias del Product Backlog:
+
+| ID | Historia | Tamaño | Prioridad |
+|---|---|---|---|
+| 1 | Botón SOS del paciente | Mediano | Muy alta |
+| 2 | Panel interactivo del supervisor | Mediano | Muy alta |
+| 3 | Confirmación de envío del SOS | Pequeño | Alta |
+| 4 | Marcar alerta como atendida | Pequeño | Alta |
+| 24 | Alerta SOS única ante pulsaciones repetidas | Pequeño | Alta |
+| 5 | Persistencia de la información | Mediano | Muy alta |
+| 15 | Registro de perfil con datos básicos | Pequeño | Muy alta |
+
+Además, se preparó el servidor para historias de sprints posteriores: la API de alarmas (historia 16) y la de vinculación (historia 11).
+
+**¿Cómo se hará el trabajo?** Con interfaz (HTML/CSS), lógica del cliente (JavaScript) y servidor (Flask + SQLAlchemy) separados, para trabajar en paralelo. Las historias se asignaron en GitHub Projects (In Progress, In Review, Done).
+
+**Mejora de proceso incluida (Retrospectiva del Sprint 0):** todos avanzan en todas las partes y el resto revisa los cambios.
+
+**Definición de "Terminado":** versión 1 de la [Definición de Terminado](Definicion-de-Terminado).
 
 ## 2. Trabajo realizado y logros del Sprint
 
@@ -42,6 +67,10 @@ Se han completado las cuatro historias de usuario del bloque:
 - Se ha mantenido el repositorio en GitHub y el tablero de GitHub Projects, con las historias asignadas a este sprint y las columnas In Progress, In Review y Done.
 - Se han realizado las reuniones de Daily Scrum y la sesión de Sprint Planning.
 
+### F. Incremento del sprint
+
+Primer incremento funcional del producto: una aplicación web en la que el paciente pulsa SOS y recibe confirmación, y el supervisor ve la alerta en su panel en pocos segundos y puede marcarla como atendida. El incremento está respaldado por una base de datos inicial.
+
 ## 3. Retrospectiva
 
 En el Sprint 0, nos organizamos un poco dividiendo el trabajo entre los integrantes, asignando una tarea diferente a cada uno. No obstante, nos dimos cuenta de que esa organización no seguía el método SCRUM. Por lo tanto, en este Sprint hemos tenido una organización mucho más centralizada en la que cada uno ha ido avanzando en todos los aspectos.
@@ -50,7 +79,21 @@ Además, tratamos de hacer un daily scrum en el que hablamos de los avances que 
 
 En general, hemos visto un gran cambio en la organización que ha sido muy positivo.
 
+**Acciones de mejora para el Sprint 2** (pasan a su Sprint Backlog):
+1. Mantener el Daily Scrum para informar de avances, errores y nuevos riesgos.
+2. Seguir con la organización en la que todos avanzan en todas las partes y el resto revisa los cambios.
+3. Dedicar tiempo del sprint a corregir los puntos débiles detectados en la Review.
+
 ## 4. Review
+**Asistentes:** Equipo Scrum y cliente.
+
+**Demostración:** flujo completo de SOS (paciente → servidor → panel del supervisor → alerta atendida).
+
+**Historias terminadas:** 1, 2, 3, 4, 5, 15 y 24.
+
+**No terminadas, vuelven al Product Backlog:** 16 (interfaz de alarmas, solo se hizo el servidor), 11 (vinculación desde la app, solo se hizo la API) y 17 (inicio de sesión, que sustituye a los usuarios fijados en el código).
+
+**Product Backlog revisado:** el Product Owner prioriza estas historias para el Sprint Planning del Sprint 2.
 
 Hemos decidido dividir el review entre las cosas que hemos hecho correctamente y aquellas que habría que mejorar:
 
