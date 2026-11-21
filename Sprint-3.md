@@ -139,7 +139,7 @@ El incremento añade al producto del Sprint 2: registro de usuarios y vinculaci�
 
 **Historias terminadas:** 11, 13, 19, 20, 21, 22, 23, 28, 41 y 42.
 
-**Product Backlog revisado, pendientes para el Sprint Planning del Sprint 4:**
+**Product Backlog revisado, pendientes para el Sprint Planning del Sprint 4:** 34, 36, 38, 39, 33, 35, 37, 40
 
 **Qué ha ido bien**
 
