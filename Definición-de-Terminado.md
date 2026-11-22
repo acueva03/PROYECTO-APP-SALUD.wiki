@@ -1,5 +1,3 @@
-# Definición de "Terminado"
-
 Todo el equipo comparte esta definición. Un elemento del Product Backlog solo se considera terminado si la cumple. Se amplía en cada sprint a medida que el proyecto se va desarrollando.
 
 ## Versión 1 (Sprints 0 y 1)
