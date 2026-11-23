@@ -240,7 +240,9 @@ Prueba la función `comprobar_esquema()` (`backend/esquema.py`), que se ejecuta 
   - **Objetivo:** Verificar que detecta un esquema desactualizado, que es el caso en que alguien añade una columna a `models.py` y olvida añadirla a `actualizar_columnas()`.
   - **Justificación:** Se crea a propósito una tabla `users` incompleta (solo con `id` y `nombre`).
   - **Salida alternativa (fallo forzado):** La función lanza un `RuntimeError` cuyo mensaje indica la columna que falta (por ejemplo, `users.username`), en lugar de dejar que la aplicación falle más tarde con un error 500.
+
 ---
+
 ### 6. Archivo: `backend/test_sesion.py`
 
 Este archivo contiene las suites dedicadas exclusivamente a blindar el sistema de autenticación contra ataques de fuerza bruta (Riesgo 3.15) y a garantizar la persistencia prolongada de las sesiones para mejorar la accesibilidad y evitar cortes abruptos (Riesgo 3.17). Se apoya en una base de datos en memoria para simular múltiples intentos de acceso consecutivos.
@@ -281,6 +283,7 @@ Pruebas que aseguran que la sesión del usuario no expirará al cerrar el navega
 - **`test_login_crea_sesion_permanente` y `test_registro_tambien_crea_sesion_permanente`:**
   - **Objetivo:** Asegurar que los flujos de creación de sesión (tanto en registro como en inicio) emiten cookies persistentes y no de sesión temporal.
   - **Salida esperada (éxito):** Tras enviar el formulario de login o de registro (recibiendo un HTTP 302), la cookie de sesión generada incluye explícitamente el atributo de caducidad `Expires=`. Además, el objeto de sesión interno confirma que `session.permanent` es `True`.
+
 ---
 
 ### 7. Archivo: `backend/test_paciente_riesgos.py`
@@ -346,6 +349,7 @@ Pruebas del mecanismo de vigilancia proactiva para alertar al supervisor ante al
 - **`test_solo_la_ve_su_supervisor`:**
   - **Objetivo:** Garantizar la privacidad y aislamiento de las advertencias entre familias.
   - **Salida esperada (éxito):** Un supervisor vinculado ve el aviso y otro supervisor no vinculado recibe una lista vacía.
+
 ---
 
 ### 8. Archivo: `backend/test_reloj.py`
@@ -526,6 +530,40 @@ Este archivo comprueba que el supervisor puede **consultar** (nunca modificar) l
 - **`test_mi_salud_sigue_igual_tras_refactorizar`:**
   - **Objetivo:** Prueba de regresión: la refactorización de la lógica de salud no debe cambiar lo que ve el paciente en «Mis datos».
   - **Salida esperada (éxito):** `/api/mi-salud` sigue devolviendo la edad (78) y la alergia (`Penicilina`) de María.
+
+---
+
+### 12. Archivo: `backend/test_pwa.py`
+
+Este archivo contiene la suite `TestPWA`, dedicada a validar la infraestructura de la Progressive Web App (PWA) instalable (tarea 2.6): la validez del manifiesto web estándar, el ciclo de vida y cabeceras de red del Service Worker, la pantalla de contingencia sin conexión (*offline*) y la integración de los metadatos en las vistas HTML compartidas. Se apoya en `BaseTest` con la base de datos SQLite en memoria.
+
+#### 12.1: Manifiesto Web e Instalabilidad (Caja Negra e Integración)
+
+- **`test_manifest_accesible_y_campos_obligatorios`:**
+  - **Objetivo:** Verificar que el archivo `manifest.webmanifest` se sirve correctamente, es un JSON sintácticamente válido y contiene todas las claves requeridas para que los navegadores lo consideren una aplicación instalable.
+  - **Justificación:** Los navegadores (Chrome, Safari, Edge) exigen un conjunto estricto de campos para habilitar «Añadir a pantalla de inicio» e iniciar en modo independiente (*standalone*).
+  - **Salida esperada (éxito):** `GET /static/manifest.webmanifest` devuelve 200 OK y un JSON que contiene: `name` y `short_name` (`"App Salud"`), `start_url` (`"/"`), `display` (`"standalone"`), `theme_color` (`"#0F2C59"`), `background_color` (`"#F4F6F9"`) y una colección de iconos que incluye las resoluciones obligatorias `192x192` y `512x512`, así como una variante con propósito `maskable` (icono adaptativo para Android).
+
+#### 12.2: Servicio y Seguridad del Service Worker (Caja Negra e Integración)
+
+- **`test_service_worker_servido_desde_raiz_con_cabeceras`:**
+  - **Objetivo:** Comprobar que el *Service Worker* se expone directamente desde la raíz (`/sw.js`) con las cabeceras HTTP de ámbito y control de caché obligatorias, y que respeta las reglas de seguridad médica.
+  - **Justificación:** Por especificación W3C, un Service Worker solo puede controlar URLs de su mismo nivel jerárquico o inferiores; además, la respuesta no debe cachearse en el navegador para que las actualizaciones de la aplicación se apliquen de inmediato. Crucialmente, los datos de salud y las alertas SOS **nunca deben servirse desde la caché**.
+  - **Salida esperada (éxito):** `GET /sw.js` devuelve 200 OK con tipo MIME `application/javascript`, la cabecera `Service-Worker-Allowed: /` y la directiva `Cache-Control` con `no-cache`. El contenido del script incluye la declaración del versionado de caché (`CACHE_VERSION`), la exclusión expresa de rutas `/api/` y el enlace a `/offline`.
+
+#### 12.3: Respaldo y Modo Sin Conexión (Caja Negra)
+
+- **`test_pagina_offline_disponible`:**
+  - **Objetivo:** Verificar que la ruta de contingencia `GET /offline` está implementada, devuelve un estado HTTP 200 y ofrece una interfaz accesible con opciones de recuperación y emergencia.
+  - **Justificación:** Es la pantalla que el Service Worker precachea y sirve al usuario cuando falla una navegación por pérdida de cobertura o corte de red. En una aplicación de salud es crítico no dejar al usuario desamparado.
+  - **Salida esperada (éxito):** Devuelve 200 OK, el cuerpo HTML incluye el mensaje explicativo `"Sin conexión a internet"`, el control para `"Reintentar conexión"` y el enlace telefónico directo para emergencias médicas `tel:112`.
+
+#### 12.4: Integración en la Plantilla Base (Caja Negra e Integración)
+
+- **`test_base_html_incluye_metadatos_pwa_y_script`:**
+  - **Objetivo:** Garantizar que todas las pantallas que heredan de `base.html` (comprobado sobre `/login`) inyectan en su `<head>` y `<body>` los elementos necesarios para activar la PWA.
+  - **Justificación:** Asegura que tanto usuarios autenticados como no autenticados reciben la configuración para poder instalar la app desde el primer momento.
+  - **Salida esperada (éxito):** El documento HTML resultante contiene el enlace al manifiesto (`<link rel="manifest">`), la etiqueta de color de tema (`<meta name="theme-color">`), el icono táctil de Apple (`<link rel="apple-touch-icon">`) y la carga del script cliente de registro `pwa.js`.
 
 ---
 
