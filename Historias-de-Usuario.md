@@ -558,14 +558,16 @@ Prioridad: MUY ALTA (Es la base estructural imprescindible para notificaciones m
 
 **[COMPLETADA] 37. Como usuario/paciente, quiero instalar la aplicación en mi móvil y abrirla desde un icono a pantalla completa como una app más, para tenerla siempre a mano y usarla sin depender del navegador.**
 
-Descripción: Esta historia dota a la aplicación web de capacidades instalables (creando app nativa con Capacitor/APK y PWA). Mejora radicalmente la accesibilidad y UX. Es estimable y testable realizando la instalación en un dispositivo móvil.
+Descripción: Esta historia dota a la aplicación web de capacidades instalables (creando app nativa con Capacitor/APK y PWA estándar). Mejora radicalmente la accesibilidad y UX. Es estimable y testable realizando la instalación en un dispositivo móvil. La vertiente PWA (tarea 2.6) ha sido implementada con un Service Worker seguro, manifiesto web estándar (`manifest.webmanifest`), soporte para iOS (`apple-mobile-web-app-capable`), pantalla accesible `/offline` y tests de backend en `test_pwa.py`.
 
 Criterios de aceptación:
-- La aplicación se puede instalar en móviles mediante APK o guardando la PWA y se abre desde un icono propio.
-- El icono abre la aplicación a pantalla completa manteniendo sesión iniciada (cookies persistentes de 30 días).
+- La aplicación se puede instalar en móviles mediante APK o guardando la PWA instalable y se abre desde un icono propio.
+- El icono abre la aplicación a pantalla completa en modo independiente (*standalone*), manteniendo sesión iniciada (cookies persistentes de 30 días).
 - Se conservan funciones (SOS, alarmas, panel) y accesibilidad de historia 23, adaptado a interfaz móvil.
+- Si falla la conexión a internet al navegar, el Service Worker sirve la pantalla de contingencia `/offline` con botón de reintento y acceso telefónico directo al 112.
+- Las llamadas a `/api/*` (datos de salud, SOS) se excluyen de la caché para garantizar información médica en vivo.
 
-Tamaño: GRANDE (Adaptar interfaz, compilar con Capacitor, implementar Service Worker).
+Tamaño: GRANDE (Adaptar interfaz, compilar con Capacitor, implementar Service Worker, manifest y offline).
 
 Prioridad: MUY ALTA (Experiencia de usuario móvil indispensable y base para notificaciones).
 
@@ -608,6 +610,7 @@ Descripción: Da identidad visual a la aplicación. Independiente, pequeña, est
 Criterios de aceptación:
 * Nombre y logo aparecen en inicio de sesión, pantalla de inicio e icono de app (historia 37).
 * Respetan contrastes (historia 23).
+* Incluye iconos adaptativos (*maskable*) y diversas resoluciones para PWA y app móvil.
 
 Tamaño: PEQUEÑO (Elegir y colocar recursos visuales).
 
