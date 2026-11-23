@@ -2,11 +2,11 @@
 Dado que nuestro software procesa emergencias de salud (alertas SOS), se requiere aplicar una estrategia **proactiva**. La gestión del riesgo es la actividad **prioritaria** del proyecto. Este documento establece los pasos exactos para prevenir y reaccionar ante los problemas más graves, minimizando su impacto en el paciente.
  
 ## 2. Priorización de Riesgos del Proyecto
-Extrayendo los datos de la Matriz SQAS-SEI de la Fase 1, los riesgos más inminentes e intolerables (**IN**) y los de nivel alto (**H**) en los que se concentrará el equipo son los siguientes. La columna *Estado* refleja la situación tras los avances de accesibilidad y pantalla del paciente (noviembre de 2026) y se revisa en cada Sprint Planning.
+Extrayendo los datos de la Matriz SQAS-SEI de la Fase 1, los riesgos más inminentes e intolerables (**IN**) y los de nivel alto (**H**) en los que se concentrará el equipo son los siguientes. La columna *Estado* refleja la situación tras los avances de accesibilidad, pantalla del paciente, PWA e infraestructura (noviembre de 2026) y se revisa en cada Sprint Planning.
  
 | ID | Riesgo Priorizado | Nivel | Estado |
 |---|---|---|---|
-| **3.1** | (R01) Corte de red móvil al emitir el SOS. | **IN** | Implementado |
+| **3.1** | (R01) Corte de red móvil al emitir el SOS. | **IN** | Implementado (incluye pantalla offline con enlace directo a llamada 112) |
 | **3.2** | (R02) Bloqueo de concurrencia en la BBDD (SQLite). | **IN** | Implementado |
 | **3.3** | (R15) Error de zona horaria en la medicación. | **IN** | Implementado (UTC en `models.py`) |
 | **3.4** | (R17) El supervisor no se entera de la alerta visual. | **IN** | Implementado, salvo 3.4.3 (correo) |
@@ -46,20 +46,20 @@ Extrayendo los datos de la Matriz SQAS-SEI de la Fase 1, los riesgos más inmine
 | **3.38** | (R56) La cuenta atrás del SOS retrasa una emergencia real. | **H** | Pendiente (Sprint 4) |
 | **3.39** | (R57) Bloqueos entre paquetes de trabajo del sprint. | **H** | Continuo (proceso del equipo) |
 | **3.40** | (R58) Curva de aprendizaje de tecnologías nuevas. | **H** | Continuo (proceso del equipo) |
-| **3.41** | (R59) Aplicación móvil en blanco o con el SOS inutilizable. | **H** | Pendiente (Sprint 4) |
-| **3.42** | (R60) Usuarios de iPhone sin cobertura completa. | **H** | Pendiente (Sprint 4) |
+| **3.41** | (R59) Aplicación móvil en blanco o con el SOS inutilizable. | **H** | Implementado parcialmente (pantalla `/offline` servida por Service Worker con llamada directa al 112; pendiente APK Capacitor de P3) |
+| **3.42** | (R60) Usuarios de iPhone sin cobertura completa. | **H** | Parcialmente implementado (PWA instalable completada para iOS con manifest y metaetiquetas; soporte offline activo; push con app cerrada reservado a Android) |
 | **3.43** | (R61) Datos de salud alojados fuera de la UE o sin garantías. | **H** | Pendiente (Sprint 4) |
 | **3.44** | (R62) Copias de seguridad que dejan de funcionar con PostgreSQL. | **H** | Pendiente (Sprint 4) |
-| **3.45** | (R63) Caché de la PWA con datos antiguos. | **H** | Pendiente (Sprint 4) |
+| **3.45** | (R63) Caché de la PWA con datos antiguos. | **H** | Implementado (Service Worker con `CACHE_VERSION`, exclusión de `/api/*`, página `/offline` y tests en `test_pwa.py`) |
  
 ---
  
 ## 3. Reducción, Supervisión y Gestión del Riesgo
  
 ### Riesgo 3.1: Corte de red al emitir el SOS
-* **3.1.1 Reducción:** Se programará en `conexion.js` un *timeout* estricto y un control de errores para evitar que el navegador se quede cargando en bucle.
-* **3.1.2 Supervisión:** Se realizarán pruebas de caja negra apagando el Wi-Fi del dispositivo justo en el momento de pulsar el botón SOS.
-* **3.1.3 Gestión:** Si el paquete no se entrega, se disparará un aviso de emergencia local en el móvil del paciente que diga: *"Error de conexión: LLAME AL 112"*.
+* **3.1.1 Reducción:** Se programará en `conexion.js` un *timeout* estricto y un control de errores para evitar que el navegador se quede cargando en bucle. Además, el Service Worker de la PWA intercepta los fallos de navegación y ofrece la pantalla `/offline` con botón destacado para llamar al 112.
+* **3.1.2 Supervisión:** Se realizarán pruebas de caja negra apagando el Wi-Fi / activando modo avión en el dispositivo justo en el momento de pulsar el botón SOS.
+* **3.1.3 Gestión:** Si el paquete no se entrega, se disparará un aviso de emergencia local en el móvil del paciente que diga: *"Error de conexión: LLAME AL 112"* con enlace directo `tel:112`.
 ### Riesgo 3.2: Bloqueo de base de datos SQLite
 * **3.2.1 Reducción:** Activar PRAGMA journal_mode=WAL y un busy_timeout en cada conexión, mantener las transacciones cortas y reintentar ante database is locked.
 * **3.2.2 Supervisión:** Registrar con logging cada sqlite3.OperationalError y añadir un test de concurrencia (varios hilos enviando peticiones a /api/alarmas y a la confirmación de tomas) que se ejecute en GitHub Actions. 3.2.3
@@ -217,12 +217,12 @@ Extrayendo los datos de la Matriz SQAS-SEI de la Fase 1, los riesgos más inmine
 * **3.40.2 Supervisión:** En el Daily se comprobará si alguien lleva más de 24 horas atascado (riesgo 3.6.2), y se estimarán las tareas con Planning Poker en el Sprint Planning.
 * **3.40.3 Gestión:** Se pide ayuda a otro miembro del equipo o al profesor y se reparten las tareas pequeñas. Si no se llega, se prioriza lo crítico (SOS, alarmas y avisos al supervisor) sobre lo accesorio (check-in y PWA).
 ### Riesgo 3.41: Aplicación móvil en blanco o con el SOS inutilizable
-* **3.41.1 Reducción:** La aplicación mostrará una pantalla propia («Sin conexión, reintentando…») cuando no pueda cargar el servidor, el botón «Llamar al 112» (enlace `tel:`) seguirá disponible en una pantalla ya cargada y se declarará el permiso de cámara, con un plugin nativo de escaneo como alternativa si la cámara del `WebView` falla.
-* **3.41.2 Supervisión:** Pruebas en al menos 2 modelos de móvil (instalar, iniciar sesión, SOS, QR, botón atrás, modo avión y cierre y reapertura), que se anotarán en la sección «App móvil» de `doc/PRUEBAS_MANUALES.md`.
+* **3.41.1 Reducción:** La aplicación web y móvil incorpora una pantalla propia (`/offline`, servida por el Service Worker precacheado) cuando no pueda conectar con el servidor, manteniendo visible y funcional el botón «Llamar al 112» (enlace directo `tel:112`) sin requerir datos móviles. En el APK se declarará el permiso de cámara, con un plugin nativo de escaneo como alternativa si la cámara del `WebView` falla.
+* **3.41.2 Supervisión:** Pruebas en al menos 2 modelos de móvil (instalar, iniciar sesión, SOS, QR, botón atrás, modo avión y cierre y reapertura), que se anotarán en las secciones 1 y 6 de `doc/PRUEBAS_MANUALES.md`.
 * **3.41.3 Gestión:** Si la aplicación falla, el paciente usa el navegador o la PWA y llama al 112. Como la aplicación carga la web desplegada, la mayoría de las correcciones se publican en el servidor sin recompilar el APK.
 ### Riesgo 3.42: Usuarios de iPhone sin cobertura completa
-* **3.42.1 Reducción:** La aplicación nativa es solo para Android, así que se ofrecerá la PWA como alternativa para quien no pueda instalar el APK. En el README se documentará que en iPhone no hay avisos push con la aplicación cerrada y se recomendará Android al supervisor que los necesite.
-* **3.42.2 Supervisión:** Prueba manual de la PWA en Safari de un iPhone y revisión con Lighthouse. Se preguntará a los usuarios de prueba qué móviles utilizan.
+* **3.42.1 Reducción:** La aplicación nativa es solo para Android, así que se ofrece la PWA instalable como alternativa funcional para quien no pueda instalar el APK (usuarios de iPhone con Safari). Se añade soporte para modo pantalla completa (`apple-mobile-web-app-capable`), iconos táctiles e interfaz autónoma. En el README se documentará que en iPhone no hay avisos push en segundo plano con la aplicación cerrada y se recomendará Android al supervisor que los necesite.
+* **3.42.2 Supervisión:** Prueba manual de la PWA en Safari de un iPhone, comprobación de la pantalla `/offline` y revisión con la auditoría de Lighthouse PWA. Se preguntará a los usuarios de prueba qué móviles utilizan.
 * **3.42.3 Gestión:** Si un supervisor solo tiene iPhone, se le indica que mantenga el panel abierto con el sonido activado (riesgos 3.4 y 3.8) y se valorará añadir una aplicación iOS con Capacitor o el aviso por correo (3.4.3) en un Sprint posterior.
 ### Riesgo 3.43: Datos de salud alojados fuera de la UE o sin garantías
 * **3.43.1 Reducción:** El servidor y la base de datos en la nube se crearán en una región de la Unión Europea (Frankfurt) y se comprobarán las condiciones del proveedor (contrato y copias). Las copias de seguridad se guardarán fuera del repositorio y las notificaciones no incluirán datos médicos (riesgo 3.33).
@@ -233,9 +233,9 @@ Extrayendo los datos de la Matriz SQAS-SEI de la Fase 1, los riesgos más inmine
 * **3.44.2 Supervisión:** Se probará una restauración en una base de pruebas y se comprobarán el tamaño y la fecha de cada copia nueva (igual que en 3.9.2).
 * **3.44.3 Gestión:** Si una copia está vacía o dañada, se usa la anterior o la copia automática del proveedor y se restaura con `pg_restore`. Después se pide a los supervisores que verifiquen el estado de sus dependientes (como en 3.9.3).
 ### Riesgo 3.45: Caché de la PWA con datos antiguos
-* **3.45.1 Reducción:** El *service worker* solo guardará en caché los archivos estáticos (CSS, JS e iconos) y nunca las rutas `/api/*`, y mostrará una página «Sin conexión» cuando falle una navegación. La caché estará versionada (`CACHE_VERSION`) y se borrarán las versiones anteriores al activarse una nueva.
-* **3.45.2 Supervisión:** Con Lighthouse y en un móvil real se comprobará, tras cambiar de versión y en modo avión, que no se muestran alertas ni datos de salud antiguos.
-* **3.45.3 Gestión:** Si se sirven datos antiguos, se incrementa `CACHE_VERSION` y se despliega para que todos los clientes borren la caché.
+* **3.45.1 Reducción:** El *Service Worker* (`frontend/static/sw.js`) solo guarda en caché los archivos estáticos (`/static/*`) y la pantalla `/offline`. **Nunca cachea rutas `/api/*` ni llamadas no-GET**, asegurando que datos de salud y botón SOS siempre viajen en vivo. La caché está versionada (`CACHE_VERSION = 'app-salud-v1'`) y en el evento `activate` se eliminan automáticamente las versiones obsoletas.
+* **3.45.2 Supervisión:** Verificado mediante tests automatizados en `backend/test_pwa.py` (`test_service_worker_servido_desde_raiz_con_cabeceras`), la sección 6 de `doc/PRUEBAS_MANUALES.md` y la auditoría de Lighthouse PWA.
+* **3.45.3 Gestión:** Si se detectan assets obsoletos en clientes, se incrementa `CACHE_VERSION` en `sw.js` y se despliega: al activarse el nuevo worker, todos los clientes purgan su almacenamiento local automáticamente.
 ---
  
 ## 4. Planificación Temporal
