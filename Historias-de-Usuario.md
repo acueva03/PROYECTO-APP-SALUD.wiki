@@ -573,7 +573,7 @@ Prioridad: MUY ALTA (Experiencia de usuario móvil indispensable y base para not
 
 ***
 
-**[COMPLETADA] 38. Como paciente, quiero que mis alarmas de medicación suenen y vibren aunque tenga la pantalla bloqueada o la aplicación cerrada, para no olvidar nunca una toma.**
+**[PENDIENTE] 38. Como paciente, quiero que mis alarmas de medicación suenen y vibren aunque tenga la pantalla bloqueada o la aplicación cerrada, para no olvidar nunca una toma.**
 
 Descripción: Soluciona el riesgo crítico de depender de tener la web abierta, utilizando notificaciones locales del sistema operativo para disparar avisos en segundo plano. Es valiosa, estimable y depende de la app móvil.
 
