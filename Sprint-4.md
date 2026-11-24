@@ -48,7 +48,7 @@ Versión 4 de la Definición de Terminado, que incluye la comprobación en móvi
 
 ### E. Alarmas nativas y Check-in diario (Paciente)
 - **Alarmas con pantalla bloqueada.** Usando notificaciones locales del sistema operativo, las alarmas de medicación suenan y vibran aunque la app esté cerrada o el dispositivo bloqueado, superando el mayor riesgo de diseño previo (riesgo 3.12).
-- **Funcionalidad "Estoy bien".** Se añadió una tarjeta en el panel del paciente para realizar un check-in diario antes de una hora límite configurable. El supervisor puede ver el historial de los últimos 14 días y es notificado si el paciente no lo realiza.
+- **Funcionalidad "Estoy bien".** Una función preventiva que complementa al botón SOS al detectar situaciones en las que el paciente no puede pedir ayuda. Se añadió una tarjeta en el panel del paciente para realizar un check-in diario antes de una hora límite configurable, pulsando un botón grande en su pantalla principal. El supervisor ve en su panel el estado de hoy y el historial de los últimos 14 días de cada paciente, y recibe una notificación push si el check-in no se realiza a tiempo.
 
 ### F. Historias de usuario y Documentación
 - **Criterio INVEST.** Se revisó todo el Product Backlog. Las nuevas funcionalidades se redactaron asegurando que sean Independientes, Negociables, Valiosas, Estimables, Pequeñas y Testables, incorporando criterios de aceptación medibles en formato Dado/Cuando/Entonces.
