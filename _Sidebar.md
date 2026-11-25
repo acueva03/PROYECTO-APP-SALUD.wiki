@@ -1,4 +1,4 @@
-### Proyecto App Salud
+### Proyecto SaludOS
 * [Página Principal](Home)
 ### Historias de usuario
 * [Listado de historias de usuario](Historias-de-Usuario)
