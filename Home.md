@@ -1,4 +1,4 @@
-# 🩺 APP SALUD
+# 🩺 SaludOS
 
 > **Una aplicación de salud para acompañar y proteger a personas dependientes, con un botón SOS, alarmas de medicación y un panel de supervisión para sus familiares.**
 
