@@ -281,12 +281,11 @@ Extrayendo los datos de la Matriz SQAS-SEI de la Fase 1, los riesgos más inmine
 * **3.45.2 Supervisión:** Verificado mediante tests automatizados en `backend/test_pwa.py` (`test_service_worker_servido_desde_raiz_con_cabeceras`), la sección 6 de `doc/PRUEBAS_MANUALES.md` y la auditoría de Lighthouse PWA.
 * **3.45.3 Gestión:** Si se detectan assets obsoletos en clientes, se incrementa `CACHE_VERSION` en `sw.js` y se despliega: al activarse el nuevo worker, todos los clientes purgan su almacenamiento local automáticamente.
 
----
  
 ## 4. Planificación Temporal
 * Revisión en cada **Sprint Planning** para recalcular probabilidades.
 * Revisión en cada **Sprint Retrospective** para evaluar si los planes de contingencia fueron eficaces.
----
+
 
 ## 5. Resumen
 La gestión proactiva nos permite identificar que la mayor vulnerabilidad de la app no está en el diseño visual, sino en la solidez de las comunicaciones en red y el backend. Estas medidas de reducción y contención aseguran que la plataforma ofrezca un entorno confiable para el paciente.
