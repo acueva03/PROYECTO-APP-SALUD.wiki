@@ -29,3 +29,8 @@ Versión 4 de la Definición de Terminado, que incluye la comprobación en móvi
 
 ## 2. Trabajo realizado y logros del Sprint
 
+## 3. Retrospectiva
+
+## 4. Review
+
+
