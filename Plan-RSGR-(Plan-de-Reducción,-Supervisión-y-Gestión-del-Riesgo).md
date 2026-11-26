@@ -1,6 +1,5 @@
 ## 1. Introducción
 Dado que nuestro software procesa emergencias de salud (alertas SOS), se requiere aplicar una estrategia **proactiva**. La gestión del riesgo es la actividad **prioritaria** del proyecto. Este documento establece los pasos exactos para prevenir y reaccionar ante los problemas más graves, minimizando su impacto en el paciente.
- ---
 
 ## 2. Priorización de Riesgos del Proyecto
 Extrayendo los datos de la Matriz SQAS-SEI de la Fase 1, los riesgos más inminentes e intolerables (**IN**) y los de nivel alto (**H**) en los que se concentrará el equipo son los siguientes. La columna *Estado* refleja la situación tras los avances de accesibilidad, pantalla del paciente, PWA e infraestructura (noviembre de 2026) y se revisa en cada Sprint Planning.
