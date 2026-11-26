@@ -565,6 +565,79 @@ Este archivo contiene la suite `TestPWA`, dedicada a validar la infraestructura 
   - **Justificación:** Asegura que tanto usuarios autenticados como no autenticados reciben la configuración para poder instalar la app desde el primer momento.
   - **Salida esperada (éxito):** El documento HTML resultante contiene el enlace al manifiesto (`<link rel="manifest">`), la etiqueta de color de tema (`<meta name="theme-color">`), el icono táctil de Apple (`<link rel="apple-touch-icon">`) y la carga del script cliente de registro `pwa.js`.
 
+
+***
+
+### 13. Archivo: `backend/test_checkin.py`
+
+Este archivo contiene las pruebas del check-in diario «Estoy bien». Comprueba la creación y validación del check-in, su configuración por parte del paciente, la información que recibe el supervisor, el sistema de avisos cuando el check-in no se realiza y los casos límite relacionados con fechas, horas y aislamiento entre pacientes. Todas las pruebas utilizan una base de datos SQLite en memoria mediante BaseTest.
+
+
+#### 13.1: Realización del Check-in (Caja Negra e Integración)
+
+- **`test_hacer_checkin`:**
+  - **Objetivo:** Comprobar que un paciente puede realizar correctamente el *check-in* diario indicando su estado de ánimo.
+  - **Justificación:** El registro diario del estado de ánimo constituye la funcionalidad central del seguimiento preventivo y debe quedar vinculado de forma inequívoca a la fecha local del paciente.
+  - **Salida esperada (éxito):** Devuelve `201 Created` y almacena el registro de *check-in* asociado al paciente autenticado y a la fecha actual en zona horaria de Madrid.
+
+- **`test_idempotente_no_duplica`:**
+  - **Objetivo:** Comprobar que un paciente no puede generar varios registros de *check-in* para el mismo día.
+  - **Justificación:** Evita la duplicidad de entradas en el historial clínico y garantiza que múltiples envíos accidentales desde el cliente no alteren ni sobreescriban la valoración diaria inicial.
+  - **Salida esperada (éxito):** El primer *check-in* se crea correctamente y los intentos posteriores en la misma fecha no generan nuevos registros ni modifican el existente.
+
+- **`test_datos_malos_dan_400`:**
+  - **Objetivo:** Comprobar que el sistema rechaza datos de *check-in* no válidos.
+  - **Justificación:** La validación estricta en el servidor impide almacenar estados de ánimo fuera del catálogo permitido o tipos de datos corruptos que comprometan la integridad de la base de datos.
+  - **Salida esperada (fallo forzado):** Las peticiones con estados de ánimo inexistentes o con tipos de datos incorrectos devuelven `400 Bad Request`.
+
+#### 13.2: Configuración Personal (Caja Negra y Seguridad)
+
+- **`test_guardar_config`:**
+  - **Objetivo:** Comprobar que el paciente puede configurar su hora límite para realizar el *check-in* y activar o desactivar los avisos.
+  - **Justificación:** Permite adaptar el seguimiento diario a las rutinas individuales de cada paciente y respetar su preferencia sobre la recepción de alertas.
+  - **Salida esperada (éxito):** La configuración se guarda correctamente y la respuesta devuelve los valores establecidos.
+
+- **`test_config_permisos`:**
+  - **Objetivo:** Comprobar que únicamente el paciente puede modificar su propia configuración del *check-in*.
+  - **Justificación:** Protege la privacidad y autonomía del paciente frente a accesos anónimos o modificaciones no autorizadas por parte de otros roles del sistema.
+  - **Salida esperada (fallo forzado):** Un usuario sin sesión recibe `401 Unauthorized` y un usuario con un rol que no corresponde al de paciente recibe `403 Forbidden`.
+
+#### 13.3: Información para el Supervisor (Caja Negra e Integración)
+
+- **`test_supervisor_ve_los_ultimos_14_dias`:**
+  - **Objetivo:** Comprobar que el supervisor puede consultar el historial de *check-ins* de sus pacientes durante los últimos 14 días.
+  - **Justificación:** Proporciona al supervisor una ventana temporal de dos semanas para detectar tendencias en el estado de ánimo o faltas de adherencia sin ambigüedad en los días sin registro.
+  - **Salida esperada (éxito):** Se devuelven exactamente 14 días, indicando correctamente si el paciente realizó el *check-in* y su estado de ánimo.
+
+- **`test_estado_hoy_pendiente_y_no_realizado`:**
+  - **Objetivo:** Comprobar que el sistema distingue correctamente entre un *check-in* pendiente, uno no realizado y uno desactivado según la hora actual y la configuración del paciente.
+  - **Justificación:** Evita falsas alarmas antes de que venza el plazo diario configurado por el paciente y refleja con precisión cuándo el seguimiento se encuentra deshabilitado.
+  - **Salida esperada (éxito):** Antes de la hora límite aparece como `PENDIENTE`, después como `NO_REALIZADO` y, si está desactivado, como `DESACTIVADO`.
+
+- **`test_no_ve_pacientes_ajenos`:**
+  - **Objetivo:** Comprobar que un supervisor no puede consultar la información de pacientes que no están bajo su supervisión.
+  - **Justificación:** Garantiza el aislamiento de datos médicos sensibles entre distintos supervisores cumpliendo el principio de mínimo privilegio.
+  - **Salida esperada (fallo forzado):** La petición devuelve `403 Forbidden`.
+
+#### 13.4: Avisos por Check-in No Realizado (Integración y Lógica de Negocio)
+
+- **`test_avisa_a_la_hora_limite_y_solo_una_vez`:**
+  - **Objetivo:** Comprobar que el sistema genera un aviso cuando un paciente no ha realizado el *check-in* a la hora límite y que no lo repite innecesariamente.
+  - **Justificación:** Asegura la detección oportuna de posibles incidencias o falta de actividad sin saturar al paciente ni al supervisor con notificaciones duplicadas.
+  - **Salida esperada (éxito):** Se genera un único aviso para el paciente que no ha realizado el *check-in*.
+
+- **`test_sin_aviso_si_ya_hizo_el_checkin`:**
+  - **Objetivo:** Comprobar que un paciente que ya ha realizado el *check-in* no genera ningún aviso de incumplimiento.
+  - **Justificación:** Evita notificaciones erróneas o molestas a usuarios que ya han cumplido con su seguimiento dentro del plazo establecido.
+  - **Salida esperada (éxito):** No se genera ningún aviso.
+
+#### 13.5: Integración del Sistema de Avisos (Integración)
+
+- **`test_el_tick_de_p4_incluye_los_avisos_de_checkin`:**
+  - **Objetivo:** Comprobar que el proceso periódico del sistema (`tick`) ejecuta correctamente el mecanismo de avisos del *check-in*.
+  - **Justificación:** Garantiza que la evaluación de vencimientos horarios funciona de manera autónoma dentro del planificador global de tareas en segundo plano sin requerir intervención manual.
+  - **Salida esperada (éxito):** La ejecución del `tick` finaliza correctamente y contabiliza los avisos de *check-in* generados.
+
 ---
 
 ## 3. Ejecución y comprobación automática
