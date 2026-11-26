@@ -26,7 +26,7 @@ Bienvenidos a la Wiki de nuestro proyecto. Aquí encontrarás la documentación 
 | [**Sprint 1**](Sprint-1) | Primer producto funcional: botón SOS y panel del supervisor |
 | [**Sprint 2**](Sprint-2) | Inicio de sesión, alarmas completas, "Mi salud", riesgos y pruebas |
 | [**Sprint 3**](Sprint-3) | Registro y vinculación, varios pacientes, accesibilidad y calidad |
-| [**Sprint 4**](Sprint-4) | |
+| [**Sprint 4**](Sprint-4) | En proceso...|
 
 ---
 
