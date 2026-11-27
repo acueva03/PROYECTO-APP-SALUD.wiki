@@ -95,10 +95,12 @@ En este apartado de la Wiki se recogen las historias de usuario del proyecto. To
 * **Estimable:** el trabajo se reduce a una parte visual sencilla y al envío de la señal al backend con control de errores.
 * **Pequeña:** se limita a un botón, una petición al servidor y la creación de una alerta, por lo que cabe en un sprint.
 * **Testable:** se puede verificar que la alerta llega al panel del supervisor.
+
 **Criterios de aceptación:**
 * El botón SOS debe ser visible, de un color llamativo y accesible siempre desde la pantalla principal del paciente, sin tener que entrar en otros apartados.
 * Al pulsarlo con la sesión iniciada, se crea una alerta activa con su fecha y hora, que aparece en el panel de los supervisores vinculados al paciente (ver historia 2).
 * Si el envío falla, se aplican los avisos de error y el botón «Llamar al 112» definidos en la historia 3.
+
 **Tamaño:** MEDIANO (Su mayor complejidad reside en el envío de la señal al backend y en el control de errores; sin embargo, la parte visual no es tan complicada)
  
 **Prioridad:** MUY ALTA (Ya que se trata de una aplicación de salud, es vital que tenga un sistema de llamada de emergencia por si se diera una situación en la que el usuario necesita auxilio)
@@ -116,10 +118,12 @@ En este apartado de la Wiki se recogen las historias de usuario del proyecto. To
 * **Estimable:** la única parte nueva para el equipo es la actualización sin recargar, lo que permite acotar el esfuerzo.
 * **Pequeña:** se centra en una única pantalla que consulta y muestra las alertas de los dependientes vinculados.
 * **Testable:** tiene criterios medibles (menos de 10 segundos, sin recargar) que se comprueban enviando alertas de prueba.
+
 **Criterios de aceptación:**
 * El usuario supervisor debe recibir una notificación en el panel, en menos de 10 segundos y sin recargar la página, si algún familiar manda una alerta (con el panel abierto).
 * El usuario supervisor debe ser avisado con una alarma sonora y con una interfaz visual en caso de recibir una alerta.
 * El panel solo muestra alertas de los familiares dependientes vinculados a ese supervisor.
+
 **Tamaño:** MEDIANO (La actualización automática del panel sin recargar la página es un aspecto completamente nuevo para nosotros y, además, debe estar conectada con la aplicación del familiar)
  
 **Prioridad:** MUY ALTA (La historia de usuario anterior no tiene sentido sin esta segunda historia de usuario, puesto que de nada sirve mandar una alerta de emergencia si nadie la recibe. Por lo tanto, es vital su implementación)
@@ -137,9 +141,11 @@ En este apartado de la Wiki se recogen las historias de usuario del proyecto. To
 * **Estimable:** se limita a mostrar un mensaje en la interfaz según la respuesta del servidor.
 * **Pequeña:** tiene una complejidad reducida, con solo dos casos: éxito y error.
 * **Testable:** se valida directamente forzando respuestas de éxito o de error desde el servidor.
+
 **Criterios de aceptación:**
 * Si la alerta se ha enviado correctamente, la aplicación muestra el mensaje «Aviso enviado. Tu supervisor ha sido notificado.»
 * Si el envío falla (sin conexión, sesión caducada o error del servidor) o tarda más de 5 segundos, la aplicación muestra un mensaje de error y el botón «Llamar al 112». Los 5 segundos se cuentan desde que se envía la alerta (si hay cuenta atrás de cancelación, desde que termina; ver historia 33).
+
 **Tamaño:** PEQUEÑO (Su complejidad es reducida, ya que se limita a mostrar un mensaje o notificación en la interfaz del cliente al recibir la respuesta afirmativa)
  
 **Prioridad:** ALTA (Esta historia de usuario es importante pues proporciona certeza e información al usuario en un momento de crisis es fundamental para confirmar que la ayuda está en camino y evitar que vuelva a accionar el botón por incertidumbre)
@@ -157,10 +163,12 @@ En este apartado de la Wiki se recogen las historias de usuario del proyecto. To
 * **Estimable:** el esfuerzo es claro, ya que consiste en actualizar el estado de un registro.
 * **Pequeña:** su complejidad se limita a esa actualización, por lo que se completa en pocos días.
 * **Testable:** se comprueba viendo la actualización instantánea en la pantalla y en la base de datos.
+
 **Criterios de aceptación:**
 * El supervisor debe ver una opción de «Marcar como atendida» en cada alerta activa y, al pulsarla, el estado de la alerta pasa inmediatamente a «Atendida» (en pantalla y en la base de datos).
 * La alerta conserva la fecha y hora en que se emitió (la fecha y hora de atención y el supervisor que la atendió se registran en la historia 35).
 * Solo un supervisor vinculado al paciente puede atender la alerta (ver historia 25).
+
 **Tamaño:** PEQUEÑO (Solo requiere modificar el estado de la alerta en el sistema)
  
 **Prioridad:** ALTA (Se trata de una medida vital para coordinar la gestión de emergencias por parte del usuario supervisor, evitando así la duplicidad de trabajo entre supervisores)
@@ -180,9 +188,11 @@ En este apartado de la Wiki se recogen las historias de usuario del proyecto. To
 * **Estimable:** la parte compleja, crear una base de datos que no cambie aunque la aplicación se cierre, está bien delimitada.
 * **Pequeña:** se centra únicamente en guardar y recuperar la información existente.
 * **Testable:** se prueba modificando información, cerrando la app y verificando que se recupera.
+
 **Criterios de aceptación:**
 * Si se cierra la aplicación o se reinicia el servidor, no se deben perder los datos.
 * Se debe poder modificar la información personal por si hubiera algún cambio (ver historia 20).
+
 **Tamaño:** MEDIANO (La parte compleja es la creación de una base de datos que no cambie aunque la aplicación se cierre)
  
 **Prioridad:** MUY ALTA (Es fundamental para que un usuario pueda utilizar la aplicación, pues en caso contrario, no se guardarían los datos personales y, además, se perdería información crucial)
@@ -200,9 +210,11 @@ En este apartado de la Wiki se recogen las historias de usuario del proyecto. To
 * **Estimable:** la lógica se centra en la gestión del reloj del dispositivo y en la activación de avisos, lo que permite estimarla.
 * **Pequeña:** es la historia más grande de su bloque, pero se limita a un único flujo (disparar el aviso a la hora) y cabe en un sprint.
 * **Testable:** se verifica programando un aviso a una hora concreta y comprobando que se dispara.
+
 **Criterios de aceptación:**
 * La alarma debe sonar a la hora programada con la aplicación abierta; si el navegador bloquea el sonido, la pantalla ofrece un botón para activarlo.
 * El aviso debe mostrarse como un mensaje visual destacado en pantalla y con sonido, y leerse en voz alta si el usuario lo tiene activado (ver historia 23).
+
 **Tamaño:** GRANDE (Lo más complicado es la gestión del reloj del sistema y la activación de notificaciones/sonidos a la hora precisa)
  
 **Prioridad:** MUY ALTA (Recuerda a los usuarios acciones vitales como la ingesta de medicamentos o las citas médicas, y crear alarmas no tendría valor si después no suenan)
@@ -220,10 +232,12 @@ En este apartado de la Wiki se recogen las historias de usuario del proyecto. To
 * **Estimable:** el esfuerzo se concentra en actualizar y conservar el estado de cada alarma.
 * **Pequeña:** se limita a cambiar un estado activa/inactiva y a mantenerlo.
 * **Testable:** se comprueba cambiando una alarma y reabriendo el programa.
+
 **Criterios de aceptación:**
 * Cada alarma tiene un interruptor que indica si está activa o inactiva.
 * El estado de la alarma se mantiene aunque se cierre la aplicación.
 * Solo el propietario de la alarma puede cambiar su estado (ver historia 26).
+
 **Tamaño:** MEDIANO (La parte más compleja es la actualización y conservación de la información de manera que se garantice que las alarmas no cambian aunque se cierre la aplicación)
  
 **Prioridad:** MEDIA (Aporta flexibilidad y comodidad al usuario)
@@ -241,9 +255,11 @@ En este apartado de la Wiki se recogen las historias de usuario del proyecto. To
 * **Estimable:** consiste en leer las alarmas de cada usuario y mostrarlas.
 * **Pequeña:** no añade lógica nueva, solo una lectura y su representación.
 * **Testable:** basta comprobar que el listado se despliega correctamente en la interfaz.
+
 **Criterios de aceptación:**
 * La aplicación tiene un apartado de alarmas en la que aparece un listado de las alarmas del usuario.
 * En ese apartado, también se debe poder activar/desactivar las alarmas como se indica en la historia de usuario anterior.
+
 **Tamaño:** PEQUEÑO (Solo se tiene que mostrar en la interfaz las alarmas ya guardadas de cada usuario en la base de datos)
  
 **Prioridad:** MEDIA (Aporta cierta organización para revisar los avisos pendientes y no duplicar ciertas alarmas)
@@ -261,10 +277,12 @@ En este apartado de la Wiki se recogen las historias de usuario del proyecto. To
 * **Estimable:** se basa en un script de gestión de archivos cuyo esfuerzo es conocido.
 * **Pequeña:** se limita a crear, rotar y restaurar copias.
 * **Testable:** se verifica restaurando los datos desde una copia.
+
 **Criterios de aceptación:**
 * El sistema debe crear copias de seguridad de la información de forma automática y con una periodicidad fija, sin interrumpir el funcionamiento de la aplicación.
 * El sistema limitará el almacenamiento a las últimas 20 copias para asegurar eficiencia.
 * Los datos deben poder restaurarse al estado de la última copia disponible, sin pérdida ni alteración de los datos que contenía.
+
 **Tamaño:** PEQUEÑO (Se basa en la implementación de un script interno de gestión de archivos locales).
  
 **Prioridad:** ALTA (Crucial para garantizar que los pacientes no pierdan sus rutinas médicas ante cualquier caída del servidor).
@@ -282,10 +300,12 @@ En este apartado de la Wiki se recogen las historias de usuario del proyecto. To
 * **Estimable:** consiste en una lógica matemática simple para comparar marcas de tiempo.
 * **Pequeña:** únicamente compara y muestra un aviso condicional.
 * **Testable:** se prueba forzando una hora incorrecta en el cliente.
+
 **Criterios de aceptación:**
 * La aplicación debe consultar periódicamente la hora oficial del servidor (zona Europe/Madrid).
 * Si existe un desfase mayor a 5 minutos, debe aparecer un banner de advertencia destacado en la pantalla principal.
 * El banner desaparece cuando el desfase vuelve a ser inferior a 5 minutos.
+
 **Tamaño:** PEQUEÑO (Consiste en una lógica matemática simple para comparar timestamps y mostrar un aviso condicional).
  
 **Prioridad:** ALTA (Garantiza la fiabilidad absoluta del motor de tiempo, evitando tomas dobles u olvidadas de medicamentos).
@@ -305,9 +325,11 @@ En este apartado de la Wiki se recogen las historias de usuario del proyecto. To
 * **Estimable:** el alcance es definido: una sola métrica, el peso.
 * **Pequeña:** al acotarse al peso, cabe en un sprint sin tocar otras métricas.
 * **Testable:** se comprueba que los datos se guardan correctamente y que las estadísticas se generan a partir de ellos.
+
 **Criterios de aceptación:**
 * El usuario debe disponer de un apartado donde registrar diariamente su peso.
 * La aplicación debe generar una gráfica de la evolución del peso a partir de los datos registrados, que consulta el supervisor vinculado en su pestaña de salud. En la pantalla del paciente solo se muestran sus datos más recientes.
+
 **Tamaño:** MEDIANO (El registro de datos es relativamente sencillo, pero también es necesario almacenarlos correctamente y generar gráficas. Por tanto, requiere trabajar tanto en la interfaz como en la base de datos).
  
 **Prioridad:** MEDIA (Es una funcionalidad que aporta valor al permitir al usuario conocer su evolución y realizar un seguimiento de su salud. Sin embargo, no es imprescindible para el funcionamiento de las funciones principales de la aplicación, por lo que puede desarrollarse en una fase posterior).
@@ -325,11 +347,13 @@ En este apartado de la Wiki se recogen las historias de usuario del proyecto. To
 * **Estimable:** su alcance se delimita mediante la configuración de un intervalo de repetición.
 * **Pequeña:** se reduce a definir un intervalo y generar los avisos mientras la alarma esté activa.
 * **Testable:** se comprueba fácilmente verificando que los avisos se generan en los momentos establecidos.
+
 **Criterios de aceptación:**
 * El usuario debe poder crear una alarma indicando su descripción y el intervalo de tiempo con el que desea que se repita.
 * La aplicación debe generar automáticamente un aviso cada vez que se cumpla el intervalo configurado.
 * El usuario debe poder consultar las alarmas periódicas que ha creado.
 * El usuario debe poder activar y desactivar estas alarmas para controlar cuándo desea recibir los avisos.
+
 **Tamaño:** MEDIANO (Aunque crear una alarma es relativamente sencillo, su repetición automática requiere gestionar intervalos de tiempo y controlar que los avisos se generen correctamente mientras la alarma esté activa).
  
 **Prioridad:** ALTA (Esta funcionalidad permite establecer rutinas y mantener hábitos saludables de forma constante, evitando que el usuario tenga que recordar manualmente cuándo debe realizar cada actividad).
@@ -347,10 +371,12 @@ En este apartado de la Wiki se recogen las historias de usuario del proyecto. To
 * **Estimable:** puede dividirse en tareas sencillas (generar el código, validarlo y guardar la vinculación), lo que permite estimarla.
 * **Pequeña:** esa división en tareas concretas hace que su desarrollo sea asumible en un sprint.
 * **Testable:** se comprueban los tres casos: código válido, erróneo y caducado.
+
 **Criterios de aceptación:**
 * El familiar dependiente debe poder generar un código de vinculación único y compartirlo con su supervisor.
 * El supervisor debe poder introducir el código para solicitar la vinculación. Si el código es válido, el sistema debe guardar la vinculación y permitir al supervisor acceder a la información autorizada.
 * Si el código es erróneo o ha caducado, no debe establecerse ninguna vinculación.
+
 **Tamaño:** MEDIANO (Es necesario generar y validar códigos únicos, gestionar las solicitudes y almacenar correctamente las relaciones entre las cuentas en la base de datos. Aunque requiere conectar varias partes de la aplicación, su complejidad es asumible).
  
 **Prioridad:** ALTA (Es una funcionalidad fundamental para el propósito de la aplicación, ya que permite conectar las cuentas de los familiares y hace posible que el supervisor reciba alertas y realice un seguimiento del dependiente).
@@ -368,11 +394,13 @@ En este apartado de la Wiki se recogen las historias de usuario del proyecto. To
 * **Estimable:** responde a una necesidad concreta con un objetivo claramente delimitado: registrar si se ha tomado la medicación.
 * **Pequeña:** se reduce a un botón, un registro con fecha y hora, y un mensaje de confirmación.
 * **Testable:** se comprueba que el registro se guarda con su fecha y hora y que se muestra la confirmación.
+
 **Criterios de aceptación:**
 * Cuando se active una alarma de medicación, el usuario debe poder visualizar un botón para confirmar que ha tomado la medicación.
 * Al pulsar el botón de confirmación, la aplicación debe registrar correctamente la toma de la medicación.
 * El sistema debe guardar la fecha y la hora en la que se ha confirmado la toma.
 * La aplicación debe mostrar al usuario una confirmación de que el registro se ha guardado correctamente.
+
 **Tamaño:** MEDIANO (La interfaz de confirmación es sencilla, pero es necesario conectar esta acción con el sistema de alarmas y la base de datos para almacenar correctamente la información de cada toma).
  
 **Prioridad:** MUY ALTA (Es una funcionalidad fundamental para controlar el cumplimiento de los tratamientos médicos).
@@ -390,11 +418,13 @@ En este apartado de la Wiki se recogen las historias de usuario del proyecto. To
 * **Estimable:** su alcance está definido al limitar la consulta a los últimos 14 días.
 * **Pequeña:** aunque su tamaño es grande, esa limitación temporal permite dividirla en tareas concretas (consulta, cálculo de porcentajes y gráfica) que caben en un sprint.
 * **Testable:** cada registro indica fecha, hora y estado, y los porcentajes se pueden comprobar contra los datos.
+
 **Criterios de aceptación:**
 * El usuario supervisor debe poder consultar el historial de medicación del familiar dependiente que tenga vinculado a su cuenta.
 * El sistema debe mostrar los registros correspondientes a los últimos 14 días.
 * Cada registro debe indicar la fecha, la hora y el estado de la toma (confirmada o sin confirmar).
 * La aplicación debe mostrar una gráfica que represente la evolución diaria de la adherencia a la medicación.
+
 **Tamaño:** GRANDE (Es necesario recuperar y organizar los datos históricos de la base de datos, calcular los porcentajes de adherencia y representar los resultados mediante una gráfica).
  
 **Prioridad:** ALTA (Esta funcionalidad permite al supervisor realizar un seguimiento más completo del tratamiento médico de su familiar).
@@ -412,10 +442,12 @@ En este apartado de la Wiki se recogen las historias de usuario del proyecto. To
 * **Estimable:** sus componentes (generación aleatoria, caducidad, QR y límite de intentos) son conocidos.
 * **Pequeña:** se acota a generar, caducar y proteger un único código.
 * **Testable:** se verifica forzando ataques de adivinación y comprobando el bloqueo y la caducidad.
+
 **Criterios de aceptación:**
 * El código generado debe tener 8 caracteres y omitir letras ambiguas (O/0, I/1) para facilitar su lectura.
 * El código y el QR deben caducar automáticamente a los 10 minutos y ser válidos para una sola vinculación.
 * Si una persona introduce un código erróneo 5 veces seguidas, se bloqueará temporalmente su capacidad de intentar vincularse, pudiendo volver a intentarlo cuando termine el bloqueo.
+
 **Tamaño:** MEDIANO (Implica generación aleatoria segura de códigos, control asíncrono de tiempos, integración visual de un QR y lógica anti-fuerza bruta).
  
 **Prioridad:** MUY ALTA (Protege la privacidad médica, un requisito legal y funcional indispensable en aplicaciones de salud).
@@ -433,11 +465,13 @@ En este apartado de la Wiki se recogen las historias de usuario del proyecto. To
 * **Estimable:** requiere reglas de autorización en el servidor y vistas aisladas con Chart.js, un trabajo conocido.
 * **Pequeña:** es un incremento concreto, limitado a una pestaña de consulta y a bloquear las escrituras del supervisor.
 * **Testable:** puede comprobarse a nivel de backend intentando modificar datos con una cuenta de supervisor.
+
 **Criterios de aceptación:**
 * El supervisor dispondrá de una pestaña específica de "Salud" del familiar.
 * Solo podrá visualizar las gráficas de peso y adherencia, además de alergias y grupo sanguíneo.
 * Solo podrá consultar los datos de los familiares vinculados a su cuenta.
 * El sistema bloqueará cualquier intento de modificación de peso o métricas que provenga de una cuenta de supervisor.
+
 **Tamaño:** MEDIANO (Requiere estructurar reglas de autorización cruzadas en el servidor y construir vistas aisladas con la librería Chart.js).
  
 **Prioridad:** ALTA (Previene la corrupción de datos médicos por interacciones no autorizadas).
@@ -455,10 +489,12 @@ En este apartado de la Wiki se recogen las historias de usuario del proyecto. To
 * **Estimable:** se conoce su impacto en la base de datos, la API y la renderización dinámica.
 * **Pequeña:** aunque es grande, se acota a un único panel multipaciente, que cabe en un sprint.
 * **Testable:** se comprueba con varios pacientes vinculados y con un SOS de cualquiera de ellos.
+
 **Criterios de aceptación:**
 * Un supervisor puede vincular a más de un familiar dependiente (cada uno con su propio código, ver historia 16).
 * El panel debe mostrar pestañas o elementos de navegación separados por cada paciente vinculado.
 * Si cualquier paciente emite un SOS, el panel debe hacer sonar la alarma y mostrar un aviso global ineludible.
+
 **Tamaño:** GRANDE (Afecta transversalmente a la arquitectura de la base de datos, las consultas a la API y la renderización dinámica de componentes visuales).
  
 **Prioridad:** MEDIA (La multigestión amplía la utilidad a quien cuida de varias personas, pero la aplicación ya era funcional para el seguimiento 1-a-1).
@@ -478,10 +514,12 @@ En este apartado de la Wiki se recogen las historias de usuario del proyecto. To
 * **Estimable:** consiste principalmente en organizar visualmente los elementos.
 * **Pequeña:** tiene un alcance concreto, limitado a una única pantalla.
 * **Testable:** se comprueba que los botones llevan a cada apartado, que la estructura se mantiene y que se adapta a distintos tamaños de pantalla.
+
 **Criterios de aceptación:**
 * El panel de inicio debe ser visual y permitir al usuario acceder a las diferentes partes de la aplicación mediante botones directos.
 * La pantalla de inicio debe mantener una estructura fija, cambiando solo la información personal.
 * La interfaz debe ser clara, intuitiva y adaptarse a los distintos tamaños de pantalla.
+
 **Tamaño:** PEQUEÑO (Consiste principalmente en organizar visualmente los elementos).
  
 **Prioridad:** MEDIA (Importante para la experiencia del usuario, pero no imprescindible para funciones principales).
@@ -499,10 +537,12 @@ En este apartado de la Wiki se recogen las historias de usuario del proyecto. To
 * **Estimable:** es un formulario sencillo con almacenamiento básico.
 * **Pequeña:** se limita a un formulario, su guardado y su consulta.
 * **Testable:** se comprueba que los datos se guardan, se consultan y se actualizan.
+
 **Criterios de aceptación:**
 * Al acceder por primera vez, el usuario debe poder introducir sus datos básicos mediante un formulario.
 * La información debe guardarse en la base de datos.
 * El usuario debe poder consultar y actualizar sus datos personales.
+
 **Tamaño:** PEQUEÑO (Formulario sencillo y almacenamiento básico).
  
 **Prioridad:** MUY ALTA (Esencial para identificar al usuario y personalizar la app).
@@ -520,10 +560,12 @@ En este apartado de la Wiki se recogen las historias de usuario del proyecto. To
 * **Estimable:** consiste en introducir dos datos, validarlos y almacenarlos.
 * **Pequeña:** solo cubre la alarma más simple, sin repeticiones.
 * **Testable:** se comprueba que la alarma se guarda y aparece en el listado.
+
 **Criterios de aceptación:**
 * El usuario debe poder acceder a un apartado desde el que crear nuevas alarmas.
 * La aplicación debe permitir introducir una hora y una descripción.
 * Las alarmas creadas deben quedar guardadas y aparecer en el listado.
+
 **Tamaño:** PEQUEÑO (Introducir dos datos, validarlos y almacenarlos).
  
 **Prioridad:** MUY ALTA (Función principal para organizar actividades y base para funcionalidades posteriores).
@@ -541,11 +583,13 @@ En este apartado de la Wiki se recogen las historias de usuario del proyecto. To
 * **Estimable:** se conocen sus piezas: validación de credenciales, hash de contraseñas y sesiones.
 * **Pequeña:** aunque es grande, se limita a un único flujo (iniciar sesión y proteger el acceso) y cabe en un sprint.
 * **Testable:** se comprueba con credenciales correctas e incorrectas y con accesos sin sesión.
+
 **Criterios de aceptación:**
 * Pantalla de inicio de sesión con identificador y contraseña.
 * Validación de credenciales antes del acceso.
 * Contraseñas almacenadas de forma segura (hash) y acceso limitado según permisos.
 * Redirección a inicio de sesión si no se está autenticado.
+
 **Tamaño:** GRANDE (Implementación completa de autenticación y gestión de sesiones).
  
 **Prioridad:** MUY ALTA (Imprescindible para seguridad y privacidad).
@@ -563,11 +607,13 @@ En este apartado de la Wiki se recogen las historias de usuario del proyecto. To
 * **Estimable:** se conocen las piezas necesarias (síntesis de voz, ARIA, CSS accesible, persistencia y auditoría).
 * **Pequeña:** aunque es grande, se concentra en un único panel de ajustes y cabe en un sprint.
 * **Testable:** el contraste (WCAG 2.2 AA) y el tamaño de los botones (44x44 px) son medibles con herramientas de auditoría.
+
 **Criterios de aceptación:**
 * Panel desplegable de «Ajustes de letra, contraste y voz» (letra normal, grande 125%, muy grande 150%, alto contraste, lectura de voz, desactivar animaciones).
 * Preferencias guardadas persistentemente en `localStorage`.
 * Síntesis de voz para leer avisos en alto atenuando el sonido de la alarma.
 * Contraste de color satisface WCAG 2.2 AA. Botones de acción mínimos de 44x44px.
+
 **Tamaño:** GRANDE (Integrar Web Speech API, ARIA, CSS accesible, persistencia y auditoría de accesibilidad).
  
 **Prioridad:** MUY ALTA (Accesibilidad indispensable para pacientes de edad avanzada o con deterioro visual).
@@ -587,9 +633,11 @@ En este apartado de la Wiki se recogen las historias de usuario del proyecto. To
 * **Estimable:** consiste en comprobar si ya existe una alerta activa.
 * **Pequeña:** es una única comprobación antes de crear la alerta.
 * **Testable:** se pulsa varias veces el botón y se verifica que solo existe una alerta activa.
+
 **Criterios de aceptación:**
 * Mientras una alerta SOS siga sin atender, nuevas pulsaciones no generan alertas adicionales.
 * El paciente recibe confirmación de que su petición ha sido enviada.
+
 **Tamaño:** PEQUEÑO (Comprobar si existe alerta activa).
  
 **Prioridad:** ALTA (Aporta claridad crítica).
@@ -607,9 +655,11 @@ En este apartado de la Wiki se recogen las historias de usuario del proyecto. To
 * **Estimable:** el trabajo es claro: comprobar el rol y el vínculo antes de cambiar el estado.
 * **Pequeña:** se reduce a una verificación previa al cambio de estado.
 * **Testable:** se prueba con un supervisor no vinculado, con el propio paciente y sin sesión.
+
 **Criterios de aceptación:**
 * Solo un supervisor vinculado puede marcar como atendida la alerta.
 * Supervisor no vinculado, el propio paciente o persona sin sesión no pueden atenderla.
+
 **Tamaño:** PEQUEÑO (Comprobar rol y vínculo antes de cambiar estado).
  
 **Prioridad:** MUY ALTA (Evita que emergencias reales queden sin atender).
@@ -627,9 +677,11 @@ En este apartado de la Wiki se recogen las historias de usuario del proyecto. To
 * **Estimable:** consiste en comprobar la propiedad de la alarma antes de cada cambio.
 * **Pequeña:** una única comprobación aplicada a las operaciones de modificación.
 * **Testable:** se intenta modificar la alarma de otro usuario y se verifica el rechazo.
+
 **Criterios de aceptación:**
 * Un usuario solo puede modificar sus propias alarmas.
 * Intentos ajenos son rechazados.
+
 **Tamaño:** PEQUEÑO (Comprobar propiedad de la alarma).
  
 **Prioridad:** ALTA (Evita tomas olvidadas por error de terceros).
@@ -647,10 +699,12 @@ En este apartado de la Wiki se recogen las historias de usuario del proyecto. To
 * **Estimable:** son tres reglas de validación conocidas.
 * **Pequeña:** se reduce a validar datos y manejar errores.
 * **Testable:** cada regla se comprueba con entradas inválidas concretas.
+
 **Criterios de aceptación:**
 * Rechazar horas inexistentes/mal formato.
 * Rechazar fechas inexistentes o pasadas (se admite día anterior).
 * Rechazar alarmas sin descripción.
+
 **Tamaño:** PEQUEÑO (Validación de datos y manejo de errores).
  
 **Prioridad:** MEDIA (Ayuda al usuario).
@@ -668,9 +722,11 @@ En este apartado de la Wiki se recogen las historias de usuario del proyecto. To
 * **Estimable:** los casos conflictivos (fines de semana y cambios de hora) están identificados, de modo que se puede estimar el cálculo de fechas.
 * **Pequeña:** se limita a calcular correctamente la siguiente fecha de una alarma.
 * **Testable:** se comprueba con casos concretos, como una alarma de L-V iniciada en domingo o un cambio de horario.
+
 **Criterios de aceptación:**
 * Alarma de L-V iniciada en S-D suena primero el lunes.
 * Cambios de horario verano/invierno no saltan días ni duplican avisos.
+
 **Tamaño:** MEDIANO (Cálculo complejo de fechas).
  
 **Prioridad:** ALTA (Afecta directamente al tratamiento).
@@ -688,9 +744,11 @@ En este apartado de la Wiki se recogen las historias de usuario del proyecto. To
 * **Estimable:** se trata de una consulta filtrada por tiempo.
 * **Pequeña:** el filtro de 6 horas acota el alcance a una única lista.
 * **Testable:** se comprueba con tomas dentro y fuera de las 6 horas y con tomas ya confirmadas.
+
 **Criterios de aceptación:**
 * Mostrar tomas sin confirmar de las últimas 6 horas al abrir la app.
 * Tomas más antiguas o ya confirmadas no aparecen.
+
 **Tamaño:** PEQUEÑO (Consulta filtrada por tiempo).
  
 **Prioridad:** ALTA (Permite recuperar medicación olvidada).
@@ -708,9 +766,11 @@ En este apartado de la Wiki se recogen las historias de usuario del proyecto. To
 * **Estimable:** consiste en una consulta sobre registros de toma de los familiares vinculados.
 * **Pequeña:** el filtro de 24 horas acota el alcance.
 * **Testable:** se comprueba con tomas dentro y fuera de la ventana y con tomas confirmadas.
+
 **Criterios de aceptación:**
 * Panel muestra recordatorios sin confirmar de las últimas 24 horas de familiares vinculados.
 * Tomas más antiguas o confirmadas no aparecen.
+
 **Tamaño:** PEQUEÑO (Consulta sobre registros de toma).
  
 **Prioridad:** ALTA (Permite reaccionar a una medicación olvidada).
@@ -728,10 +788,12 @@ En este apartado de la Wiki se recogen las historias de usuario del proyecto. To
 * **Estimable:** solo requiere leer datos y calcular el IMC.
 * **Pequeña:** es una pantalla de consulta sin edición.
 * **Testable:** se comprueba el cálculo del IMC, los datos vacíos y la visibilidad solo para el propio paciente.
+
 **Criterios de aceptación:**
 * Mostrar datos o guion si están vacíos.
 * IMC calculado correctamente.
 * Solo visible para el propio paciente (supervisor accede a través de la historia 17).
+
 **Tamaño:** PEQUEÑO (Lectura y cálculo de IMC).
  
 **Prioridad:** MEDIA (Útil, no imprescindible).
@@ -749,19 +811,19 @@ En este apartado de la Wiki se recogen las historias de usuario del proyecto. To
 * **Estimable:** se trata de una consulta filtrada por fechas.
 * **Pequeña:** se limita a un listado con un periodo por defecto.
 * **Testable:** se comprueba el periodo por defecto de 30 días y el manejo de periodos no válidos.
+
 **Criterios de aceptación:**
 * Registro por defecto de los últimos 30 días (fecha, hora, medicamento, confirmación).
 * Manejo de periodos no válidos usando valor por defecto.
+
 **Tamaño:** PEQUEÑO (Consulta filtrada por fechas).
  
 **Prioridad:** MEDIA (Complementa gráfica de adherencia).
  
 ---
  
-## Bloque F y G Unificados: Funciones Avanzadas, Integración Móvil y Servidor
- 
-> Se han unificado las historias de usuario redundantes o evolucionadas entre los sprints para mantener la coherencia del Backlog, renumerando los elementos del 33 al 47.
- 
+## Bloque F y G: Funciones Avanzadas, Integración Móvil y Servidor
+
 ---
  
 ### Historia 33. Cancelar un SOS accidental
@@ -775,11 +837,13 @@ En este apartado de la Wiki se recogen las historias de usuario del proyecto. To
 * **Estimable:** el trabajo se reduce a una cuenta atrás y un botón.
 * **Pequeña:** es un cambio acotado en la pantalla del paciente.
 * **Testable:** se comprueba cancelando y sin cancelar, y verificando en cada caso si se envía la alerta.
+
 **Criterios de aceptación:**
 * Al pulsar SOS aparece una cuenta atrás de 3 segundos con un botón grande «Cancelar».
 * Si cancela, no se envía alerta.
 * Si no cancela, la alerta se envía al terminar la cuenta atrás y aplican avisos de la historia 3.
 * Cuenta atrás leída en voz alta (historia 23).
+
 **Tamaño:** PEQUEÑO (Cuenta atrás y botón).
  
 **Prioridad:** MEDIA (Evita falsas alarmas).
@@ -797,11 +861,13 @@ En este apartado de la Wiki se recogen las historias de usuario del proyecto. To
 * **Estimable:** se conocen sus piezas: servicio, pantalla, gráfica y recordatorio.
 * **Pequeña:** se acota a dos métricas con una gráfica de 14 días.
 * **Testable:** los rangos (sueño de 0 a 24, ánimo de 1 a 5) y la edición del mismo día son comprobables.
+
 **Criterios de aceptación:**
 * Registro de horas de sueño (0-24) y estado de ánimo (1-5), modificables el mismo día.
 * Gráfica de últimos 14 días.
 * Recordatorio diario a hora configurable.
 * Supervisor solo consulta en modo lectura.
+
 **Tamaño:** MEDIANO (Servicio, pantalla, gráficas y recordatorio).
  
 **Prioridad:** MEDIA (Aporta valor, no imprescindible).
@@ -819,10 +885,12 @@ En este apartado de la Wiki se recogen las historias de usuario del proyecto. To
 * **Estimable:** consiste en guardar datos al atender y mostrar una lista.
 * **Pequeña:** se limita a un registro y una consulta de 30 días.
 * **Testable:** se comprueba que se guardan fecha, hora y supervisor, y que solo se ven pacientes vinculados.
+
 **Criterios de aceptación:**
 * Guardar fecha, hora y supervisor que atendió al marcar alerta.
 * Consulta de alertas atendidas en los últimos 30 días.
 * Visibilidad limitada a pacientes vinculados.
+
 **Tamaño:** PEQUEÑO (Guardar datos y mostrar lista).
  
 **Prioridad:** MEDIA (Mejora coordinación).
@@ -840,10 +908,12 @@ En este apartado de la Wiki se recogen las historias de usuario del proyecto. To
 * **Estimable:** se conocen sus tareas: base de datos, despliegue, migraciones y HTTPS.
 * **Pequeña:** aunque es grande, se limita a un único cambio de infraestructura que cabe en un sprint.
 * **Testable:** se verifica la sincronización de la sesión iniciando sesión desde distintos dispositivos.
+
 **Criterios de aceptación:**
 - Un usuario puede iniciar sesión con la misma cuenta desde distintos dispositivos y ver la misma información sincronizada en tiempo real.
 - El servicio está accesible sin encendido manual, se recupera tras reinicio del servidor y la comunicación viaja cifrada (HTTPS).
 - Al crear, editar o eliminar una alarma o dato, el cambio se procesa y persiste en el servidor central.
+
 **Tamaño:** GRANDE (Requiere configurar base de datos, desplegar servidor, migraciones y asegurar acceso HTTPS).
  
 **Prioridad:** MUY ALTA (Es la base estructural imprescindible para notificaciones móviles y fiabilidad).
@@ -861,12 +931,14 @@ En este apartado de la Wiki se recogen las historias de usuario del proyecto. To
 * **Estimable:** se conocen sus piezas: adaptación de la interfaz, Capacitor, Service Worker, manifiesto y pantalla sin conexión.
 * **Pequeña:** aunque es grande, se limita a empaquetar y a instalar la aplicación, y cabe en un sprint.
 * **Testable:** se comprueba realizando la instalación en un dispositivo móvil y abriendo el icono.
+
 **Criterios de aceptación:**
 - La aplicación se puede instalar en móviles mediante APK o guardando la PWA instalable y se abre desde un icono propio.
 - El icono abre la aplicación a pantalla completa en modo independiente (*standalone*), manteniendo sesión iniciada (cookies persistentes de 30 días).
 - Se conservan funciones (SOS, alarmas, panel) y accesibilidad de historia 23, adaptado a interfaz móvil.
 - Si falla la conexión a internet al navegar, el Service Worker sirve la pantalla de contingencia `/offline` con botón de reintento y acceso telefónico directo al 112.
 - Las llamadas a `/api/*` (datos de salud, SOS) se excluyen de la caché para garantizar información médica en vivo.
+
 **Tamaño:** GRANDE (Adaptar interfaz, compilar con Capacitor, implementar Service Worker, manifest y offline).
  
 **Prioridad:** MUY ALTA (Experiencia de usuario móvil indispensable y base para notificaciones).
@@ -884,10 +956,12 @@ En este apartado de la Wiki se recogen las historias de usuario del proyecto. To
 * **Estimable:** se conocen sus tareas: plugin, permisos, programación y reprogramación de alarmas.
 * **Pequeña:** aunque es grande, se limita a programar las alarmas existentes en el sistema, y cabe en un sprint.
 * **Testable:** se comprueba con una alarma programada, el móvil bloqueado y tras reiniciarlo.
+
 **Criterios de aceptación:**
 - Con alarma programada, al llegar la hora el aviso suena y vibra ininterrumpidamente (notificación local nativa) incluso con pantalla bloqueada o app cerrada.
 - Al tocar la notificación se abre el aviso con opciones como «Ya lo hice» y «Posponer», registrando la toma.
 - Reprogramación automática ante reinicios del móvil o cambios en la alarma.
+
 **Tamaño:** GRANDE (Requiere desarrollo específico en Capacitor para permisos de batería y notificaciones nativas).
  
 **Prioridad:** MUY ALTA (Supera el mayor riesgo de diseño: sin esto los avisos no son fiables).
@@ -905,10 +979,12 @@ En este apartado de la Wiki se recogen las historias de usuario del proyecto. To
 * **Estimable:** se conocen sus piezas: Firebase, tokens de dispositivo y backend de envío.
 * **Pequeña:** aunque es grande, se limita a un único tipo de aviso (el SOS) y cabe en un sprint.
 * **Testable:** se mide el tiempo (menos de 10 segundos) con un móvil real, con la app cerrada o bloqueada.
+
 **Criterios de aceptación:**
 - Cuando el paciente pulsa SOS, el servidor reenvía la alerta vía Firebase y el móvil del supervisor recibe la notificación Push en menos de 10 segundos, con app cerrada o bloqueada.
 - Notificación con sonido de prioridad alta que abre el panel al tocarla, mostrando solo el nombre (por privacidad en bloqueo).
 - Solo recibe notificación el supervisor vinculado (y solo 1 vez por alerta, historia 24).
+
 **Tamaño:** GRANDE (Involucra Firebase Cloud Messaging, tokens y backend).
  
 **Prioridad:** MUY ALTA (Resuelve la mayor debilidad del sistema original para emergencias).
@@ -926,10 +1002,12 @@ En este apartado de la Wiki se recogen las historias de usuario del proyecto. To
 * **Estimable:** consiste en elegir y colocar recursos visuales.
 * **Pequeña:** se limita a aplicar la marca en las pantallas y en los iconos.
 * **Testable:** se comprueba que nombre y logo aparecen en cada pantalla y que se respetan los contrastes.
+
 **Criterios de aceptación:**
 * Nombre y logo aparecen en inicio de sesión, pantalla de inicio e icono de app (historia 37).
 * Respetan contrastes (historia 23).
 * Incluye iconos adaptativos (*maskable*) y diversas resoluciones para PWA y app móvil.
+
 **Tamaño:** PEQUEÑO (Elegir y colocar recursos visuales).
  
 **Prioridad:** BAJA (Mejora imagen, no funcionalidad).
@@ -947,11 +1025,13 @@ En este apartado de la Wiki se recogen las historias de usuario del proyecto. To
 * **Estimable:** consiste en mover formularios y conectar un botón.
 * **Pequeña:** el cambio está acotado a una pantalla y un botón.
 * **Testable:** se comprueba que se puede modificar, que se actualiza la pantalla principal y que el supervisor no accede.
+
 **Criterios de aceptación:**
 * Botón «Modificar datos» en pantalla principal abre pantalla específica (historia 31).
 * Se pueden modificar altura, sangre, alergias y peso (ver historia 11).
 * Al guardar, pantalla principal muestra datos actualizados.
 * Supervisor no accede a esta pantalla.
+
 **Tamaño:** PEQUEÑO (Mover formularios y conectar botón).
  
 **Prioridad:** MEDIA (Mejora claridad).
@@ -969,10 +1049,12 @@ En este apartado de la Wiki se recogen las historias de usuario del proyecto. To
 * **Estimable:** consiste en eliminar la relación y verificar los permisos resultantes.
 * **Pequeña:** es una única operación sobre el vínculo.
 * **Testable:** se comprueba que el supervisor desvinculado pierde datos, alertas y pestaña, y que necesita un código nuevo para volver.
+
 **Criterios de aceptación:**
 * Consulta de lista de supervisores vinculados y opción de desvincular tras confirmación.
 * Supervisor desvinculado deja de ver datos (historias 15, 17 y 30), recibir alertas (historias 2 y 39) y pierde la pestaña en su panel (historia 18).
 * Para volver a vincularse, necesita un código nuevo (historia 16).
+
 **Tamaño:** PEQUEÑO (Eliminar relación y verificar permisos).
  
 **Prioridad:** ALTA (Derecho básico de privacidad).
@@ -990,10 +1072,12 @@ En este apartado de la Wiki se recogen las historias de usuario del proyecto. To
 * **Estimable:** se conocen sus piezas: permisos de cámara y lógica de backend.
 * **Pequeña:** se limita a la captura del código y a su envío al sistema.
 * **Testable:** se comprueba escaneando el QR del paciente entre dos móviles.
+
 **Criterios de aceptación:**
 - Paciente muestra QR/credenciales.
 - Escaneo con cámara o ingreso manual envía petición al sistema.
 - Cuentas vinculadas permanentemente en servidor central.
+
 **Tamaño:** MEDIANO (Integrar permisos de cámara y lógica backend).
  
 **Prioridad:** ALTA (Flexibilidad para usuarios).
@@ -1011,10 +1095,12 @@ En este apartado de la Wiki se recogen las historias de usuario del proyecto. To
 * **Estimable:** se conocen sus piezas: tarea periódica y conexión con las notificaciones Push.
 * **Pequeña:** se limita a un único tipo de aviso con una condición temporal.
 * **Testable:** se comprueba con una toma sin confirmar a los 15 minutos y verificando que llega un único aviso.
+
 **Criterios de aceptación:**
 - Paciente con alarma programada cuya hora ha pasado.
 - Cronjob del servidor detecta más de 15 min sin confirmación.
 - Envío automático de alerta Push al supervisor informando del olvido.
+
 **Tamaño:** MEDIANO (Cronjob y conexión a Push).
  
 **Prioridad:** MEDIA (Capa de seguridad pasiva útil).
@@ -1032,10 +1118,12 @@ En este apartado de la Wiki se recogen las historias de usuario del proyecto. To
 * **Estimable:** consiste en unos controles en la interfaz y un filtro en el servidor.
 * **Pequeña:** se reduce a guardar preferencias y consultarlas antes de enviar.
 * **Testable:** se comprueba que las notificaciones desactivadas no se envían y que el SOS no puede apagarse.
+
 **Criterios de aceptación:**
 - Acceso a configuración en perfil para desactivar notificaciones opcionales (se guarda en servidor).
 - Sistema deja de enviar desactivadas.
 - Notificaciones SOS siempre activas sin poder apagarse.
+
 **Tamaño:** PEQUEÑO (Controles frontend y filtro backend).
  
 **Prioridad:** BAJA (Mejora UX sin afectar función base).
@@ -1053,10 +1141,12 @@ En este apartado de la Wiki se recogen las historias de usuario del proyecto. To
 * **Estimable:** sus tres partes (interfaz del paciente, modelo de base de datos y vista del supervisor) son conocidas.
 * **Pequeña:** se limita a un botón, un registro diario y su visualización.
 * **Testable:** se comprueba que el evento se registra, que aparece en el historial de 14 días y que el supervisor lo ve sin recargar.
+
 **Criterios de aceptación:**
 - Paciente accede al panel y pulsa botón «Estoy bien».
 - Evento registrado en historial visual (14 días).
 - Estado actualizado instantáneamente para supervisor sin recargar página.
+
 **Tamaño:** MEDIANO (Interfaz paciente, modelo BBDD y visor supervisor).
  
 **Prioridad:** ALTA (Funcionalidad proactiva que previene emergencias silenciosas).
@@ -1074,10 +1164,12 @@ En este apartado de la Wiki se recogen las historias de usuario del proyecto. To
 * **Estimable:** consiste en una evaluación periódica y un disparo de notificación Push.
 * **Pequeña:** se limita a una comprobación diaria por paciente y a un único aviso.
 * **Testable:** se comprueba con una hora límite superada sin registro «Estoy bien» y verificando que llega el aviso.
+
 **Criterios de aceptación:**
 - Paciente tiene hora límite diaria para Check-in.
 - Cronjob detecta hora superada sin registro «Estoy bien».
 - Envío automático de alerta Push al supervisor.
+
 **Tamaño:** MEDIANO (Evaluación cronjob y disparo Push).
  
 **Prioridad:** ALTA (Cierra ciclo del Check-in dando valor preventivo automático).
