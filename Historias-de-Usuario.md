@@ -89,21 +89,21 @@ En este apartado de la Wiki se recogen las historias de usuario del proyecto. To
 **[COMPLETADA] 1. Como usuario dependiente, en una situación de emergencia quiero pulsar un botón SOS en la página web para enviar una señal de auxilio inmediata al sistema.**
  
 **Descripción (justificación INVEST):**
-* **Independiente:** es la función de auxilio principal y se desarrolla sin depender del resto de funcionalidades de la aplicación.
-* **Negociable:** fija el qué (pedir ayuda al instante) y el para qué (auxilio), pero deja abierto el diseño del botón y el modo de envío.
-* **Valiosa:** permite a una persona en riesgo solicitar ayuda inmediata desde un botón accesible en todo momento.
-* **Estimable:** el trabajo se reduce a una parte visual sencilla y al envío de la señal al backend con control de errores.
-* **Pequeña:** se limita a un botón, una petición al servidor y la creación de una alerta, por lo que cabe en un sprint.
-* **Testable:** se puede verificar que la alerta llega al panel del supervisor.
+* **Independiente:** constituye el módulo principal de auxilio y se desarrolla y prueba de forma autónoma (creación de la alerta mediante petición al backend y registro en base de datos), sin acoplarse al resto de funcionalidades de la aplicación.
+* **Negociable:** fija el qué (emitir una señal de auxilio inmediata) y el para qué (solicitar ayuda en una emergencia), pero deja abierto el diseño visual del botón, su ubicación exacta en la interfaz y el protocolo de envío al servidor.
+* **Valiosa:** aporta un valor crítico de seguridad, ya que permite a una persona dependiente en situación de riesgo solicitar ayuda inmediata con un solo toque desde un botón visible en todo momento.
+* **Estimable:** el alcance técnico está claramente acotado entre una interfaz sencilla en la pantalla principal, la llamada asíncrona al endpoint del backend, el registro de la alerta y el control de errores de red.
+* **Pequeña:** se limita a un único flujo (pulsación del botón, petición al servidor, creación del registro de alerta activa y gestión de fallo), por lo que se implementa y valida cómodamente en un sprint.
+* **Testable:** se puede verificar comprobando que, tras pulsar el botón con sesión iniciada, la alerta se registra con fecha y hora y queda disponible para los supervisores vinculados, y que ante un fallo de red se activa la contingencia prevista.
 
 **Criterios de aceptación:**
 * El botón SOS debe ser visible, de un color llamativo y accesible siempre desde la pantalla principal del paciente, sin tener que entrar en otros apartados.
 * Al pulsarlo con la sesión iniciada, se crea una alerta activa con su fecha y hora, que aparece en el panel de los supervisores vinculados al paciente (ver historia 2).
 * Si el envío falla, se aplican los avisos de error y el botón «Llamar al 112» definidos en la historia 3.
 
-**Tamaño:** MEDIANO (Su mayor complejidad reside en el envío de la señal al backend y en el control de errores; sin embargo, la parte visual no es tan complicada)
+**Tamaño:** MEDIANO (Su dificultad es moderada: la parte visual es sencilla, pero requiere implementar la petición asíncrona al backend, la persistencia de la alerta con marca temporal y el control robusto de errores de red o servidor para no dejar al paciente sin respuesta en una emergencia.)
  
-**Prioridad:** MUY ALTA (Ya que se trata de una aplicación de salud, es vital que tenga un sistema de llamada de emergencia por si se diera una situación en la que el usuario necesita auxilio)
+**Prioridad:** MUY ALTA (Al tratarse de una aplicación orientada a la salud y al cuidado de personas dependientes, disponer de un sistema de llamada de emergencia inmediato es vital para atender situaciones críticas.)
  
 ---
  
@@ -112,21 +112,21 @@ En este apartado de la Wiki se recogen las historias de usuario del proyecto. To
 **[COMPLETADA] 2. Como usuario supervisor, quiero ver un panel interactivo que se actualice en tiempo real para conocer el estado de las alertas de mi familiar al instante.**
  
 **Descripción (justificación INVEST):**
-* **Independiente:** es un módulo autónomo de monitoreo; puede construirse y probarse simulando el envío de señales, sin esperar al resto de pantallas.
-* **Negociable:** el objetivo está claro, pero la apariencia visual y la tecnología de actualización en tiempo real se pueden consensuar según las necesidades del equipo.
-* **Valiosa:** permite una intervención inmediata ante emergencias gracias a las notificaciones y los indicadores sonoros.
-* **Estimable:** la única parte nueva para el equipo es la actualización sin recargar, lo que permite acotar el esfuerzo.
-* **Pequeña:** se centra en una única pantalla que consulta y muestra las alertas de los dependientes vinculados.
-* **Testable:** tiene criterios medibles (menos de 10 segundos, sin recargar) que se comprueban enviando alertas de prueba.
+* **Independiente:** es un módulo autónomo de monitorización que puede construirse y probarse simulando alertas en la base de datos o mediante peticiones de prueba, sin esperar a la interfaz del paciente.
+* **Negociable:** define la necesidad de ver las alertas al instante y recibir aviso visual y sonoro, pero deja abierta la disposición visual del panel y la técnica de actualización automática (polling periódico, eventos del servidor o WebSockets).
+* **Valiosa:** permite al supervisor detectar emergencias en cuestión de segundos e intervenir de inmediato gracias a los indicadores visuales y sonoros.
+* **Estimable:** el equipo conoce las piezas implicadas (consulta filtrada por vínculos en el backend, actualización periódica del DOM sin recargar y reproducción de audio), lo que permite estimar el esfuerzo con precisión.
+* **Pequeña:** se centra en una única vista de supervisión que consulta y muestra en vivo las alertas activas de los dependientes vinculados, cabiendo perfectamente en un sprint.
+* **Testable:** tiene criterios objetivos y medibles (recepción en menos de 10 segundos sin recargar la página, aviso sonoro y filtrado por vínculo) que se comprueban con alertas de prueba.
 
 **Criterios de aceptación:**
 * El usuario supervisor debe recibir una notificación en el panel, en menos de 10 segundos y sin recargar la página, si algún familiar manda una alerta (con el panel abierto).
 * El usuario supervisor debe ser avisado con una alarma sonora y con una interfaz visual en caso de recibir una alerta.
 * El panel solo muestra alertas de los familiares dependientes vinculados a ese supervisor.
 
-**Tamaño:** MEDIANO (La actualización automática del panel sin recargar la página es un aspecto completamente nuevo para nosotros y, además, debe estar conectada con la aplicación del familiar)
+**Tamaño:** MEDIANO (Su dificultad reside en la actualización automática y fluida del panel sin recargar la página, la gestión de la reproducción sonora en el navegador y el filtrado estricto de alertas según los vínculos entre cuentas.)
  
-**Prioridad:** MUY ALTA (La historia de usuario anterior no tiene sentido sin esta segunda historia de usuario, puesto que de nada sirve mandar una alerta de emergencia si nadie la recibe. Por lo tanto, es vital su implementación)
+**Prioridad:** MUY ALTA (El sistema de emergencias del paciente pierde su utilidad si no existe un panel receptor que avise al instante al supervisor, por lo que su implementación es imprescindible.)
  
 ---
  
@@ -135,20 +135,20 @@ En este apartado de la Wiki se recogen las historias de usuario del proyecto. To
 **[COMPLETADA] 3. Como usuario dependiente, quiero recibir una confirmación cuando mi señal SOS haya sido enviada correctamente para saber que mi petición de ayuda ha sido recibida.**
  
 **Descripción (justificación INVEST):**
-* **Independiente:** solo define la respuesta del sistema tras activar el auxilio y no interfiere con otros componentes de la aplicación.
-* **Negociable:** exige informar del resultado, pero permite adaptar la forma gráfica en que se muestra el mensaje en pantalla.
-* **Valiosa:** aporta tranquilidad inmediata en un momento de crisis y evita pulsar el botón de nuevo por incertidumbre.
-* **Estimable:** se limita a mostrar un mensaje en la interfaz según la respuesta del servidor.
-* **Pequeña:** tiene una complejidad reducida, con solo dos casos: éxito y error.
-* **Testable:** se valida directamente forzando respuestas de éxito o de error desde el servidor.
+* **Independiente:** solo regula la respuesta visual y la gestión de errores tras accionar el auxilio, por lo que puede desarrollarse y probarse de forma aislada simulando respuestas de éxito, error o retardo del servidor.
+* **Negociable:** exige informar con claridad del resultado del envío y ofrecer una alternativa ante fallo, pero deja abierto el estilo visual del mensaje y del botón de llamada de emergencia.
+* **Valiosa:** aporta tranquilidad inmediata al paciente en un momento de crisis, evita pulsaciones repetidas por incertidumbre y ofrece una vía directa al 112 si no hay conectividad.
+* **Estimable:** el trabajo está completamente acotado a manejar los estados de la promesa de envío (éxito, error HTTP/red y timeout de 5 segundos) y actualizar la interfaz.
+* **Pequeña:** tiene una complejidad muy reducida, limitada a dos desenlaces claros (confirmación o contingencia con acceso telefónico al 112).
+* **Testable:** se valida directamente forzando respuestas de éxito, errores del servidor, cortes de red o latencias superiores a 5 segundos.
 
 **Criterios de aceptación:**
 * Si la alerta se ha enviado correctamente, la aplicación muestra el mensaje «Aviso enviado. Tu supervisor ha sido notificado.»
 * Si el envío falla (sin conexión, sesión caducada o error del servidor) o tarda más de 5 segundos, la aplicación muestra un mensaje de error y el botón «Llamar al 112». Los 5 segundos se cuentan desde que se envía la alerta (si hay cuenta atrás de cancelación, desde que termina; ver historia 33).
 
-**Tamaño:** PEQUEÑO (Su complejidad es reducida, ya que se limita a mostrar un mensaje o notificación en la interfaz del cliente al recibir la respuesta afirmativa)
+**Tamaño:** PEQUEÑO (Su dificultad es baja, ya que se limita a evaluar el resultado y el tiempo de respuesta de la petición al servidor para mostrar el aviso de confirmación o la alternativa de llamada al 112 en la interfaz.)
  
-**Prioridad:** ALTA (Esta historia de usuario es importante pues proporciona certeza e información al usuario en un momento de crisis es fundamental para confirmar que la ayuda está en camino y evitar que vuelva a accionar el botón por incertidumbre)
+**Prioridad:** ALTA (Proporcionar certeza al usuario en una situación de crisis es fundamental para reducir la angustia, evitar reintentos innecesarios y garantizar una salida segura si falla la conexión.)
  
 ---
  
@@ -157,21 +157,21 @@ En este apartado de la Wiki se recogen las historias de usuario del proyecto. To
 **[COMPLETADA] 4. Como usuario supervisor, quiero poder marcar una alerta como atendida para indicar que ya he gestionado la situación.**
  
 **Descripción (justificación INVEST):**
-* **Independiente:** gestiona el cambio de estado de las alertas de forma autónoma, sin depender de otras funcionalidades.
-* **Negociable:** fija que la alerta pase a «Atendida», pero deja abierto cómo se presenta la opción al supervisor.
-* **Valiosa:** permite al supervisor cerrar la emergencia y evita el trabajo duplicado entre supervisores.
-* **Estimable:** el esfuerzo es claro, ya que consiste en actualizar el estado de un registro.
-* **Pequeña:** su complejidad se limita a esa actualización, por lo que se completa en pocos días.
-* **Testable:** se comprueba viendo la actualización instantánea en la pantalla y en la base de datos.
+* **Independiente:** gestiona únicamente la transición de estado de una alerta existente en la base de datos y su reflejo en pantalla, pudiendo probarse con alertas de prueba sin depender de otros módulos.
+* **Negociable:** fija que la alerta pase a estado «Atendida» conservando su marca temporal original, pero deja abierto el diseño del botón o control de cierre en la tarjeta de alerta.
+* **Valiosa:** permite al supervisor cerrar formalmente la emergencia, silenciar la alarma en curso y evitar que otros supervisores dupliquen esfuerzos sobre un incidente ya resuelto.
+* **Estimable:** el esfuerzo es predecible y acotado: un botón en la interfaz, una petición de actualización al backend y el cambio de estado en base de datos.
+* **Pequeña:** se limita a una única operación de actualización de estado sobre el registro de alerta, por lo que se completa rápidamente dentro de un sprint.
+* **Testable:** se comprueba pulsando la opción sobre una alerta activa y verificando que su estado cambia inmediatamente en la interfaz y en la base de datos, conservando la fecha y hora de emisión.
 
 **Criterios de aceptación:**
 * El supervisor debe ver una opción de «Marcar como atendida» en cada alerta activa y, al pulsarla, el estado de la alerta pasa inmediatamente a «Atendida» (en pantalla y en la base de datos).
 * La alerta conserva la fecha y hora en que se emitió (la fecha y hora de atención y el supervisor que la atendió se registran en la historia 35).
 * Solo un supervisor vinculado al paciente puede atender la alerta (ver historia 25).
 
-**Tamaño:** PEQUEÑO (Solo requiere modificar el estado de la alerta en el sistema)
+**Tamaño:** PEQUEÑO (Su dificultad es baja porque solo implica añadir un control de acción en el panel y un endpoint que actualice el estado de la alerta en la base de datos.)
  
-**Prioridad:** ALTA (Se trata de una medida vital para coordinar la gestión de emergencias por parte del usuario supervisor, evitando así la duplicidad de trabajo entre supervisores)
+**Prioridad:** ALTA (Es una medida esencial para coordinar la gestión de emergencias y evitar duplicidad de actuaciones cuando hay más de un supervisor pendiente.)
  
 ---
  
@@ -182,20 +182,20 @@ En este apartado de la Wiki se recogen las historias de usuario del proyecto. To
 **[COMPLETADA] 5. Como usuario, quiero que la aplicación guarde toda mi información y configuración para no perder mis datos si el programa se reinicia.**
  
 **Descripción (justificación INVEST):**
-* **Independiente:** aborda el almacenamiento persistente del perfil y las preferencias sin acoplarse a la parte visual de la interfaz.
-* **Negociable:** exige no perder datos, pero no impone qué tecnología de almacenamiento usar.
-* **Valiosa:** evita que el usuario tenga que reintroducir sus datos constantemente.
-* **Estimable:** la parte compleja, crear una base de datos que no cambie aunque la aplicación se cierre, está bien delimitada.
-* **Pequeña:** se centra únicamente en guardar y recuperar la información existente.
-* **Testable:** se prueba modificando información, cerrando la app y verificando que se recupera.
+* **Independiente:** aborda la capa de almacenamiento persistente de usuarios, alarmas y preferencias de forma desacoplada de la interfaz gráfica, pudiendo verificarse mediante pruebas de base de datos y API.
+* **Negociable:** exige garantizar que no se pierdan datos tras cierres o reinicios, pero deja abierta la elección del motor de base de datos, el ORM y la estructura interna de tablas.
+* **Valiosa:** evita que el usuario pierda su historial, configuración y alarmas médicas cada vez que cierra la aplicación o se reinicia el servidor.
+* **Estimable:** la complejidad está bien definida en torno al diseño del esquema relacional, la inicialización de tablas y la lectura/escritura transaccional.
+* **Pequeña:** se centra únicamente en asegurar el guardado y la recuperación persistente de las entidades del sistema, con un alcance asumible en un sprint.
+* **Testable:** se verifica creando o modificando datos, reiniciando el servidor o la aplicación y comprobando que toda la información se recupera intacta.
 
 **Criterios de aceptación:**
 * Si se cierra la aplicación o se reinicia el servidor, no se deben perder los datos.
 * Se debe poder modificar la información personal por si hubiera algún cambio (ver historia 20).
 
-**Tamaño:** MEDIANO (La parte compleja es la creación de una base de datos que no cambie aunque la aplicación se cierre)
+**Tamaño:** MEDIANO (Su dificultad es moderada, ya que requiere diseñar el esquema relacional de la base de datos, gestionar las conexiones y asegurar la integridad transaccional de los datos ante reinicios.)
  
-**Prioridad:** MUY ALTA (Es fundamental para que un usuario pueda utilizar la aplicación, pues en caso contrario, no se guardarían los datos personales y, además, se perdería información crucial)
+**Prioridad:** MUY ALTA (Sin persistencia real la aplicación sería inutilizable en el día a día, pues se perderían perfiles, configuraciones y recordatorios médicos críticos.)
  
 ---
  
@@ -204,20 +204,20 @@ En este apartado de la Wiki se recogen las historias de usuario del proyecto. To
 **[COMPLETADA] 6. Como usuario, quiero que el sistema mande una alerta a la hora programada de la alarma para que me avise en el momento exacto.**
  
 **Descripción (justificación INVEST):**
-* **Independiente:** es un mecanismo de tiempo propio que actúa mientras la aplicación está abierta, separado del resto de módulos.
-* **Negociable:** fija el momento exacto del aviso, pero deja abierta la forma de presentarlo (mensaje visual, sonido, voz).
-* **Valiosa:** asegura el cumplimiento de rutinas médicas o avisos importantes, con un valor práctico diario.
-* **Estimable:** la lógica se centra en la gestión del reloj del dispositivo y en la activación de avisos, lo que permite estimarla.
-* **Pequeña:** es la historia más grande de su bloque, pero se limita a un único flujo (disparar el aviso a la hora) y cabe en un sprint.
-* **Testable:** se verifica programando un aviso a una hora concreta y comprobando que se dispara.
+* **Independiente:** constituye un motor de comprobación temporal propio en el cliente mientras la aplicación está abierta, que puede probarse con alarmas simuladas sin depender de otros módulos.
+* **Negociable:** fija el disparo puntual del aviso a la hora programada, pero deja abierta la forma visual del aviso, el sonido utilizado y el mecanismo de comprobación del reloj.
+* **Valiosa:** garantiza que el usuario reciba a tiempo recordatorios vitales como la toma de medicación o citas médicas, dando sentido práctico a la creación de alarmas.
+* **Estimable:** las tareas técnicas están identificadas (comprobación periódica de la hora, control de duplicados en el minuto, reproducción de audio con manejo de bloqueo del navegador y aviso visual/oral).
+* **Pequeña:** aunque es de tamaño grande por la gestión de tiempo real y audio en navegador, se acota a un único flujo (disparar una alarma activa a su hora) que cabe en un sprint.
+* **Testable:** se verifica programando una alarma para el minuto siguiente y comprobando que se dispara el aviso visual, el sonido (o el botón de activación si el navegador lo bloquea) y la lectura en voz alta si está activa.
 
 **Criterios de aceptación:**
 * La alarma debe sonar a la hora programada con la aplicación abierta; si el navegador bloquea el sonido, la pantalla ofrece un botón para activarlo.
 * El aviso debe mostrarse como un mensaje visual destacado en pantalla y con sonido, y leerse en voz alta si el usuario lo tiene activado (ver historia 23).
 
-**Tamaño:** GRANDE (Lo más complicado es la gestión del reloj del sistema y la activación de notificaciones/sonidos a la hora precisa)
+**Tamaño:** GRANDE (Su dificultad es alta porque implica sincronizar un motor de tiempo en el cliente sin disparar avisos duplicados, sortear las políticas de reproducción automática de audio de los navegadores y coordinar aviso visual, sonoro y síntesis de voz.)
  
-**Prioridad:** MUY ALTA (Recuerda a los usuarios acciones vitales como la ingesta de medicamentos o las citas médicas, y crear alarmas no tendría valor si después no suenan)
+**Prioridad:** MUY ALTA (Es el núcleo funcional de los recordatorios médicos: crear alarmas carecería de valor si el sistema no avisase en el momento exacto.)
  
 ---
  
@@ -226,21 +226,21 @@ En este apartado de la Wiki se recogen las historias de usuario del proyecto. To
 **[COMPLETADA] 7. Como usuario, quiero poder activar y desactivar mis alarmas para decidir cuándo quiero recibir sus avisos.**
  
 **Descripción (justificación INVEST):**
-* **Independiente:** controla el estado de las alarmas de manera aislada respecto al resto de funciones de la aplicación.
-* **Negociable:** exige poder pausar y reanudar avisos, pero no impone cómo se presenta el control (interruptor, botón...).
-* **Valiosa:** aporta flexibilidad, ya que el usuario pausa recordatorios sin perder la configuración previa.
-* **Estimable:** el esfuerzo se concentra en actualizar y conservar el estado de cada alarma.
-* **Pequeña:** se limita a cambiar un estado activa/inactiva y a mantenerlo.
-* **Testable:** se comprueba cambiando una alarma y reabriendo el programa.
+* **Independiente:** gestiona únicamente el estado booleano de activación de cada alarma existente, pudiendo desarrollarse y probarse de forma aislada sobre el listado de alarmas.
+* **Negociable:** exige permitir pausar y reanudar alarmas sin borrarlas, pero deja libre el tipo de control visual (interruptor, botón o casilla) y los detalles de la petición de actualización.
+* **Valiosa:** aporta comodidad y control al usuario, permitiéndole pausar temporalmente recordatorios sin perder su configuración ni tener que crearlos de nuevo.
+* **Estimable:** el esfuerzo es claro y se reparte entre el control interactivo en la interfaz, la petición de actualización parcial al servidor, el control de propiedad y la persistencia en base de datos.
+* **Pequeña:** se limita a conmutar el estado activa/inactiva de una alarma y reflejarlo de manera persistente, por lo que entra holgadamente en un sprint.
+* **Testable:** se comprueba cambiando el estado de una alarma, recargando o reabriendo la aplicación y verificando que conserva el estado elegido y que otro usuario no puede alterarlo.
 
 **Criterios de aceptación:**
 * Cada alarma tiene un interruptor que indica si está activa o inactiva.
 * El estado de la alarma se mantiene aunque se cierre la aplicación.
 * Solo el propietario de la alarma puede cambiar su estado (ver historia 26).
 
-**Tamaño:** MEDIANO (La parte más compleja es la actualización y conservación de la información de manera que se garantice que las alarmas no cambian aunque se cierre la aplicación)
+**Tamaño:** MEDIANO (Su dificultad es moderada, ya que requiere conectar el interruptor de la interfaz con un endpoint específico en el backend, verificar la propiedad del registro y garantizar que el estado persiste entre sesiones.)
  
-**Prioridad:** MEDIA (Aporta flexibilidad y comodidad al usuario)
+**Prioridad:** MEDIA (Aporta flexibilidad y comodidad en la gestión diaria de rutinas, aunque no bloquea el funcionamiento básico de creación y disparo de alarmas.)
  
 ---
  
@@ -249,20 +249,20 @@ En este apartado de la Wiki se recogen las historias de usuario del proyecto. To
 **[COMPLETADA] 8. Como usuario, quiero poder consultar mis alarmas programadas para saber qué avisos tengo pendientes y a qué hora se producirán.**
  
 **Descripción (justificación INVEST):**
-* **Independiente:** es una pantalla de consulta autónoma que solo lee datos ya guardados.
-* **Negociable:** pide ver las alarmas y sus horas, pero deja libre el diseño del listado.
-* **Valiosa:** permite revisar los avisos programados, evitar duplicidades y mantener el control de los horarios.
-* **Estimable:** consiste en leer las alarmas de cada usuario y mostrarlas.
-* **Pequeña:** no añade lógica nueva, solo una lectura y su representación.
-* **Testable:** basta comprobar que el listado se despliega correctamente en la interfaz.
+* **Independiente:** es una vista de solo lectura sobre las alarmas almacenadas del usuario, por lo que se construye y prueba con datos existentes o de prueba sin interferir en otras pantallas.
+* **Negociable:** exige mostrar las alarmas del usuario con su hora y estado, pero deja abierto el diseño de tarjetas o listado y su ordenación visual.
+* **Valiosa:** permite al usuario revisar de un vistazo sus recordatorios programados, comprobar cuáles están activos y evitar crear avisos duplicados.
+* **Estimable:** consiste en una consulta filtrada por usuario en el backend y su renderizado en el apartado correspondiente de la interfaz.
+* **Pequeña:** no introduce lógica temporal compleja, solo lectura y presentación ordenada de registros existentes.
+* **Testable:** se verifica comprobando que todas las alarmas del usuario autenticado se listan correctamente con su título, hora y estado, sin mostrar alarmas de terceros.
 
 **Criterios de aceptación:**
 * La aplicación tiene un apartado de alarmas en la que aparece un listado de las alarmas del usuario.
 * En ese apartado, también se debe poder activar/desactivar las alarmas como se indica en la historia de usuario anterior.
 
-**Tamaño:** PEQUEÑO (Solo se tiene que mostrar en la interfaz las alarmas ya guardadas de cada usuario en la base de datos)
+**Tamaño:** PEQUEÑO (Su dificultad es baja, ya que consiste únicamente en consultar las alarmas del usuario en la base de datos y renderizarlas en un listado claro dentro de la interfaz.)
  
-**Prioridad:** MEDIA (Aporta cierta organización para revisar los avisos pendientes y no duplicar ciertas alarmas)
+**Prioridad:** MEDIA (Mejora la organización diaria y ayuda a evitar duplicidades, complementando las funciones principales de creación y aviso.)
  
 ---
  
@@ -271,21 +271,21 @@ En este apartado de la Wiki se recogen las historias de usuario del proyecto. To
 **[COMPLETADA] 9. Como usuario, quiero que mis datos de salud, alarmas y configuración estén respaldados periódicamente para no perder mi historial médico ni mis rutinas en caso de un fallo crítico del sistema.**
  
 **Descripción (justificación INVEST):**
-* **Independiente:** es un servicio interno sin relación con la interfaz, por lo que se desarrolla por separado.
-* **Negociable:** exige copias periódicas, pero deja abiertos aspectos como la periodicidad exacta o el lugar de almacenamiento.
-* **Valiosa:** aporta seguridad y confianza al evitar la pérdida del historial médico y de las rutinas; nace para mitigar el Riesgo 3.9 (pérdida de datos).
-* **Estimable:** se basa en un script de gestión de archivos cuyo esfuerzo es conocido.
-* **Pequeña:** se limita a crear, rotar y restaurar copias.
-* **Testable:** se verifica restaurando los datos desde una copia.
+* **Independiente:** es un proceso interno de respaldo sobre la base de datos que opera al margen de la interfaz de usuario y se ejecuta y prueba de forma autónoma.
+* **Negociable:** exige generar copias automáticas con rotación y capacidad de restauración, dejando abiertos el formato del script, la carpeta de destino y la programación exacta.
+* **Valiosa:** protege la continuidad del historial médico y las rutinas del paciente frente a fallos críticos o corrupción de datos (mitigación del Riesgo 3.9).
+* **Estimable:** el alcance está perfectamente acotado a un script de copia consistente, rotación de archivos antiguos y comando de restauración.
+* **Pequeña:** se limita a crear, rotar hasta un máximo de 20 copias y restaurar la última copia disponible, por lo que cabe en un sprint.
+* **Testable:** se comprueba ejecutando la copia con datos cargados, alterando o eliminando la base de datos y verificando que la restauración recupera el estado exacto.
 
 **Criterios de aceptación:**
 * El sistema debe crear copias de seguridad de la información de forma automática y con una periodicidad fija, sin interrumpir el funcionamiento de la aplicación.
 * El sistema limitará el almacenamiento a las últimas 20 copias para asegurar eficiencia.
 * Los datos deben poder restaurarse al estado de la última copia disponible, sin pérdida ni alteración de los datos que contenía.
 
-**Tamaño:** PEQUEÑO (Se basa en la implementación de un script interno de gestión de archivos locales).
+**Tamaño:** PEQUEÑO (Su dificultad es baja: se resuelve mediante un script interno que realiza copias consistentes de la base de datos local, rota las más antiguas y permite restaurar con seguridad.)
  
-**Prioridad:** ALTA (Crucial para garantizar que los pacientes no pierdan sus rutinas médicas ante cualquier caída del servidor).
+**Prioridad:** ALTA (Es crucial para garantizar que los pacientes no pierdan sus rutinas médicas ni su historial ante caídas del servidor o errores humanos.)
  
 ---
  
@@ -294,21 +294,21 @@ En este apartado de la Wiki se recogen las historias de usuario del proyecto. To
 **[COMPLETADA] 10. Como usuario dependiente, quiero recibir una advertencia visual si el reloj de mi dispositivo está desajustado respecto a la hora real, para evitar que mis alarmas suenen a horas incorrectas.**
  
 **Descripción (justificación INVEST):**
-* **Independiente:** solo compara la hora del dispositivo con la del servidor, sin depender de otras funciones.
-* **Negociable:** exige avisar del desfase, pero deja abierta la forma y el diseño del banner.
-* **Valiosa:** resuelve el Riesgo 3.13 y protege la rutina médica del paciente, evitando tomas dobles u olvidadas.
-* **Estimable:** consiste en una lógica matemática simple para comparar marcas de tiempo.
-* **Pequeña:** únicamente compara y muestra un aviso condicional.
-* **Testable:** se prueba forzando una hora incorrecta en el cliente.
+* **Independiente:** se basa únicamente en comparar la hora del dispositivo cliente con la hora oficial devuelta por el servidor, sin acoplarse a la lógica interna de las alarmas.
+* **Negociable:** fija la detección de desfases relevantes y la muestra de un aviso visual, pero deja abierto el diseño del banner y la frecuencia exacta de comprobación.
+* **Valiosa:** mitiga el Riesgo 3.13 y protege la adherencia médica del paciente, evitando que una hora mal configurada en el móvil provoque tomas adelantadas, dobles u olvidadas.
+* **Estimable:** el esfuerzo es fácil de acotar: un endpoint ligero que devuelva la hora oficial en zona `Europe/Madrid` y una comparación periódica en el frontend.
+* **Pequeña:** se limita a consultar un timestamp, calcular la diferencia absoluta y mostrar u ocultar un banner condicional.
+* **Testable:** se verifica simulando un desfase superior e inferior a 5 minutos entre cliente y servidor y comprobando la aparición y desaparición del aviso.
 
 **Criterios de aceptación:**
 * La aplicación debe consultar periódicamente la hora oficial del servidor (zona Europe/Madrid).
 * Si existe un desfase mayor a 5 minutos, debe aparecer un banner de advertencia destacado en la pantalla principal.
 * El banner desaparece cuando el desfase vuelve a ser inferior a 5 minutos.
 
-**Tamaño:** PEQUEÑO (Consiste en una lógica matemática simple para comparar timestamps y mostrar un aviso condicional).
+**Tamaño:** PEQUEÑO (Su dificultad es baja: requiere un endpoint sencillo de hora del servidor y una comparación aritmética de marcas temporales en el cliente para mostrar u ocultar el aviso.)
  
-**Prioridad:** ALTA (Garantiza la fiabilidad absoluta del motor de tiempo, evitando tomas dobles u olvidadas de medicamentos).
+**Prioridad:** ALTA (Asegura la fiabilidad del motor de tiempo en el dispositivo del paciente, previniendo errores graves en los horarios de medicación.)
  
 ---
  
@@ -319,20 +319,20 @@ En este apartado de la Wiki se recogen las historias de usuario del proyecto. To
 **[COMPLETADA] 11. Como usuario, quiero registrar mi peso para generar estadísticas básicas sobre mi evolución.**
  
 **Descripción (justificación INVEST):**
-* **Independiente:** puede desarrollarse y probarse por separado, centrándose en una única métrica.
-* **Negociable:** exige registrar el peso y ver su evolución, pero deja libre el formato de las estadísticas.
-* **Valiosa:** permite al usuario seguir su estado de salud y observar su evolución a lo largo del tiempo.
-* **Estimable:** el alcance es definido: una sola métrica, el peso.
-* **Pequeña:** al acotarse al peso, cabe en un sprint sin tocar otras métricas.
-* **Testable:** se comprueba que los datos se guardan correctamente y que las estadísticas se generan a partir de ellos.
+* **Independiente:** se centra en una única métrica de salud (peso) con su propio flujo de guardado y consulta, sin depender de otras métricas ni funcionalidades.
+* **Negociable:** exige poder registrar el peso y consultar su evolución gráfica, pero deja abierto el tipo de gráfico, la librería empleada y la disposición visual.
+* **Valiosa:** permite al paciente mantener actualizado su peso y facilita al supervisor seguir su evolución clínica a lo largo del tiempo.
+* **Estimable:** el alcance está bien definido: formulario de registro, validación numérica, persistencia histórica y generación de gráfica.
+* **Pequeña:** al limitarse exclusivamente al peso, su desarrollo completo (backend, persistencia y gráfica) cabe en un sprint.
+* **Testable:** se comprueba registrando varios pesos en fechas distintas, verificando su persistencia y comprobando que la gráfica refleja los valores guardados.
 
 **Criterios de aceptación:**
 * El usuario debe disponer de un apartado donde registrar diariamente su peso.
 * La aplicación debe generar una gráfica de la evolución del peso a partir de los datos registrados, que consulta el supervisor vinculado en su pestaña de salud. En la pantalla del paciente solo se muestran sus datos más recientes.
 
-**Tamaño:** MEDIANO (El registro de datos es relativamente sencillo, pero también es necesario almacenarlos correctamente y generar gráficas. Por tanto, requiere trabajar tanto en la interfaz como en la base de datos).
+**Tamaño:** MEDIANO (Su dificultad es moderada porque combina la interfaz de registro y validación en el paciente, el almacenamiento histórico en base de datos y la generación de gráficas evolutivas en la vista del supervisor.)
  
-**Prioridad:** MEDIA (Es una funcionalidad que aporta valor al permitir al usuario conocer su evolución y realizar un seguimiento de su salud. Sin embargo, no es imprescindible para el funcionamiento de las funciones principales de la aplicación, por lo que puede desarrollarse en una fase posterior).
+**Prioridad:** MEDIA (Aporta valor añadido para el seguimiento de la salud, pero no es imprescindible para el núcleo de emergencias y alarmas de medicación.)
  
 ---
  
@@ -341,12 +341,12 @@ En este apartado de la Wiki se recogen las historias de usuario del proyecto. To
 **[COMPLETADA] 12. Como usuario, quiero configurar alarmas que se repitan solas (como recordar beber agua cada 2 horas) para recibir avisos periódicos.**
  
 **Descripción (justificación INVEST):**
-* **Independiente:** es una funcionalidad autónoma sobre la creación de alarmas, sin depender de otras historias.
-* **Negociable:** exige repetición automática, pero el usuario elige la frecuencia y el equipo puede ajustar los detalles de configuración.
-* **Valiosa:** facilita que el usuario mantenga sus rutinas sin tener que crear alarmas nuevas constantemente.
-* **Estimable:** su alcance se delimita mediante la configuración de un intervalo de repetición.
-* **Pequeña:** se reduce a definir un intervalo y generar los avisos mientras la alarma esté activa.
-* **Testable:** se comprueba fácilmente verificando que los avisos se generan en los momentos establecidos.
+* **Independiente:** amplía el modelo de alarmas como un flujo propio de periodicidad por intervalo o frecuencia, pudiendo probarse de forma autónoma sobre el motor de avisos.
+* **Negociable:** fija la capacidad de programar avisos repetitivos sin recrearlos manualmente, pero deja abiertos los intervalos disponibles y la forma de configurarlos en el formulario.
+* **Valiosa:** facilita la constancia en hábitos saludables y pautas médicas frecuentes sin obligar al usuario a programar una alarma nueva tras cada aviso.
+* **Estimable:** el esfuerzo se concentra en los campos de repetición del formulario, el almacenamiento del intervalo y el cálculo de los siguientes disparos mientras la alarma siga activa.
+* **Pequeña:** se limita a gestionar la repetición automática de alarmas activas dentro de la lógica ya conocida de recordatorios.
+* **Testable:** se verifica creando una alarma periódica, comprobando que aparece listada, que dispara sucesivos avisos al cumplirse el intervalo y que deja de sonar al desactivarla.
 
 **Criterios de aceptación:**
 * El usuario debe poder crear una alarma indicando su descripción y el intervalo de tiempo con el que desea que se repita.
@@ -354,9 +354,9 @@ En este apartado de la Wiki se recogen las historias de usuario del proyecto. To
 * El usuario debe poder consultar las alarmas periódicas que ha creado.
 * El usuario debe poder activar y desactivar estas alarmas para controlar cuándo desea recibir los avisos.
 
-**Tamaño:** MEDIANO (Aunque crear una alarma es relativamente sencillo, su repetición automática requiere gestionar intervalos de tiempo y controlar que los avisos se generen correctamente mientras la alarma esté activa).
+**Tamaño:** MEDIANO (Su dificultad es moderada: además del formulario y la persistencia del patrón de repetición, requiere calcular y controlar los sucesivos disparos sin solapamientos mientras la alarma permanezca activa.)
  
-**Prioridad:** ALTA (Esta funcionalidad permite establecer rutinas y mantener hábitos saludables de forma constante, evitando que el usuario tenga que recordar manualmente cuándo debe realizar cada actividad).
+**Prioridad:** ALTA (Es clave para sostener rutinas médicas e hidratación diaria de forma cómoda, evitando olvidos por tener que reprogramar avisos manualmente.)
  
 ---
  
@@ -365,21 +365,21 @@ En este apartado de la Wiki se recogen las historias de usuario del proyecto. To
 **[COMPLETADA] 13. Como usuario supervisor, quiero vincular mi cuenta a la de un familiar dependiente para establecer un seguimiento constante de sus rutinas.**
  
 **Descripción (justificación INVEST):**
-* **Independiente:** se centra en establecer la conexión entre dos cuentas, sin depender de las funciones de seguimiento que luego la usan.
-* **Negociable:** exige vincular a ambos usuarios, pero deja abierta la mecánica concreta del código.
-* **Valiosa:** es fundamental para el seguimiento y aporta valor a ambos usuarios, respetando la privacidad del dependiente, porque solo se vincula quien recibe el código que genera él mismo.
-* **Estimable:** puede dividirse en tareas sencillas (generar el código, validarlo y guardar la vinculación), lo que permite estimarla.
-* **Pequeña:** esa división en tareas concretas hace que su desarrollo sea asumible en un sprint.
-* **Testable:** se comprueban los tres casos: código válido, erróneo y caducado.
+* **Independiente:** establece exclusivamente la relación entre dos cuentas existentes mediante código de vinculación, sin depender de las vistas de salud o alertas que luego consumen ese vínculo.
+* **Negociable:** exige que la vinculación parta de un código generado por el dependiente y validado por el supervisor, pero deja abierta la presentación del código y los mensajes de interfaz.
+* **Valiosa:** hace posible el seguimiento familiar respetando en todo momento la privacidad del paciente, ya que nadie puede supervisarle sin su autorización expresa.
+* **Estimable:** el trabajo se divide en tareas claras y conocidas: generación y almacenamiento del código, validación en servidor, creación de la relación en base de datos y manejo de errores.
+* **Pequeña:** se limita al flujo de creación y canje del código de vinculación entre ambas cuentas, por lo que cabe en un sprint.
+* **Testable:** se comprueba probando los tres escenarios: código válido (crea vínculo), código inexistente (rechaza) y código caducado (rechaza sin vincular).
 
 **Criterios de aceptación:**
 * El familiar dependiente debe poder generar un código de vinculación único y compartirlo con su supervisor.
 * El supervisor debe poder introducir el código para solicitar la vinculación. Si el código es válido, el sistema debe guardar la vinculación y permitir al supervisor acceder a la información autorizada.
 * Si el código es erróneo o ha caducado, no debe establecerse ninguna vinculación.
 
-**Tamaño:** MEDIANO (Es necesario generar y validar códigos únicos, gestionar las solicitudes y almacenar correctamente las relaciones entre las cuentas en la base de datos. Aunque requiere conectar varias partes de la aplicación, su complejidad es asumible).
+**Tamaño:** MEDIANO (Su dificultad es moderada porque conecta dos roles distintos a través de endpoints dedicados, requiere gestionar la tabla relacional entre cuentas y validar estados de vigencia del código en base de datos.)
  
-**Prioridad:** ALTA (Es una funcionalidad fundamental para el propósito de la aplicación, ya que permite conectar las cuentas de los familiares y hace posible que el supervisor reciba alertas y realice un seguimiento del dependiente).
+**Prioridad:** ALTA (Es una pieza estructural para el propósito colaborativo de la app, ya que habilita que el supervisor reciba alertas y supervise rutinas.)
  
 ---
  
@@ -388,12 +388,12 @@ En este apartado de la Wiki se recogen las historias de usuario del proyecto. To
 **[COMPLETADA] 14. Como usuario dependiente, quiero poder confirmar la toma de mi medicación tras una alarma para que quede registrada.**
  
 **Descripción (justificación INVEST):**
-* **Independiente:** puede desarrollarse y probarse de manera independiente una vez esté disponible el sistema de alarmas.
-* **Negociable:** exige confirmar y registrar la toma, pero no fija el diseño del botón ni del mensaje de confirmación.
-* **Valiosa:** da al paciente y al supervisor información fiable sobre el cumplimiento del tratamiento.
-* **Estimable:** responde a una necesidad concreta con un objetivo claramente delimitado: registrar si se ha tomado la medicación.
-* **Pequeña:** se reduce a un botón, un registro con fecha y hora, y un mensaje de confirmación.
-* **Testable:** se comprueba que el registro se guarda con su fecha y hora y que se muestra la confirmación.
+* **Independiente:** gestiona el registro de confirmación asociado a una alarma disparada, pudiendo desarrollarse y probarse de forma autónoma mediante endpoints y eventos de prueba.
+* **Negociable:** exige ofrecer un botón de confirmación tras la alarma y guardar la fecha y hora de la toma, pero deja abierto el diseño del aviso y la ventana para deshacer una pulsación accidental.
+* **Valiosa:** proporciona al paciente y al supervisor un registro fiable de qué medicación se ha tomado realmente y cuándo se ha confirmado.
+* **Estimable:** el alcance está bien delimitado entre el botón de acción en el aviso, el endpoint de registro de toma en el backend y el mensaje de confirmación en pantalla.
+* **Pequeña:** se limita a registrar la confirmación de una toma con su marca temporal y mostrar el feedback al usuario, cabiendo en un sprint.
+* **Testable:** se comprueba confirmando una toma al saltar una alarma y verificando en base de datos que se guarda con fecha, hora y estado confirmado.
 
 **Criterios de aceptación:**
 * Cuando se active una alarma de medicación, el usuario debe poder visualizar un botón para confirmar que ha tomado la medicación.
@@ -401,9 +401,9 @@ En este apartado de la Wiki se recogen las historias de usuario del proyecto. To
 * El sistema debe guardar la fecha y la hora en la que se ha confirmado la toma.
 * La aplicación debe mostrar al usuario una confirmación de que el registro se ha guardado correctamente.
 
-**Tamaño:** MEDIANO (La interfaz de confirmación es sencilla, pero es necesario conectar esta acción con el sistema de alarmas y la base de datos para almacenar correctamente la información de cada toma).
+**Tamaño:** MEDIANO (Su dificultad es moderada: aunque el botón es sencillo, exige enlazar el evento de alarma en el frontend con el modelo de tomas en base de datos, garantizando que cada toma quede asociada correctamente sin duplicados.)
  
-**Prioridad:** MUY ALTA (Es una funcionalidad fundamental para controlar el cumplimiento de los tratamientos médicos).
+**Prioridad:** MUY ALTA (Es fundamental para controlar la adherencia real al tratamiento médico, que constituye uno de los objetivos centrales de SaludOS.)
  
 ---
  
@@ -412,12 +412,12 @@ En este apartado de la Wiki se recogen las historias de usuario del proyecto. To
 **[COMPLETADA] 15. Como usuario supervisor, quiero visualizar un historial y una gráfica de adherencia de los últimos 14 días para comprobar si se está cumpliendo correctamente con la medicación.**
  
 **Descripción (justificación INVEST):**
-* **Independiente:** es una vista de consulta del supervisor que solo lee los registros de tomas ya existentes.
-* **Negociable:** exige historial y gráfica, pero el tipo de gráfica y el diseño pueden acordarse.
-* **Valiosa:** facilita al supervisor el seguimiento del tratamiento de su familiar mediante información clara y organizada.
-* **Estimable:** su alcance está definido al limitar la consulta a los últimos 14 días.
-* **Pequeña:** aunque su tamaño es grande, esa limitación temporal permite dividirla en tareas concretas (consulta, cálculo de porcentajes y gráfica) que caben en un sprint.
-* **Testable:** cada registro indica fecha, hora y estado, y los porcentajes se pueden comprobar contra los datos.
+* **Independiente:** es una pantalla de análisis y consulta del supervisor que lee registros de tomas existentes o de prueba, sin alterar el flujo de confirmación del paciente.
+* **Negociable:** exige mostrar el historial detallado y una gráfica de adherencia de los últimos 14 días, pero deja abiertos el tipo de gráfico, la librería visual y el formato exacto de la tabla.
+* **Valiosa:** ofrece al supervisor una visión clara y rápida del cumplimiento del tratamiento de su familiar para detectar patrones de olvido.
+* **Estimable:** el equipo conoce las tareas implicadas: consulta filtrada a 14 días, cálculo de porcentajes diarios de adherencia, control de acceso por vínculo y renderizado gráfico.
+* **Pequeña:** aunque es de tamaño grande, acotar la ventana temporal a 14 días y centrarse en una única vista de solo lectura permite completarla en un sprint.
+* **Testable:** se comprueba verificando que cada registro muestra fecha, hora y estado, que el porcentaje diario coincide con las tomas confirmadas sobre el total y que solo se ven datos de 14 días.
 
 **Criterios de aceptación:**
 * El usuario supervisor debe poder consultar el historial de medicación del familiar dependiente que tenga vinculado a su cuenta.
@@ -425,9 +425,9 @@ En este apartado de la Wiki se recogen las historias de usuario del proyecto. To
 * Cada registro debe indicar la fecha, la hora y el estado de la toma (confirmada o sin confirmar).
 * La aplicación debe mostrar una gráfica que represente la evolución diaria de la adherencia a la medicación.
 
-**Tamaño:** GRANDE (Es necesario recuperar y organizar los datos históricos de la base de datos, calcular los porcentajes de adherencia y representar los resultados mediante una gráfica).
+**Tamaño:** GRANDE (Su dificultad es alta porque exige agregar y cruzar registros históricos de los últimos 14 días en el backend, calcular porcentajes diarios consistentes y representarlos en una gráfica interactiva protegida por control de vínculos.)
  
-**Prioridad:** ALTA (Esta funcionalidad permite al supervisor realizar un seguimiento más completo del tratamiento médico de su familiar).
+**Prioridad:** ALTA (Permite al supervisor realizar un seguimiento completo y visual del tratamiento médico de su familiar.)
  
 ---
  
@@ -436,21 +436,21 @@ En este apartado de la Wiki se recogen las historias de usuario del proyecto. To
 **[COMPLETADA] 16. Como usuario dependiente, quiero poder generar un código seguro o mostrar un código QR de un solo uso para que mi supervisor se vincule a mí, garantizando que nadie más acceda a mis datos.**
  
 **Descripción (justificación INVEST):**
-* **Independiente:** amplía la vinculación (historia 13) con los requisitos de privacidad del Riesgo 3.15, y se desarrolla como un módulo propio de generación y validación de códigos.
-* **Negociable:** fija la garantía de privacidad, pero deja abierto si se presenta como código escrito o como QR.
-* **Valiosa:** blinda la información médica del usuario para que nadie ajeno acceda a ella.
-* **Estimable:** sus componentes (generación aleatoria, caducidad, QR y límite de intentos) son conocidos.
-* **Pequeña:** se acota a generar, caducar y proteger un único código.
-* **Testable:** se verifica forzando ataques de adivinación y comprobando el bloqueo y la caducidad.
+* **Independiente:** encapsula la lógica criptográfica, la caducidad y la protección anti-fuerza bruta en el módulo de códigos de vinculación, pudiendo probarse con tests unitarios y de integración propios.
+* **Negociable:** fija los requisitos de seguridad (un solo uso, caducidad y bloqueo por intentos), pero deja abierto el formato visual de presentación del código escrito y del QR.
+* **Valiosa:** blinda la privacidad médica del paciente frente a accesos no autorizados o intentos de adivinación (mitigación del Riesgo 3.15).
+* **Estimable:** las piezas técnicas están bien definidas: generación aleatoria sin caracteres ambiguos, expiración a los 10 minutos, generación de imagen QR y contador de intentos fallidos.
+* **Pequeña:** se acota exclusivamente a la generación, expiración y protección de un código de un solo uso, cabiendo en un sprint.
+* **Testable:** se verifica comprobando la longitud y alfabeto del código, la invalidez tras un primer uso o tras 10 minutos, y el bloqueo temporal tras 5 intentos erróneos seguidos.
 
 **Criterios de aceptación:**
 * El código generado debe tener 8 caracteres y omitir letras ambiguas (O/0, I/1) para facilitar su lectura.
 * El código y el QR deben caducar automáticamente a los 10 minutos y ser válidos para una sola vinculación.
 * Si una persona introduce un código erróneo 5 veces seguidas, se bloqueará temporalmente su capacidad de intentar vincularse, pudiendo volver a intentarlo cuando termine el bloqueo.
 
-**Tamaño:** MEDIANO (Implica generación aleatoria segura de códigos, control asíncrono de tiempos, integración visual de un QR y lógica anti-fuerza bruta).
+**Tamaño:** MEDIANO (Su dificultad es moderada: implica generación segura de códigos, control temporal de expiración, generación de códigos QR en el servidor y lógica de bloqueo temporal frente a ataques de fuerza bruta.)
  
-**Prioridad:** MUY ALTA (Protege la privacidad médica, un requisito legal y funcional indispensable en aplicaciones de salud).
+**Prioridad:** MUY ALTA (Protege la privacidad de los datos médicos sensibles, un requisito funcional y de seguridad indispensable en aplicaciones de salud.)
  
 ---
  
@@ -459,12 +459,12 @@ En este apartado de la Wiki se recogen las historias de usuario del proyecto. To
 **[COMPLETADA] 17. Como usuario, quiero que mi supervisor solo pueda consultar mis gráficas y datos de salud en modo lectura, sin capacidad para modificarlos, para evitar que mi historial se altere por accidente.**
  
 **Descripción (justificación INVEST):**
-* **Independiente:** define un límite de permisos para el rol del supervisor, que se aplica sin alterar otras funcionalidades.
-* **Negociable:** fija el modo lectura, pero deja abierta la distribución de las vistas y los datos concretos mostrados.
-* **Valiosa:** refuerza la privacidad médica y protege la integridad de los datos del paciente.
-* **Estimable:** requiere reglas de autorización en el servidor y vistas aisladas con Chart.js, un trabajo conocido.
-* **Pequeña:** es un incremento concreto, limitado a una pestaña de consulta y a bloquear las escrituras del supervisor.
-* **Testable:** puede comprobarse a nivel de backend intentando modificar datos con una cuenta de supervisor.
+* **Independiente:** define una política de autorización y una vista de solo consulta que pueden implementarse y probarse de forma autónoma mediante peticiones autenticadas con rol supervisor.
+* **Negociable:** fija la restricción estricta de solo lectura para el supervisor sobre los datos médicos, pero deja abierta la distribución visual de la pestaña de salud y la forma de presentar las gráficas.
+* **Valiosa:** protege la integridad clínica del historial del paciente y refuerza la confianza al impedir alteraciones accidentales o no autorizadas por parte de terceros.
+* **Estimable:** el trabajo está acotado a construir la vista de consulta aislada y aplicar reglas de autorización por rol y vínculo en los endpoints de lectura y escritura.
+* **Pequeña:** se limita a una pestaña de solo lectura y a la verificación de permisos de rechazo ante escrituras del supervisor, por lo que cabe en un sprint.
+* **Testable:** se comprueba verificando que el supervisor ve solo los datos permitidos de sus dependientes vinculados y que el backend rechaza con error cualquier intento de modificación desde su sesión.
 
 **Criterios de aceptación:**
 * El supervisor dispondrá de una pestaña específica de "Salud" del familiar.
@@ -472,9 +472,9 @@ En este apartado de la Wiki se recogen las historias de usuario del proyecto. To
 * Solo podrá consultar los datos de los familiares vinculados a su cuenta.
 * El sistema bloqueará cualquier intento de modificación de peso o métricas que provenga de una cuenta de supervisor.
 
-**Tamaño:** MEDIANO (Requiere estructurar reglas de autorización cruzadas en el servidor y construir vistas aisladas con la librería Chart.js).
+**Tamaño:** MEDIANO (Su dificultad es moderada: exige aplicar reglas de autorización cruzadas por rol y vínculo en el servidor para bloquear escrituras, además de construir la vista de consulta con las gráficas de salud.)
  
-**Prioridad:** ALTA (Previene la corrupción de datos médicos por interacciones no autorizadas).
+**Prioridad:** ALTA (Previene la corrupción o alteración accidental de datos médicos sensibles por interacciones no autorizadas.)
  
 ---
  
@@ -483,21 +483,21 @@ En este apartado de la Wiki se recogen las historias de usuario del proyecto. To
 **[COMPLETADA] 18. Como usuario supervisor, quiero vincular y gestionar a varios familiares dependientes a la vez, organizándolos por pestañas en mi panel para supervisarlos simultáneamente de forma cómoda.**
  
 **Descripción (justificación INVEST):**
-* **Independiente:** amplía la vinculación 1 a 1 ya existente sin que esta deje de funcionar.
-* **Negociable:** exige gestionar varios pacientes en un panel unificado, pero deja abierta la organización visual (pestañas u otros elementos de navegación).
-* **Valiosa:** amplía la utilidad a quien cuida de varias personas a la vez.
-* **Estimable:** se conoce su impacto en la base de datos, la API y la renderización dinámica.
-* **Pequeña:** aunque es grande, se acota a un único panel multipaciente, que cabe en un sprint.
-* **Testable:** se comprueba con varios pacientes vinculados y con un SOS de cualquiera de ellos.
+* **Independiente:** amplía la relación de supervisión a múltiples dependientes manteniendo intacto el funcionamiento para un único familiar, y se prueba creando varios vínculos de prueba.
+* **Negociable:** exige poder supervisar a varios pacientes en un mismo panel con separación clara por cada uno, dejando abierta la forma concreta de navegación (pestañas, selector o tarjetas).
+* **Valiosa:** multiplica la utilidad de la aplicación para cuidadores o familiares que atienden a más de una persona dependiente a la vez.
+* **Estimable:** el equipo conoce su impacto transversal en la relación muchos a muchos de la base de datos, las consultas de la API filtradas por paciente seleccionado y el renderizado dinámico en el panel.
+* **Pequeña:** aunque es de tamaño grande por afectar a varias capas, se acota a la gestión multipaciente dentro del panel del supervisor y cabe en un sprint.
+* **Testable:** se verifica vinculando dos o más pacientes a un mismo supervisor, cambiando entre sus pestañas y comprobando que un SOS de cualquiera de ellos dispara el aviso global.
 
 **Criterios de aceptación:**
 * Un supervisor puede vincular a más de un familiar dependiente (cada uno con su propio código, ver historia 16).
 * El panel debe mostrar pestañas o elementos de navegación separados por cada paciente vinculado.
 * Si cualquier paciente emite un SOS, el panel debe hacer sonar la alarma y mostrar un aviso global ineludible.
 
-**Tamaño:** GRANDE (Afecta transversalmente a la arquitectura de la base de datos, las consultas a la API y la renderización dinámica de componentes visuales).
+**Tamaño:** GRANDE (Su dificultad es alta porque afecta transversalmente al modelo de datos N:M, a los endpoints del supervisor, a la recarga dinámica de vistas por paciente activo y al aviso global de emergencias.)
  
-**Prioridad:** MEDIA (La multigestión amplía la utilidad a quien cuida de varias personas, pero la aplicación ya era funcional para el seguimiento 1-a-1).
+**Prioridad:** MEDIA (Aporta gran valor a cuidadores con varios familiares a cargo, aunque la aplicación ya cubría el caso principal de seguimiento uno a uno.)
  
 ---
  
@@ -508,21 +508,21 @@ En este apartado de la Wiki se recogen las historias de usuario del proyecto. To
 **[COMPLETADA] 19. Como usuario, quiero visualizar una pantalla de inicio clara para entender rápidamente el diseño general y cómo usar la aplicación.**
  
 **Descripción (justificación INVEST):**
-* **Independiente:** es una pantalla de navegación que se construye sin depender de la lógica de otras funciones.
-* **Negociable:** pide una interfaz clara, pero deja libre la distribución y el diseño de los elementos.
-* **Valiosa:** facilita la navegación y aporta un valor inmediato en la experiencia de uso.
-* **Estimable:** consiste principalmente en organizar visualmente los elementos.
-* **Pequeña:** tiene un alcance concreto, limitado a una única pantalla.
-* **Testable:** se comprueba que los botones llevan a cada apartado, que la estructura se mantiene y que se adapta a distintos tamaños de pantalla.
+* **Independiente:** se centra en la estructura visual y de navegación de la pantalla principal, pudiendo maquetarse y probarse sin depender de la lógica interna de los módulos de negocio.
+* **Negociable:** pide una interfaz clara, intuitiva y adaptable a distintos tamaños de pantalla, pero deja abierta la distribución exacta de bloques, colores y textos de acceso.
+* **Valiosa:** reduce la curva de aprendizaje desde el primer uso, algo esencial para usuarios mayores o poco habituados a herramientas digitales.
+* **Estimable:** consiste en diseñar la plantilla base, organizar los accesos directos principales y aplicar reglas de diseño adaptable (*responsive*).
+* **Pequeña:** tiene un alcance muy concreto, limitado a la estructura visual de la pantalla de inicio.
+* **Testable:** se comprueba verificando que todos los accesos directos conducen a su apartado, que la estructura se mantiene coherente y que se adapta sin desbordamientos a móvil y escritorio.
 
 **Criterios de aceptación:**
 * El panel de inicio debe ser visual y permitir al usuario acceder a las diferentes partes de la aplicación mediante botones directos.
 * La pantalla de inicio debe mantener una estructura fija, cambiando solo la información personal.
 * La interfaz debe ser clara, intuitiva y adaptarse a los distintos tamaños de pantalla.
 
-**Tamaño:** PEQUEÑO (Consiste principalmente en organizar visualmente los elementos).
+**Tamaño:** PEQUEÑO (Su dificultad es baja: consiste en maquetar una plantilla ordenada, estructurar los accesos directos y ajustar el diseño adaptable a distintas resoluciones.)
  
-**Prioridad:** MEDIA (Importante para la experiencia del usuario, pero no imprescindible para funciones principales).
+**Prioridad:** MEDIA (Es importante para ofrecer una buena experiencia desde el primer momento, aunque no condiciona el funcionamiento interno de la lógica de salud.)
  
 ---
  
@@ -531,21 +531,21 @@ En este apartado de la Wiki se recogen las historias de usuario del proyecto. To
 **[COMPLETADA] 20. Como usuario, quiero registrar mi perfil con datos básicos (nombre, edad, peso y tipo de cuenta) para disponer de un registro propio en el sistema.**
  
 **Descripción (justificación INVEST):**
-* **Independiente:** el perfil propio puede crearse sin depender de otras funcionalidades.
-* **Negociable:** fija los datos básicos, pero permite ajustar los campos del formulario.
-* **Valiosa:** da a cada persona un perfil propio y facilita la personalización de la aplicación.
-* **Estimable:** es un formulario sencillo con almacenamiento básico.
-* **Pequeña:** se limita a un formulario, su guardado y su consulta.
-* **Testable:** se comprueba que los datos se guardan, se consultan y se actualizan.
+* **Independiente:** gestiona el alta inicial y edición básica del perfil del usuario como un flujo propio de formulario y persistencia, sin depender de otras pantallas de la app.
+* **Negociable:** fija los datos básicos necesarios para identificar al usuario y su rol, pero deja abierto el diseño del formulario y los campos opcionales adicionales.
+* **Valiosa:** permite a cada persona contar con su propio espacio personalizado y diferenciar desde el inicio si actúa como dependiente o como supervisor.
+* **Estimable:** el alcance está bien definido en un formulario de registro, validaciones de entrada básicas y almacenamiento en el modelo de usuario.
+* **Pequeña:** se limita a recoger, guardar, consultar y actualizar los datos básicos del perfil, por lo que cabe fácilmente en un sprint.
+* **Testable:** se comprueba completando el formulario con datos válidos e inválidos, verificando el guardado en base de datos y comprobando su posterior consulta y actualización.
 
 **Criterios de aceptación:**
 * Al acceder por primera vez, el usuario debe poder introducir sus datos básicos mediante un formulario.
 * La información debe guardarse en la base de datos.
 * El usuario debe poder consultar y actualizar sus datos personales.
 
-**Tamaño:** PEQUEÑO (Formulario sencillo y almacenamiento básico).
+**Tamaño:** PEQUEÑO (Su dificultad es baja, ya que se reduce a un formulario estándar con validaciones básicas y operaciones simples de alta y actualización en base de datos.)
  
-**Prioridad:** MUY ALTA (Esencial para identificar al usuario y personalizar la app).
+**Prioridad:** MUY ALTA (Es esencial para identificar a cada usuario, asignar su rol de dependiente o supervisor y personalizar el resto de la aplicación.)
  
 ---
  
@@ -554,21 +554,21 @@ En este apartado de la Wiki se recogen las historias de usuario del proyecto. To
 **[COMPLETADA] 21. Como usuario, quiero crear una alarma sencilla especificando la hora y una descripción para definir mis primeros recordatorios diarios.**
  
 **Descripción (justificación INVEST):**
-* **Independiente:** cubre una necesidad básica con un alcance muy concreto, sin depender de otras funcionalidades.
-* **Negociable:** exige hora y descripción, pero el diseño del formulario es libre.
-* **Valiosa:** es la base para organizar actividades y para las funcionalidades posteriores de alarmas.
-* **Estimable:** consiste en introducir dos datos, validarlos y almacenarlos.
-* **Pequeña:** solo cubre la alarma más simple, sin repeticiones.
-* **Testable:** se comprueba que la alarma se guarda y aparece en el listado.
+* **Independiente:** cubre únicamente el alta de un recordatorio básico con hora y descripción, pudiendo desarrollarse y probarse de forma autónoma sobre el formulario y el endpoint de creación.
+* **Negociable:** exige introducir al menos una hora y una descripción para crear el aviso, pero deja abierto el diseño del selector horario y la presentación de la confirmación.
+* **Valiosa:** ofrece al usuario la utilidad inmediata de registrar sus primeros recordatorios diarios y sienta la base para la gestión de rutinas.
+* **Estimable:** consiste en recoger dos campos principales, validarlos en cliente y servidor y persistir el registro en la tabla de alarmas.
+* **Pequeña:** excluye repeticiones y reglas complejas, limitándose a crear y guardar una alarma sencilla.
+* **Testable:** se comprueba creando una alarma con hora y descripción válidas y verificando que se guarda en base de datos y aparece en el listado.
 
 **Criterios de aceptación:**
 * El usuario debe poder acceder a un apartado desde el que crear nuevas alarmas.
 * La aplicación debe permitir introducir una hora y una descripción.
 * Las alarmas creadas deben quedar guardadas y aparecer en el listado.
 
-**Tamaño:** PEQUEÑO (Introducir dos datos, validarlos y almacenarlos).
+**Tamaño:** PEQUEÑO (Su dificultad es baja: se limita a un formulario simple con validación básica de entrada y una inserción directa en la base de datos.)
  
-**Prioridad:** MUY ALTA (Función principal para organizar actividades y base para funcionalidades posteriores).
+**Prioridad:** MUY ALTA (Es una de las funciones centrales de la aplicación para organizar rutinas diarias y la base sobre la que operan los avisos médicos.)
  
 ---
  
@@ -577,12 +577,12 @@ En este apartado de la Wiki se recogen las historias de usuario del proyecto. To
 **[COMPLETADA] 22. Como usuario, quiero iniciar sesión de forma segura utilizando una contraseña para asegurar que mi perfil y mis datos médicos son privados y no se cruzan con los de otros pacientes.**
  
 **Descripción (justificación INVEST):**
-* **Independiente:** la autenticación es un módulo propio sobre el que se apoyan las demás funciones, pero que se desarrolla y prueba por separado.
-* **Negociable:** exige acceso privado, pero deja abiertos los detalles del formulario y de la gestión de sesiones.
-* **Valiosa:** responde a una necesidad imprescindible para garantizar la privacidad y proteger los datos personales.
-* **Estimable:** se conocen sus piezas: validación de credenciales, hash de contraseñas y sesiones.
-* **Pequeña:** aunque es grande, se limita a un único flujo (iniciar sesión y proteger el acceso) y cabe en un sprint.
-* **Testable:** se comprueba con credenciales correctas e incorrectas y con accesos sin sesión.
+* **Independiente:** el módulo de autenticación y gestión de sesiones se desarrolla y prueba por separado verificando rutas públicas, protegidas y credenciales, sin depender de las pantallas de negocio.
+* **Negociable:** exige acceso autenticado con contraseña segura y aislamiento entre cuentas, pero deja abiertos los detalles del formulario, el algoritmo de hash y el mecanismo de sesión.
+* **Valiosa:** protege la privacidad de la información médica y evita cualquier cruce o acceso indebido entre distintos usuarios.
+* **Estimable:** sus piezas técnicas son conocidas por el equipo: hash seguro de contraseñas, validación de credenciales, firma de cookies de sesión y redirección o rechazo ante accesos sin sesión.
+* **Pequeña:** aunque es de tamaño grande por su impacto transversal en la seguridad, se acota al flujo completo de autenticación y protección de acceso, cabiendo en un sprint.
+* **Testable:** se comprueba probando inicios de sesión con credenciales válidas e inválidas, verificando que las contraseñas no se almacenan en texto plano y comprobando la redirección o rechazo sin sesión activa.
 
 **Criterios de aceptación:**
 * Pantalla de inicio de sesión con identificador y contraseña.
@@ -590,9 +590,9 @@ En este apartado de la Wiki se recogen las historias de usuario del proyecto. To
 * Contraseñas almacenadas de forma segura (hash) y acceso limitado según permisos.
 * Redirección a inicio de sesión si no se está autenticado.
 
-**Tamaño:** GRANDE (Implementación completa de autenticación y gestión de sesiones).
+**Tamaño:** GRANDE (Su dificultad es alta porque abarca el almacenamiento seguro mediante hash, la gestión de sesiones firmadas con clave secreta, la protección de todas las rutas privadas y las pruebas de seguridad entre cuentas.)
  
-**Prioridad:** MUY ALTA (Imprescindible para seguridad y privacidad).
+**Prioridad:** MUY ALTA (Es un requisito imprescindible de seguridad y privacidad para evitar accesos no autorizados o cruces de datos médicos.)
  
 ---
  
@@ -601,22 +601,22 @@ En este apartado de la Wiki se recogen las historias de usuario del proyecto. To
 **[COMPLETADA] 23. Como usuario dependiente con dificultades de visión, quiero que los avisos de mis alarmas se lean en voz alta y tener un modo de alto contraste para poder utilizar la aplicación de forma autónoma.**
  
 **Descripción (justificación INVEST):**
-* **Independiente:** responde al requisito de accesibilidad con un panel de ajustes propio que se aplica sobre cualquier pantalla.
-* **Negociable:** fija la lectura en voz alta y el alto contraste, pero deja abiertos los niveles de letra y el diseño del panel.
-* **Valiosa:** aporta un valor indispensable de inclusión, ya que permite usar la aplicación de forma autónoma a personas con baja visión.
-* **Estimable:** se conocen las piezas necesarias (síntesis de voz, ARIA, CSS accesible, persistencia y auditoría).
-* **Pequeña:** aunque es grande, se concentra en un único panel de ajustes y cabe en un sprint.
-* **Testable:** el contraste (WCAG 2.2 AA) y el tamaño de los botones (44x44 px) son medibles con herramientas de auditoría.
+* **Independiente:** implementa un panel transversal de accesibilidad y síntesis de voz que aplica estilos y preferencias sobre cualquier vista sin modificar la lógica de negocio de los módulos.
+* **Negociable:** fija la necesidad de lectura en voz alta, alto contraste y ampliación de texto, pero deja abiertos los niveles concretos de escalado, el diseño del panel y los detalles técnicos de la voz.
+* **Valiosa:** resulta indispensable para la inclusión real de personas mayores o con baja visión, permitiéndoles usar la aplicación con autonomía y seguridad.
+* **Estimable:** el equipo conoce las tareas necesarias: panel de ajustes, persistencia local de preferencias, hoja de estilos de alto contraste, atributos ARIA, tamaños mínimos táctiles y síntesis de voz.
+* **Pequeña:** aunque es de tamaño grande por afectar a toda la interfaz y requerir auditoría de accesibilidad, se acota a un único panel de ajustes y sus reglas globales, cabiendo en un sprint.
+* **Testable:** se verifica midiendo el contraste conforme a WCAG 2.2 AA, comprobando el tamaño mínimo de los botones (44x44 px), probando la persistencia tras recargar y verificando la lectura en voz alta al saltar una alarma.
 
 **Criterios de aceptación:**
 * Panel desplegable de «Ajustes de letra, contraste y voz» (letra normal, grande 125%, muy grande 150%, alto contraste, lectura de voz, desactivar animaciones).
-* Preferencias guardadas persistentemente en `localStorage`.
+* Preferencias guardadas persistentemente en almacenamiento local del dispositivo.
 * Síntesis de voz para leer avisos en alto atenuando el sonido de la alarma.
 * Contraste de color satisface WCAG 2.2 AA. Botones de acción mínimos de 44x44px.
 
-**Tamaño:** GRANDE (Integrar Web Speech API, ARIA, CSS accesible, persistencia y auditoría de accesibilidad).
+**Tamaño:** GRANDE (Su dificultad es alta porque exige diseñar estilos globales conformes a WCAG 2.2 AA, integrar síntesis de voz coordinada con el audio de alarma, añadir atributos ARIA, persistir preferencias y auditar toda la interfaz.)
  
-**Prioridad:** MUY ALTA (Accesibilidad indispensable para pacientes de edad avanzada o con deterioro visual).
+**Prioridad:** MUY ALTA (La accesibilidad visual y auditiva es indispensable para que pacientes de edad avanzada o con deterioro visual puedan utilizar la app sin ayuda.)
  
 ---
  
@@ -627,20 +627,21 @@ En este apartado de la Wiki se recogen las historias de usuario del proyecto. To
 **[COMPLETADA] 24. Como usuario supervisor, quiero que, si mi familiar pulsa el botón SOS varias veces seguidas, me aparezca una única alerta, para no confundirme ni saturarme sobre cuántas emergencias hay realmente.**
  
 **Descripción (justificación INVEST):**
-* **Independiente:** es una regla sobre la creación de alertas que no depende de otras funcionalidades.
-* **Negociable:** exige una única alerta, pero no impone cómo se detecta la repetición.
-* **Valiosa:** evita que los nervios del paciente llenen el panel de avisos repetidos y confundan al supervisor.
-* **Estimable:** consiste en comprobar si ya existe una alerta activa.
-* **Pequeña:** es una única comprobación antes de crear la alerta.
-* **Testable:** se pulsa varias veces el botón y se verifica que solo existe una alerta activa.
+* **Independiente:** define una regla de idempotencia en la creación de alertas en el backend, pudiendo desarrollarse y probarse mediante peticiones consecutivas sin depender de cambios visuales complejos.
+* **Negociable:** exige que no se acumulen alertas duplicadas mientras exista una sin atender, pero deja abierta la forma en que el servidor detecta la duplicidad y el mensaje devuelto al paciente.
+* **Valiosa:** evita que el nerviosismo del paciente llene el panel del supervisor con decenas de avisos repetidos, manteniendo la claridad sobre cuántas emergencias reales hay activas.
+* **Estimable:** el esfuerzo está perfectamente delimitado: consultar si ya existe una alerta pendiente del mismo paciente antes de insertar una nueva y devolver confirmación al cliente.
+* **Pequeña:** se reduce a una comprobación previa en el endpoint de creación de alerta, por lo que es una tarea muy acotada.
+* **Testable:** se comprueba enviando múltiples pulsaciones SOS consecutivas antes de atender la primera y verificando que en base de datos y en el panel solo existe una alerta activa, recibiendo el paciente confirmación.
 
 **Criterios de aceptación:**
-* Mientras una alerta SOS siga sin atender, nuevas pulsaciones no generan alertas adicionales.
-* El paciente recibe confirmación de que su petición ha sido enviada.
+* Mientras una alerta SOS siga sin atender para un paciente, las pulsaciones adicionales del botón SOS no deben generar nuevos registros de alerta.
+* El paciente debe recibir igualmente confirmación visual de que su aviso sigue activo y ha sido enviado.
+* Una vez atendida la alerta activa, una nueva pulsación del botón SOS sí debe poder generar una nueva alerta.
 
-**Tamaño:** PEQUEÑO (Comprobar si existe alerta activa).
+**Tamaño:** PEQUEÑO (Su dificultad es baja, ya que consiste únicamente en comprobar en el backend si existe una alerta activa sin atender para ese paciente antes de crear un nuevo registro.)
  
-**Prioridad:** ALTA (Aporta claridad crítica).
+**Prioridad:** ALTA (Aporta claridad crítica en momentos de emergencia al evitar saturación visual y confusión en el panel del supervisor.)
  
 ---
  
@@ -649,20 +650,20 @@ En este apartado de la Wiki se recogen las historias de usuario del proyecto. To
 **[COMPLETADA] 25. Como usuario dependiente, quiero que solo mis supervisores vinculados puedan marcar mis alertas SOS como atendidas, para que nadie ajeno pueda dar por cerrada mi petición de ayuda.**
  
 **Descripción (justificación INVEST):**
-* **Independiente:** es una regla de permisos que se comprueba en el servidor sin alterar el resto del flujo de alertas.
-* **Negociable:** exige restringir quién atiende, pero no impone cómo se implementa la comprobación.
-* **Valiosa:** protege la integridad de las emergencias para que ninguna petición de ayuda se cierre por error.
-* **Estimable:** el trabajo es claro: comprobar el rol y el vínculo antes de cambiar el estado.
-* **Pequeña:** se reduce a una verificación previa al cambio de estado.
-* **Testable:** se prueba con un supervisor no vinculado, con el propio paciente y sin sesión.
+* **Independiente:** es una regla de control de acceso aplicada directamente sobre el endpoint de atención de alertas, comprobable mediante tests de autorización sin alterar otras funciones.
+* **Negociable:** exige restringir el cierre de alertas únicamente a supervisores vinculados al paciente afectado, pero deja abierta la forma interna de validar el vínculo y los códigos de error HTTP devueltos.
+* **Valiosa:** protege la seguridad del paciente evitando que un usuario ajeno o una pulsación accidental del propio paciente cierre una emergencia real sin haber recibido ayuda.
+* **Estimable:** el trabajo es claro y acotado: validar sesión activa, comprobar rol de supervisor y verificar la existencia del vínculo con el emisor de la alerta antes de actualizar su estado.
+* **Pequeña:** se limita a una validación de permisos previa al cambio de estado de la alerta, cabiendo sobradamente en un sprint.
+* **Testable:** se verifica intentando atender una alerta desde un supervisor vinculado (permitido), desde un supervisor no vinculado (rechazado), desde el propio paciente (rechazado) y sin sesión (rechazado).
 
 **Criterios de aceptación:**
-* Solo un supervisor vinculado puede marcar como atendida la alerta.
-* Supervisor no vinculado, el propio paciente o persona sin sesión no pueden atenderla.
+* Solo un usuario con rol supervisor que esté activamente vinculado al paciente puede marcar como atendida su alerta SOS.
+* Cualquier intento realizado por un supervisor no vinculado, por el propio paciente o por una petición sin sesión debe ser rechazado por el servidor (código 401/403) sin modificar la alerta.
 
-**Tamaño:** PEQUEÑO (Comprobar rol y vínculo antes de cambiar estado).
+**Tamaño:** PEQUEÑO (Su dificultad es baja: se reduce a añadir una comprobación de sesión, rol y vínculo en el endpoint encargado de marcar la alerta como atendida.)
  
-**Prioridad:** MUY ALTA (Evita que emergencias reales queden sin atender).
+**Prioridad:** MUY ALTA (Es una medida crítica de seguridad para garantizar que ninguna petición de auxilio real pueda cerrarse indebidamente.)
  
 ---
  
@@ -671,43 +672,43 @@ En este apartado de la Wiki se recogen las historias de usuario del proyecto. To
 **[COMPLETADA] 26. Como usuario dependiente, quiero que nadie más pueda desactivar ni borrar mis alarmas de medicación, para que mis recordatorios solo cambien cuando yo lo decida.**
  
 **Descripción (justificación INVEST):**
-* **Independiente:** es una regla de propiedad sobre las alarmas que no condiciona otras historias.
-* **Negociable:** exige que solo el dueño las modifique, pero deja abierta la forma de rechazar los intentos ajenos.
-* **Valiosa:** protege las rutinas médicas frente a cambios externos.
-* **Estimable:** consiste en comprobar la propiedad de la alarma antes de cada cambio.
-* **Pequeña:** una única comprobación aplicada a las operaciones de modificación.
-* **Testable:** se intenta modificar la alarma de otro usuario y se verifica el rechazo.
+* **Independiente:** aplica una comprobación de propiedad en las operaciones de modificación, activación y borrado de alarmas, pudiendo probarse de forma autónoma con dos cuentas distintas en los tests.
+* **Negociable:** fija el principio de que solo el propietario puede alterar sus alarmas, pero deja abierto cómo se estructuran los decoradores o comprobaciones de autorización en el backend.
+* **Valiosa:** protege la continuidad del tratamiento médico del paciente frente a cambios accidentales o no autorizados por parte de terceros, incluidos otros usuarios registrados.
+* **Estimable:** consiste en verificar que el identificador del usuario autenticado coincide con el propietario de la alarma en cada ruta de edición, conmutación o eliminación.
+* **Pequeña:** es una regla de autorización uniforme aplicada a un conjunto acotado de endpoints de alarmas.
+* **Testable:** se comprueba intentando editar, activar/desactivar o eliminar la alarma de un usuario desde la sesión de otro usuario (incluso un supervisor vinculado) y verificando el rechazo y la integridad del registro.
 
 **Criterios de aceptación:**
-* Un usuario solo puede modificar sus propias alarmas.
-* Intentos ajenos son rechazados.
+* Únicamente el usuario propietario de la alarma puede modificarla, activarla, desactivarla o eliminarla.
+* Cualquier intento de modificación o borrado por parte de otro usuario (incluido un supervisor vinculado) o sin sesión debe ser rechazado sin alterar la alarma.
 
-**Tamaño:** PEQUEÑO (Comprobar propiedad de la alarma).
+**Tamaño:** PEQUEÑO (Su dificultad es baja, ya que consiste en validar la propiedad de la alarma frente al usuario de la sesión en los endpoints de modificación y borrado.)
  
-**Prioridad:** ALTA (Evita tomas olvidadas por error de terceros).
+**Prioridad:** ALTA (Evita que recordatorios médicos esenciales desaparezcan o queden desactivados por errores o acciones de terceros.)
  
 ---
  
 ### Historia 27. Validación de hora, fecha y descripción
  
-**[COMPLETADA] 27. Como usuario dependiente, quiero que la aplicación me avise si intento crear una alarma con una hora o una fecha imposible, o sin descripción.**
+**[COMPLETADA] 27. Como usuario dependiente, quiero que la aplicación me avise si intento crear una alarma con una hora o una fecha imposible, o sin descripción, para evitar configurar recordatorios erróneos que no funcionen como espero.**
  
 **Descripción (justificación INVEST):**
-* **Independiente:** valida los datos de entrada de la alarma sin depender de otras funcionalidades.
-* **Negociable:** exige avisar del error, pero deja abierta la redacción y la presentación de los mensajes.
-* **Valiosa:** evita crear recordatorios no válidos que luego no sonarían o no se entenderían.
-* **Estimable:** son tres reglas de validación conocidas.
-* **Pequeña:** se reduce a validar datos y manejar errores.
-* **Testable:** cada regla se comprueba con entradas inválidas concretas.
+* **Independiente:** valida únicamente los datos de entrada al crear o editar una alarma, pudiendo probarse de forma aislada con casos límite en backend y frontend.
+* **Negociable:** exige rechazar horas inválidas, fechas imposibles o pasadas y descripciones vacías mostrando un aviso claro, pero deja abierta la redacción exacta de los mensajes de error.
+* **Valiosa:** evita que el paciente cree recordatorios defectuosos que nunca llegarían a sonar o cuyo motivo no se entendería al mostrarse el aviso.
+* **Estimable:** el trabajo está completamente acotado a tres reglas de validación bien conocidas en el módulo de validaciones y su reflejo visual en el formulario.
+* **Pequeña:** se limita a validar los campos del formulario de alarmas y devolver mensajes de error comprensibles, cabiendo sin problema en un sprint.
+* **Testable:** cada regla se comprueba enviando horas inexistentes (ej. 25:99), fechas imposibles o pasadas y descripciones vacías o solo con espacios, verificando el rechazo y el mensaje de aviso.
 
 **Criterios de aceptación:**
-* Rechazar horas inexistentes/mal formato.
-* Rechazar fechas inexistentes o pasadas (se admite día anterior).
-* Rechazar alarmas sin descripción.
+* El sistema debe rechazar horas con formato incorrecto o valores inexistentes (fuera de 00:00–23:59) mostrando un mensaje de error claro.
+* El sistema debe rechazar fechas inexistentes en el calendario o anteriores al día permitido (se admite el día anterior por margen de zona horaria).
+* El sistema debe rechazar alarmas sin descripción o compuestas únicamente por espacios en blanco, sin guardar el registro en la base de datos.
 
-**Tamaño:** PEQUEÑO (Validación de datos y manejo de errores).
+**Tamaño:** PEQUEÑO (Su dificultad es baja, pues se limita a implementar funciones puras de validación de fecha, hora y texto en el backend y mostrar los errores devueltos en el formulario.)
  
-**Prioridad:** MEDIA (Ayuda al usuario).
+**Prioridad:** MEDIA (Previene errores humanos al configurar recordatorios y mejora la fiabilidad de los datos introducidos, sin bloquear el flujo principal cuando los datos son válidos.)
  
 ---
  
@@ -716,20 +717,21 @@ En este apartado de la Wiki se recogen las historias de usuario del proyecto. To
 **[COMPLETADA] 28. Como usuario dependiente, quiero que mis alarmas repetitivas suenen solo en los días que he elegido, incluso si las empiezo en fin de semana o cambia la hora del reloj.**
  
 **Descripción (justificación INVEST):**
-* **Independiente:** afecta únicamente al cálculo de la próxima fecha de una alarma recurrente.
-* **Negociable:** fija que se respete el calendario del usuario, pero no el algoritmo de cálculo.
-* **Valiosa:** garantiza que las alarmas recurrentes respeten el calendario y no se salten ni dupliquen tomas.
-* **Estimable:** los casos conflictivos (fines de semana y cambios de hora) están identificados, de modo que se puede estimar el cálculo de fechas.
-* **Pequeña:** se limita a calcular correctamente la siguiente fecha de una alarma.
-* **Testable:** se comprueba con casos concretos, como una alarma de L-V iniciada en domingo o un cambio de horario.
+* **Independiente:** se centra exclusivamente en la lógica de programación y cálculo del siguiente disparo de las alarmas recurrentes por días de la semana, pudiendo probarse con fechas simuladas.
+* **Negociable:** fija el respeto estricto a los días seleccionados y a los cambios horarios estacionales, pero deja abierto el algoritmo de cálculo y el formato de almacenamiento de los días.
+* **Valiosa:** garantiza que las pautas médicas de días concretos (por ejemplo, de lunes a viernes) se cumplan con exactitud sin saltarse días ni duplicar tomas en cambios de hora.
+* **Estimable:** los casos complejos están identificados (inicio en fin de semana para alarmas entre semana, cruce de mes/año y cambios de horario verano/invierno), permitiendo estimar con precisión.
+* **Pequeña:** se acota a calcular correctamente la próxima fecha válida de una alarma repetitiva y validar sus casos límite.
+* **Testable:** se comprueba programando una alarma de lunes a viernes en sábado o domingo (debe saltar el lunes) y simulando cambios de horario de verano e invierno.
 
 **Criterios de aceptación:**
-* Alarma de L-V iniciada en S-D suena primero el lunes.
-* Cambios de horario verano/invierno no saltan días ni duplican avisos.
+* Una alarma configurada para sonar de lunes a viernes que se cree o active en sábado o domingo debe programar su primer aviso para el lunes siguiente.
+* Ante cambios de horario estacionales (verano/invierno), la alarma debe seguir sonando a la hora local configurada en los días elegidos, sin saltarse días ni duplicar avisos.
+* La alarma nunca debe dispararse en días de la semana que el usuario no haya seleccionado.
 
-**Tamaño:** MEDIANO (Cálculo complejo de fechas).
+**Tamaño:** MEDIANO (Su dificultad es moderada debido a los casos límite del calendario: cálculo de la siguiente fecha válida por día de la semana, saltos de fin de semana y manejo correcto de los cambios de horario verano/invierno.)
  
-**Prioridad:** ALTA (Afecta directamente al tratamiento).
+**Prioridad:** ALTA (Afecta directamente a la precisión del tratamiento médico cuando una pauta solo debe tomarse determinados días de la semana.)
  
 ---
  
@@ -738,20 +740,21 @@ En este apartado de la Wiki se recogen las historias de usuario del proyecto. To
 **[COMPLETADA] 29. Como usuario dependiente, quiero ver al volver a abrir la aplicación las tomas de las últimas 6 horas que dejé sin confirmar, para poder tomar o confirmar una medicación que se me pasó.**
  
 **Descripción (justificación INVEST):**
-* **Independiente:** es una consulta sobre los registros de toma que se desarrolla sin depender de otras pantallas.
-* **Negociable:** exige mostrar las tomas pendientes, pero deja abierta la forma de presentarlas.
-* **Valiosa:** cubre el caso en que el paciente no estaba delante del móvil y le permite recuperar una medicación olvidada.
-* **Estimable:** se trata de una consulta filtrada por tiempo.
-* **Pequeña:** el filtro de 6 horas acota el alcance a una única lista.
-* **Testable:** se comprueba con tomas dentro y fuera de las 6 horas y con tomas ya confirmadas.
+* **Independiente:** es una consulta filtrada temporalmente sobre las tomas pendientes del paciente que se muestra al abrir su pantalla principal, sin depender de otras vistas.
+* **Negociable:** exige mostrar las tomas sin confirmar dentro de la ventana de 6 horas y permitir confirmarlas desde ahí, pero deja abierta la presentación visual del bloque.
+* **Valiosa:** resuelve el escenario habitual en que el paciente no tenía el móvil delante al sonar la alarma, dándole la oportunidad de recuperar y registrar la toma olvidada.
+* **Estimable:** el trabajo se resume en una consulta SQL/ORM filtrada por ventana de 6 horas y estado pendiente, más la lista interactiva en la interfaz del paciente.
+* **Pequeña:** el filtro temporal de 6 horas acota perfectamente el alcance a un único endpoint de consulta y su bloque visual.
+* **Testable:** se comprueba creando tomas sin confirmar dentro y fuera de la ventana de 6 horas, así como tomas ya confirmadas, verificando que solo aparecen las pendientes recientes.
 
 **Criterios de aceptación:**
-* Mostrar tomas sin confirmar de las últimas 6 horas al abrir la app.
-* Tomas más antiguas o ya confirmadas no aparecen.
+* Al abrir la aplicación, el paciente debe ver un listado destacado con las tomas de medicación de las últimas 6 horas que sigan sin confirmar.
+* Las tomas ya confirmadas o con más de 6 horas de antigüedad no deben aparecer en este apartado.
+* El paciente debe poder confirmar directamente cualquiera de esas tomas pendientes desde el listado, desapareciendo al quedar registrada.
 
-**Tamaño:** PEQUEÑO (Consulta filtrada por tiempo).
+**Tamaño:** PEQUEÑO (Su dificultad es baja: requiere una consulta filtrada por rango horario en el backend y mostrar la lista con el botón de confirmación en la pantalla del paciente.)
  
-**Prioridad:** ALTA (Permite recuperar medicación olvidada).
+**Prioridad:** ALTA (Permite al paciente detectar y recuperar tomas de medicación recientes que se le hayan pasado por alto.)
  
 ---
  
@@ -760,20 +763,21 @@ En este apartado de la Wiki se recogen las historias de usuario del proyecto. To
 **[COMPLETADA] 30. Como usuario supervisor, quiero ver los recordatorios de medicación que mi familiar ha dejado sin confirmar en las últimas 24 horas, para poder llamarle si se le ha olvidado una toma.**
  
 **Descripción (justificación INVEST):**
-* **Independiente:** es una consulta de lectura sobre los registros de toma, separada del resto del panel.
-* **Negociable:** exige mostrar los olvidos de las últimas 24 horas, pero no fija su presentación.
-* **Valiosa:** amplía el seguimiento del supervisor para detectar olvidos y reaccionar a tiempo.
-* **Estimable:** consiste en una consulta sobre registros de toma de los familiares vinculados.
-* **Pequeña:** el filtro de 24 horas acota el alcance.
-* **Testable:** se comprueba con tomas dentro y fuera de la ventana y con tomas confirmadas.
+* **Independiente:** es una consulta de solo lectura sobre los registros de toma de los dependientes vinculados al supervisor, separada de la lógica de alertas SOS y modificable sin afectar al paciente.
+* **Negociable:** fija la ventana de 24 horas para detectar tomas sin confirmar de familiares vinculados, pero deja abierto el diseño del listado dentro del panel del supervisor.
+* **Valiosa:** amplía la capacidad preventiva del supervisor para detectar olvidos prolongados de medicación y contactar con su familiar a tiempo.
+* **Estimable:** consiste en una consulta filtrada por vínculo y ventana temporal de 24 horas en el backend y su representación en el panel del supervisor.
+* **Pequeña:** se limita a recuperar y mostrar los registros pendientes de las últimas 24 horas, cabiendo holgadamente en un sprint.
+* **Testable:** se verifica con tomas pendientes de menos de 24 horas, de más de 24 horas y tomas confirmadas, además de comprobar que no se muestran datos de pacientes no vinculados.
 
 **Criterios de aceptación:**
-* Panel muestra recordatorios sin confirmar de las últimas 24 horas de familiares vinculados.
-* Tomas más antiguas o confirmadas no aparecen.
+* El panel del supervisor debe mostrar los recordatorios de medicación sin confirmar de las últimas 24 horas pertenecientes a sus familiares dependientes vinculados.
+* Las tomas ya confirmadas o anteriores a las últimas 24 horas no deben mostrarse en este listado.
+* Un supervisor nunca debe poder ver tomas sin confirmar de pacientes que no estén vinculados a su cuenta.
 
-**Tamaño:** PEQUEÑO (Consulta sobre registros de toma).
+**Tamaño:** PEQUEÑO (Su dificultad es baja, ya que consiste en una consulta filtrada por vínculo y ventana de 24 horas en el servidor junto con su listado en el panel del supervisor.)
  
-**Prioridad:** ALTA (Permite reaccionar a una medicación olvidada).
+**Prioridad:** ALTA (Permite al supervisor reaccionar a tiempo ante olvidos de medicación antes de que afecten al tratamiento del familiar.)
  
 ---
  
@@ -782,21 +786,21 @@ En este apartado de la Wiki se recogen las historias de usuario del proyecto. To
 **[COMPLETADA] 31. Como usuario dependiente, quiero consultar mis datos de salud (edad, peso, altura, IMC, grupo sanguíneo, alergias y medicación) en un solo apartado, para tenerlos siempre a mano.**
  
 **Descripción (justificación INVEST):**
-* **Independiente:** reúne información ya guardada en una sola pantalla de lectura.
-* **Negociable:** fija los datos que se muestran, pero no su disposición.
-* **Valiosa:** permite al paciente tener siempre a mano su información de salud básica.
-* **Estimable:** solo requiere leer datos y calcular el IMC.
-* **Pequeña:** es una pantalla de consulta sin edición.
-* **Testable:** se comprueba el cálculo del IMC, los datos vacíos y la visibilidad solo para el propio paciente.
+* **Independiente:** agrupa en una vista de solo lectura los datos ya almacenados del perfil del usuario y su ficha médica, sin depender de las pantallas de edición o seguimiento externo.
+* **Negociable:** fija el conjunto de datos clínicos básicos y el cálculo del IMC que deben mostrarse, pero deja abierta la distribución visual y el estilo de las tarjetas.
+* **Valiosa:** permite al paciente tener reunida en un único lugar su información médica esencial para consultarla rápidamente ante una cita o urgencia.
+* **Estimable:** requiere únicamente leer los campos del usuario y su ficha médica, calcular el IMC cuando existan peso y altura válidos y mostrar un marcador por defecto cuando falte algún dato.
+* **Pequeña:** es una pantalla de consulta sin lógica de escritura ni flujos complejos, fácilmente completable en un sprint.
+* **Testable:** se comprueba verificando el cálculo exacto del IMC, la visualización de guiones o texto por defecto en campos vacíos y la restricción de acceso frente a otros usuarios.
 
 **Criterios de aceptación:**
-* Mostrar datos o guion si están vacíos.
-* IMC calculado correctamente.
-* Solo visible para el propio paciente (supervisor accede a través de la historia 17).
+* El apartado debe mostrar edad, peso, altura, IMC, grupo sanguíneo, alergias y medicación del paciente en una misma vista.
+* Si alguno de los campos está vacío, se debe mostrar un guion o indicador claro sin errores de visualización; el IMC debe calcularse automáticamente de forma correcta cuando haya peso y altura válidos.
+* Esta pantalla de consulta personal es accesible únicamente para el propio paciente autenticado (el supervisor consulta la información autorizada a través de la historia 17).
 
-**Tamaño:** PEQUEÑO (Lectura y cálculo de IMC).
+**Tamaño:** PEQUEÑO (Su dificultad es baja: se limita a recuperar los datos del usuario y su ficha médica, calcular el IMC en función de peso y altura y presentarlos en pantalla.)
  
-**Prioridad:** MEDIA (Útil, no imprescindible).
+**Prioridad:** MEDIA (Resulta muy útil para tener la información médica centralizada, aunque no es crítica para las emergencias ni los avisos diarios.)
  
 ---
  
@@ -805,20 +809,21 @@ En este apartado de la Wiki se recogen las historias de usuario del proyecto. To
 **[COMPLETADA] 32. Como usuario dependiente, quiero consultar el registro de mis tomas de medicación de los últimos días, para saber qué he tomado y qué no.**
  
 **Descripción (justificación INVEST):**
-* **Independiente:** es una consulta sobre los registros de toma ya guardados.
-* **Negociable:** exige ver el historial, pero deja abierto el formato del listado.
-* **Valiosa:** permite al paciente revisar el cumplimiento de su tratamiento.
-* **Estimable:** se trata de una consulta filtrada por fechas.
-* **Pequeña:** se limita a un listado con un periodo por defecto.
-* **Testable:** se comprueba el periodo por defecto de 30 días y el manejo de periodos no válidos.
+* **Independiente:** es una consulta histórica de solo lectura sobre las tomas del propio paciente, que puede desarrollarse y probarse con registros de prueba sin depender de las gráficas del supervisor.
+* **Negociable:** exige mostrar el historial reciente con un periodo por defecto de 30 días y los datos básicos de cada toma, pero deja abierto el diseño del listado y los posibles filtros de días.
+* **Valiosa:** permite al propio paciente revisar su cumplimiento reciente, resolver dudas sobre si ya realizó una toma y ganar autonomía en su tratamiento.
+* **Estimable:** consiste en un endpoint filtrado por usuario y rango de fechas (con respaldo por defecto ante parámetros inválidos) y su representación ordenada en la interfaz.
+* **Pequeña:** se limita a una consulta filtrada por fechas y un listado claro, con un alcance reducido y predecible.
+* **Testable:** se comprueba verificando el rango por defecto de 30 días, la visualización de fecha, hora, medicamento y estado de confirmación, y la tolerancia ante periodos inválidos.
 
 **Criterios de aceptación:**
-* Registro por defecto de los últimos 30 días (fecha, hora, medicamento, confirmación).
-* Manejo de periodos no válidos usando valor por defecto.
+* El sistema debe mostrar por defecto el registro de tomas de los últimos 30 días indicando fecha, hora, medicamento o título de la alarma y estado de confirmación.
+* Si se solicita un periodo no válido (valores negativos, no numéricos o fuera de rango), el sistema debe manejarlo sin fallar aplicando el valor por defecto de 30 días.
+* Cada usuario solo puede consultar su propio registro de tomas.
 
-**Tamaño:** PEQUEÑO (Consulta filtrada por fechas).
+**Tamaño:** PEQUEÑO (Su dificultad es baja, ya que consiste en una consulta filtrada por rango de fechas en la base de datos con validación de parámetros y su visualización en lista.)
  
-**Prioridad:** MEDIA (Complementa gráfica de adherencia).
+**Prioridad:** MEDIA (Complementa el control de adherencia desde la perspectiva del paciente, aportando claridad sobre tomas pasadas sin ser bloqueante.)
  
 ---
  
@@ -831,22 +836,22 @@ En este apartado de la Wiki se recogen las historias de usuario del proyecto. To
 **[PENDIENTE] 33. Como usuario dependiente, quiero poder cancelar un SOS que he pulsado sin querer durante los 3 segundos siguientes, para no alarmar a mi supervisor por error.**
  
 **Descripción (justificación INVEST):**
-* **Independiente:** sale de la historia 1 y se desarrolla como una capa previa al envío, sin alterar el resto del flujo.
-* **Negociable:** fija la ventana de cancelación, pero deja abierto el diseño de la cuenta atrás.
-* **Valiosa:** evita falsas alarmas al supervisor.
-* **Estimable:** el trabajo se reduce a una cuenta atrás y un botón.
-* **Pequeña:** es un cambio acotado en la pantalla del paciente.
-* **Testable:** se comprueba cancelando y sin cancelar, y verificando en cada caso si se envía la alerta.
+* **Independiente:** añade una capa previa de confirmación temporal en la acción del botón SOS sin alterar la estructura del backend de alertas, pudiendo probarse en la interfaz con envío simulado.
+* **Negociable:** fija la ventana de cancelación de 3 segundos y la lectura en voz alta si está activada, pero deja abierto el diseño de la cuenta atrás y del botón de cancelación.
+* **Valiosa:** evita falsas alarmas y sustos innecesarios al supervisor cuando un paciente con poca destreza o baja visión pulsa el botón SOS accidentalmente.
+* **Estimable:** el alcance está acotado a un temporizador de 3 segundos en el cliente, un botón grande de cancelación, la integración con la síntesis de voz y el disparo real de la petición solo al agotar la cuenta atrás.
+* **Pequeña:** se limita a un cambio localizado en la lógica de pulsación del botón SOS del paciente, cabiendo cómodamente en un sprint.
+* **Testable:** se comprueba pulsando SOS y cancelando antes de 3 segundos (no debe enviarse ninguna alerta) y dejando agotar los 3 segundos (debe enviarse la alerta y aplicarse los avisos de confirmación).
 
 **Criterios de aceptación:**
-* Al pulsar SOS aparece una cuenta atrás de 3 segundos con un botón grande «Cancelar».
-* Si cancela, no se envía alerta.
-* Si no cancela, la alerta se envía al terminar la cuenta atrás y aplican avisos de la historia 3.
-* Cuenta atrás leída en voz alta (historia 23).
+* Al pulsar el botón SOS debe aparecer de inmediato una cuenta atrás de 3 segundos acompañada de un botón grande y accesible de «Cancelar».
+* Si el usuario pulsa «Cancelar» dentro de esos 3 segundos, el envío se aborta por completo y no se crea ninguna alerta ni se avisa al supervisor.
+* Si transcurren los 3 segundos sin cancelar, la alerta se envía automáticamente aplicándose la confirmación y el control de errores de la historia 3.
+* Si el usuario tiene activada la lectura en voz alta (historia 23), la cuenta atrás debe anunciarse por voz.
 
-**Tamaño:** PEQUEÑO (Cuenta atrás y botón).
+**Tamaño:** PEQUEÑO (Su dificultad es baja, pues se reduce a implementar un temporizador de 3 segundos en el cliente con opción de abortar la petición antes de que se ejecute el envío al servidor.)
  
-**Prioridad:** MEDIA (Evita falsas alarmas).
+**Prioridad:** MEDIA (Mejora la experiencia de uso y reduce falsas alarmas, aunque no impide el funcionamiento esencial del botón de emergencia.)
  
 ---
  
@@ -855,22 +860,22 @@ En este apartado de la Wiki se recogen las historias de usuario del proyecto. To
 **[PENDIENTE] 34. Como usuario dependiente, quiero registrar cada día mis horas de sueño y mi estado de ánimo, y recibir un recordatorio diario, para conocer mi evolución.**
  
 **Descripción (justificación INVEST):**
-* **Independiente:** se apoya en un modelo de datos propio (métricas de salud) y no depende de otras historias pendientes.
-* **Negociable:** fija qué se registra, pero deja abiertos el diseño de las pantallas y de las gráficas.
-* **Valiosa:** amplía la monitorización del paciente y permite conocer su evolución.
-* **Estimable:** se conocen sus piezas: servicio, pantalla, gráfica y recordatorio.
-* **Pequeña:** se acota a dos métricas con una gráfica de 14 días.
-* **Testable:** los rangos (sueño de 0 a 24, ánimo de 1 a 5) y la edición del mismo día son comprobables.
+* **Independiente:** se apoya en un módulo propio de métricas diarias de bienestar, pudiendo desarrollarse y probarse de forma autónoma sin interferir en alarmas médicas ni alertas SOS.
+* **Negociable:** fija los datos diarios a registrar (horas de sueño y ánimo), la ventana de 14 días en gráfica y el recordatorio diario, pero deja abiertos el diseño del formulario, las escalas visuales y el formato de la gráfica.
+* **Valiosa:** amplía el seguimiento integral del bienestar del paciente permitiendo detectar cambios de descanso o ánimo relevantes tanto para él como para su supervisor.
+* **Estimable:** se conocen todas las piezas implicadas: validación de rangos y edición en el mismo día, almacenamiento diario en base de datos, gráfica de 14 días, vista de solo lectura para el supervisor y recordatorio diario configurable.
+* **Pequeña:** se acota a dos métricas diarias concretas y una visualización de 14 días, resultando asumible en un sprint.
+* **Testable:** se comprueba validando los rangos permitidos (0–24 h de sueño y ánimo 1–5), la actualización en el mismo día, la gráfica de 14 días y el acceso de solo lectura del supervisor.
 
 **Criterios de aceptación:**
-* Registro de horas de sueño (0-24) y estado de ánimo (1-5), modificables el mismo día.
-* Gráfica de últimos 14 días.
-* Recordatorio diario a hora configurable.
-* Supervisor solo consulta en modo lectura.
+* El paciente debe poder registrar sus horas de sueño (entre 0 y 24) y su estado de ánimo (escala de 1 a 5), pudiendo modificar el registro durante el mismo día sin duplicar entradas.
+* La aplicación debe mostrar una gráfica con la evolución de los últimos 14 días.
+* El usuario debe poder configurar un recordatorio diario a una hora elegida para realizar este registro.
+* El supervisor vinculado solo puede consultar estas métricas y su gráfica en modo lectura, sin capacidad de modificación.
 
-**Tamaño:** MEDIANO (Servicio, pantalla, gráficas y recordatorio).
+**Tamaño:** MEDIANO (Su dificultad es moderada, ya que abarca endpoints de registro diario con validación de rangos, persistencia sin duplicados por día, generación de gráficas de 14 días, permisos de solo lectura y configuración de un recordatorio.)
  
-**Prioridad:** MEDIA (Aporta valor, no imprescindible).
+**Prioridad:** MEDIA (Aporta valor añadido para el seguimiento holístico de la salud, pero no es imprescindible frente a emergencias y medicación.)
  
 ---
  
@@ -879,21 +884,21 @@ En este apartado de la Wiki se recogen las historias de usuario del proyecto. To
 **[PENDIENTE] 35. Como usuario supervisor, quiero ver quién y cuándo ha atendido cada alerta SOS, para coordinarme con otros supervisores y tener un historial.**
  
 **Descripción (justificación INVEST):**
-* **Independiente:** amplía el cierre de alertas (historia 4) con un registro adicional, sin cambiar su comportamiento.
-* **Negociable:** exige guardar quién y cuándo, pero deja abierta la forma de mostrar el historial.
-* **Valiosa:** facilita la coordinación entre varios supervisores y deja constancia de cada atención.
-* **Estimable:** consiste en guardar datos al atender y mostrar una lista.
-* **Pequeña:** se limita a un registro y una consulta de 30 días.
-* **Testable:** se comprueba que se guardan fecha, hora y supervisor, y que solo se ven pacientes vinculados.
+* **Independiente:** amplía el registro de cierre de alertas con la trazabilidad del supervisor y la hora de atención, pudiendo probarse con alertas cerradas de prueba sin alterar el flujo de emisión.
+* **Negociable:** exige registrar quién atendió cada alerta y cuándo, y consultar el historial reciente, pero deja abierto el diseño visual de la lista de historial en el panel.
+* **Valiosa:** mejora la coordinación entre múltiples supervisores de un mismo paciente y deja constancia auditable de cada emergencia atendida.
+* **Estimable:** el alcance está claro: añadir los campos de usuario y fecha/hora de atención al cerrar una alerta, exponer la consulta de los últimos 30 días filtrada por vínculo y mostrar la lista en pantalla.
+* **Pequeña:** se limita a almacenar dos datos adicionales al atender una alerta y mostrar un listado filtrado de 30 días, cabiendo en un sprint.
+* **Testable:** se comprueba atendiendo una alerta desde un supervisor concreto y verificando que quedan guardados su identificador y marca temporal, y que el historial solo muestra pacientes vinculados.
 
 **Criterios de aceptación:**
-* Guardar fecha, hora y supervisor que atendió al marcar alerta.
-* Consulta de alertas atendidas en los últimos 30 días.
-* Visibilidad limitada a pacientes vinculados.
+* Al marcar una alerta SOS como atendida, el sistema debe registrar también la fecha y hora de atención y el supervisor que la atendió.
+* El supervisor debe poder consultar el historial de alertas atendidas de los últimos 30 días viendo quién y cuándo atendió cada una.
+* La visibilidad del historial debe estar estrictamente limitada a los pacientes vinculados al supervisor autenticado.
 
-**Tamaño:** PEQUEÑO (Guardar datos y mostrar lista).
+**Tamaño:** PEQUEÑO (Su dificultad es baja: implica añadir dos campos al registro de atención de la alerta y crear una consulta de los últimos 30 días filtrada por vínculos.)
  
-**Prioridad:** MEDIA (Mejora coordinación).
+**Prioridad:** MEDIA (Mejora la trazabilidad y coordinación entre cuidadores, aunque la atención inmediata ya queda cubierta con el cierre de alertas.)
  
 ---
  
@@ -902,21 +907,21 @@ En este apartado de la Wiki se recogen las historias de usuario del proyecto. To
 **[COMPLETADA] 36. Como usuario/paciente, quiero que mis alarmas, alertas y datos estén guardados en una base de datos en un servidor en la nube siempre disponible, para no perderlos si cambio de dispositivo y asegurar que mis avisos lleguen siempre.**
  
 **Descripción (justificación INVEST):**
-* **Independiente:** migra el almacenamiento y despliega el servidor sin depender de las funcionalidades de la interfaz, y es la base sobre la que se apoyan otras historias.
-* **Negociable:** fija el objetivo (datos en un servidor siempre disponible), mientras que el proveedor y la configuración concretos se pueden decidir.
-* **Valiosa:** asegura la persistencia y la disponibilidad global de la información y permite cambiar de dispositivo sin perder datos.
-* **Estimable:** se conocen sus tareas: base de datos, despliegue, migraciones y HTTPS.
-* **Pequeña:** aunque es grande, se limita a un único cambio de infraestructura que cabe en un sprint.
-* **Testable:** se verifica la sincronización de la sesión iniciando sesión desde distintos dispositivos.
+* **Independiente:** migra el despliegue y la capa de almacenamiento hacia un entorno en la nube siempre disponible sin depender de cambios en las pantallas funcionales, pudiendo validarse con pruebas de conexión y despliegue.
+* **Negociable:** fija el objetivo (disponibilidad continua, sincronización entre dispositivos y comunicación cifrada), mientras que el proveedor en la nube, el motor de base de datos y la configuración de despliegue quedan abiertos al equipo.
+* **Valiosa:** asegura que la aplicación funcione de forma ininterrumpida sin encender un servidor local y permite al usuario cambiar de dispositivo conservando todos sus datos.
+* **Estimable:** se conocen sus tareas técnicas: compatibilidad con base de datos en la nube, actualización automática de esquema/columnas, despliegue del servidor web y acceso HTTPS.
+* **Pequeña:** aunque es de tamaño grande por implicar infraestructura y despliegue, se acota a poner en producción el backend y su base de datos persistente dentro de un sprint.
+* **Testable:** se verifica accediendo a la URL pública por HTTPS desde distintos dispositivos con la misma cuenta y comprobando que los cambios realizados en uno persisten y se reflejan en el otro tras reiniciar.
 
 **Criterios de aceptación:**
 - Un usuario puede iniciar sesión con la misma cuenta desde distintos dispositivos y ver la misma información sincronizada en tiempo real.
 - El servicio está accesible sin encendido manual, se recupera tras reinicio del servidor y la comunicación viaja cifrada (HTTPS).
 - Al crear, editar o eliminar una alarma o dato, el cambio se procesa y persiste en el servidor central.
 
-**Tamaño:** GRANDE (Requiere configurar base de datos, desplegar servidor, migraciones y asegurar acceso HTTPS).
+**Tamaño:** GRANDE (Su dificultad es alta porque implica configurar base de datos en producción, asegurar migraciones de esquema sin pérdida de datos, desplegar el servidor con WSGI y garantizar tráfico cifrado HTTPS y disponibilidad continua.)
  
-**Prioridad:** MUY ALTA (Es la base estructural imprescindible para notificaciones móviles y fiabilidad).
+**Prioridad:** MUY ALTA (Es la base estructural imprescindible para que la aplicación sea utilizable en movilidad real y soporte notificaciones y acceso multiusuario.)
  
 ---
  
@@ -925,12 +930,12 @@ En este apartado de la Wiki se recogen las historias de usuario del proyecto. To
 **[COMPLETADA] 37. Como usuario/paciente, quiero instalar la aplicación en mi móvil y abrirla desde un icono a pantalla completa como una app más, para tenerla siempre a mano y usarla sin depender del navegador.**
  
 **Descripción (justificación INVEST):**
-* **Independiente:** envuelve la web existente en una aplicación instalable sin reescribir el resto de funciones.
-* **Negociable:** exige poder instalarla desde un icono, pero admite varias vías (APK con Capacitor o PWA).
-* **Valiosa:** mejora radicalmente la accesibilidad y la experiencia de uso en el móvil, y es la base para las notificaciones.
-* **Estimable:** se conocen sus piezas: adaptación de la interfaz, Capacitor, Service Worker, manifiesto y pantalla sin conexión.
-* **Pequeña:** aunque es grande, se limita a empaquetar y a instalar la aplicación, y cabe en un sprint.
-* **Testable:** se comprueba realizando la instalación en un dispositivo móvil y abriendo el icono.
+* **Independiente:** empaqueta la aplicación web existente como aplicación instalable (PWA y contenedor móvil) sin reescribir la lógica de negocio del backend ni de las pantallas.
+* **Negociable:** exige poder instalarla en el móvil y abrirla a pantalla completa con icono propio y manejo offline seguro, dejando abiertas las tecnologías concretas de empaquetado (PWA, Capacitor o ambas).
+* **Valiosa:** mejora de forma decisiva la accesibilidad cotidiana en el móvil, evita que el paciente dependa del navegador y sienta la base para integraciones nativas.
+* **Estimable:** el equipo conoce las piezas implicadas: manifiesto web, Service Worker con política de caché segura para salud, página `/offline` con acceso al 112, adaptación móvil y proyecto Capacitor Android.
+* **Pequeña:** aunque es de tamaño grande por abarcar PWA y empaquetado Android, se limita a adaptar y empaquetar la aplicación existente, cabiendo en un sprint.
+* **Testable:** se comprueba instalando la app en un dispositivo móvil, abriéndola en modo independiente, verificando la sesión persistente, probando la pantalla sin conexión y comprobando que `/api/*` no se cachea.
 
 **Criterios de aceptación:**
 - La aplicación se puede instalar en móviles mediante APK o guardando la PWA instalable y se abre desde un icono propio.
@@ -939,9 +944,9 @@ En este apartado de la Wiki se recogen las historias de usuario del proyecto. To
 - Si falla la conexión a internet al navegar, el Service Worker sirve la pantalla de contingencia `/offline` con botón de reintento y acceso telefónico directo al 112.
 - Las llamadas a `/api/*` (datos de salud, SOS) se excluyen de la caché para garantizar información médica en vivo.
 
-**Tamaño:** GRANDE (Adaptar interfaz, compilar con Capacitor, implementar Service Worker, manifest y offline).
+**Tamaño:** GRANDE (Su dificultad es alta porque requiere adaptar la interfaz a móvil, implementar Service Worker con reglas estrictas de no-caché para APIs médicas, crear la vista offline y configurar la compilación nativa con Capacitor.)
  
-**Prioridad:** MUY ALTA (Experiencia de usuario móvil indispensable y base para notificaciones).
+**Prioridad:** MUY ALTA (Ofrece una experiencia móvil accesible e inmediata y habilita el soporte posterior para notificaciones y capacidades nativas.)
  
 ---
  
@@ -950,21 +955,21 @@ En este apartado de la Wiki se recogen las historias de usuario del proyecto. To
 **[PENDIENTE] 38. Como paciente, quiero que mis alarmas de medicación suenen y vibren aunque tenga la pantalla bloqueada o la aplicación cerrada, para no olvidar nunca una toma.**
  
 **Descripción (justificación INVEST):**
-* **Independiente:** usa notificaciones locales del sistema operativo, de modo que se desarrolla sin depender de otras historias de avisos; solo requiere la aplicación móvil (historia 37).
-* **Negociable:** fija que la alarma suene con la app cerrada, pero deja abiertos el sonido, la vibración y las opciones de la notificación.
-* **Valiosa:** soluciona el riesgo crítico de depender de tener la web abierta, sin lo cual los avisos no son fiables.
-* **Estimable:** se conocen sus tareas: plugin, permisos, programación y reprogramación de alarmas.
-* **Pequeña:** aunque es grande, se limita a programar las alarmas existentes en el sistema, y cabe en un sprint.
-* **Testable:** se comprueba con una alarma programada, el móvil bloqueado y tras reiniciarlo.
+* **Independiente:** traslada la programación de recordatorios al sistema de notificaciones locales del sistema operativo móvil como un módulo propio, pudiendo probarse con alarmas programadas sobre el entorno móvil sin alterar el backend web.
+* **Negociable:** fija que el aviso suene y vibre con la pantalla bloqueada o la app cerrada permitiendo confirmar o posponer, pero deja abiertos el tono, el patrón de vibración y los plugins nativos usados.
+* **Valiosa:** resuelve el mayor riesgo de fiabilidad de la versión web (depender de tener la aplicación abierta en primer plano), asegurando que el paciente nunca pierda una toma por bloquear el teléfono.
+* **Estimable:** se conocen las tareas necesarias: integración de notificaciones locales nativas, gestión de permisos de alarmas exactas y optimización de batería en Android, acciones rápidas y reprogramación tras reinicio.
+* **Pequeña:** aunque es de tamaño grande por las particularidades nativas del sistema operativo, se acota exclusivamente a programar y gestionar las alarmas locales en el dispositivo móvil.
+* **Testable:** se comprueba programando una alarma, cerrando la app y bloqueando la pantalla (y tras reiniciar el móvil), verificando que suena, vibra y permite confirmar o posponer la toma.
 
 **Criterios de aceptación:**
 - Con alarma programada, al llegar la hora el aviso suena y vibra ininterrumpidamente (notificación local nativa) incluso con pantalla bloqueada o app cerrada.
 - Al tocar la notificación se abre el aviso con opciones como «Ya lo hice» y «Posponer», registrando la toma.
 - Reprogramación automática ante reinicios del móvil o cambios en la alarma.
 
-**Tamaño:** GRANDE (Requiere desarrollo específico en Capacitor para permisos de batería y notificaciones nativas).
+**Tamaño:** GRANDE (Su dificultad es alta porque exige desarrollo nativo en Capacitor/Android, gestión de permisos críticos de alarmas exactas y exención de batería, además de sincronización ante cambios o reinicios del dispositivo.)
  
-**Prioridad:** MUY ALTA (Supera el mayor riesgo de diseño: sin esto los avisos no son fiables).
+**Prioridad:** MUY ALTA (Supera la principal limitación técnica de las alarmas en navegador, garantizando la fiabilidad real de los recordatorios médicos.)
  
 ---
  
@@ -973,21 +978,21 @@ En este apartado de la Wiki se recogen las historias de usuario del proyecto. To
 **[COMPLETADA] 39. Como supervisor, quiero recibir una notificación Push inmediata en mi móvil cuando mi familiar pulse SOS, aunque yo tenga la app cerrada, para poder actuar de urgencia.**
  
 **Descripción (justificación INVEST):**
-* **Independiente:** implementa el sistema de notificaciones Push (Firebase/FCM) como un módulo propio que se activa desde el SOS sin alterarlo.
-* **Negociable:** fija que el aviso llegue con la app cerrada, pero deja abiertos el texto y la presentación de la notificación.
-* **Valiosa:** garantiza que el aviso llegue en segundo plano y no dependa de estar mirando el panel, lo que es clave para la seguridad.
-* **Estimable:** se conocen sus piezas: Firebase, tokens de dispositivo y backend de envío.
-* **Pequeña:** aunque es grande, se limita a un único tipo de aviso (el SOS) y cabe en un sprint.
-* **Testable:** se mide el tiempo (menos de 10 segundos) con un móvil real, con la app cerrada o bloqueada.
+* **Independiente:** implementa el servicio de mensajería Push y el registro de tokens de dispositivo como un módulo desacoplado que se invoca al emitir una alerta SOS, pudiendo probarse con envíos simulados o credenciales de prueba.
+* **Negociable:** fija el envío inmediato en segundo plano únicamente a supervisores vinculados y respetando la privacidad en pantalla bloqueada, dejando abierta la estructura interna del payload y la plataforma de envío.
+* **Valiosa:** garantiza que el supervisor reciba el aviso de emergencia aunque no tenga el panel abierto ni el móvil desbloqueado, reduciendo drásticamente el tiempo de reacción.
+* **Estimable:** el equipo conoce todas las piezas implicadas: registro y limpieza de tokens por dispositivo, integración con Firebase Cloud Messaging (FCM), envío asíncrono desde el backend y apertura directa del panel.
+* **Pequeña:** aunque es de tamaño grande por integrar infraestructura externa de mensajería móvil, se acota al envío Push de alertas SOS y la gestión de tokens, cabiendo en un sprint.
+* **Testable:** se comprueba midiendo que la notificación llega en menos de 10 segundos a un dispositivo vinculado con la app cerrada, una sola vez por alerta y sin mostrar datos clínicos sensibles en bloqueo.
 
 **Criterios de aceptación:**
 - Cuando el paciente pulsa SOS, el servidor reenvía la alerta vía Firebase y el móvil del supervisor recibe la notificación Push en menos de 10 segundos, con app cerrada o bloqueada.
 - Notificación con sonido de prioridad alta que abre el panel al tocarla, mostrando solo el nombre (por privacidad en bloqueo).
 - Solo recibe notificación el supervisor vinculado (y solo 1 vez por alerta, historia 24).
 
-**Tamaño:** GRANDE (Involucra Firebase Cloud Messaging, tokens y backend).
+**Tamaño:** GRANDE (Su dificultad es alta porque involucra configurar Firebase Cloud Messaging, gestionar el ciclo de vida y reasignación de tokens de dispositivo en base de datos, envío asíncrono tolerante a fallos y canales de prioridad alta en móvil.)
  
-**Prioridad:** MUY ALTA (Resuelve la mayor debilidad del sistema original para emergencias).
+**Prioridad:** MUY ALTA (Resuelve la mayor vulnerabilidad del sistema original en emergencias, asegurando que el supervisor sea avisado esté donde esté.)
  
 ---
  
@@ -996,21 +1001,21 @@ En este apartado de la Wiki se recogen las historias de usuario del proyecto. To
 **[COMPLETADA] 40. Como usuario, quiero ver el nombre y el logo de la aplicación en sus pantallas y en su icono, para reconocerla fácilmente y confiar en ella.**
  
 **Descripción (justificación INVEST):**
-* **Independiente:** da identidad visual a la aplicación sin depender de ninguna funcionalidad.
-* **Negociable:** exige mostrar nombre y logo, pero la elección del diseño queda abierta.
-* **Valiosa:** permite al usuario reconocer la aplicación y confiar en ella.
-* **Estimable:** consiste en elegir y colocar recursos visuales.
-* **Pequeña:** se limita a aplicar la marca en las pantallas y en los iconos.
-* **Testable:** se comprueba que nombre y logo aparecen en cada pantalla y que se respetan los contrastes.
+* **Independiente:** aplica la identidad visual y los recursos gráficos de marca sobre las plantillas y el manifiesto de la aplicación sin depender ni alterar ninguna lógica de negocio.
+* **Negociable:** exige mostrar de forma coherente el nombre y el logo con contraste accesible y soporte para iconos adaptativos, pero deja abierta la línea gráfica y las dimensiones concretas de cada recurso.
+* **Valiosa:** facilita que los usuarios identifiquen rápidamente la aplicación en su teléfono, transmite profesionalidad y refuerza la confianza en una herramienta de salud.
+* **Estimable:** el esfuerzo se reduce a diseñar o integrar el logotipo vectorial/PNG, generar las resoluciones requeridas por PWA y Android y enlazarlas en plantillas y manifiesto.
+* **Pequeña:** se limita a incorporar recursos gráficos estáticos en las vistas principales y en la configuración de iconos, por lo que se completa rápidamente.
+* **Testable:** se comprueba inspeccionando el inicio de sesión, la pantalla principal, la instalación como PWA/app y verificando el contraste conforme a los criterios de accesibilidad.
 
 **Criterios de aceptación:**
-* Nombre y logo aparecen en inicio de sesión, pantalla de inicio e icono de app (historia 37).
-* Respetan contrastes (historia 23).
-* Incluye iconos adaptativos (*maskable*) y diversas resoluciones para PWA y app móvil.
+* El nombre «SaludOS» y su logotipo deben mostrarse de forma visible y consistente en el inicio de sesión, la pantalla principal y el icono de la aplicación instalada (historia 37).
+* Los colores y contrastes del logotipo y del nombre sobre el fondo deben respetar los niveles de accesibilidad definidos en la historia 23.
+* El paquete de recursos debe incluir iconos en las resoluciones estándar y en formato adaptativo (*maskable*) para PWA y Android.
 
-**Tamaño:** PEQUEÑO (Elegir y colocar recursos visuales).
+**Tamaño:** PEQUEÑO (Su dificultad es baja, ya que consiste únicamente en integrar los recursos gráficos del logotipo y las variantes de icono en las plantillas HTML, el manifiesto web y el proyecto móvil.)
  
-**Prioridad:** BAJA (Mejora imagen, no funcionalidad).
+**Prioridad:** BAJA (Aporta identidad visual, reconocimiento y confianza, pero no afecta a ninguna funcionalidad crítica de salud ni de emergencias.)
  
 ---
  
@@ -1019,22 +1024,22 @@ En este apartado de la Wiki se recogen las historias de usuario del proyecto. To
 **[COMPLETADA] 41. Como usuario dependiente, quiero modificar mis datos de la ficha médica desde una pantalla específica, para que la pantalla principal solo muestre mis datos y no se edite nada por error.**
  
 **Descripción (justificación INVEST):**
-* **Independiente:** separa la consulta de la edición de datos sin cambiar el resto de pantallas.
-* **Negociable:** exige una pantalla específica de edición, pero deja libre su diseño.
-* **Valiosa:** aporta claridad y evita cambios accidentales en los datos de salud.
-* **Estimable:** consiste en mover formularios y conectar un botón.
-* **Pequeña:** el cambio está acotado a una pantalla y un botón.
-* **Testable:** se comprueba que se puede modificar, que se actualiza la pantalla principal y que el supervisor no accede.
+* **Independiente:** separa el formulario de edición de datos médicos en una ruta y pantalla dedicadas, manteniendo intacta la lógica de consulta y sin depender de nuevas funcionalidades.
+* **Negociable:** fija la separación entre consulta y edición mediante un acceso directo desde la pantalla principal, pero deja abierto el diseño del formulario y la distribución de los campos.
+* **Valiosa:** evita modificaciones accidentales de datos clínicos sensibles (como alergias o grupo sanguíneo) por toques involuntarios en la pantalla principal.
+* **Estimable:** el trabajo está acotado a crear la vista de edición, enlazarla con el botón correspondiente y conectar el guardado con el endpoint de actualización existente.
+* **Pequeña:** se limita a aislar el formulario de edición de ficha médica en una pantalla propia y verificar el control de acceso por rol.
+* **Testable:** se comprueba accediendo desde «Modificar datos», editando y guardando los campos médicos, verificando la actualización en la pantalla principal y comprobando que el supervisor no puede acceder.
 
 **Criterios de aceptación:**
-* Botón «Modificar datos» en pantalla principal abre pantalla específica (historia 31).
-* Se pueden modificar altura, sangre, alergias y peso (ver historia 11).
-* Al guardar, pantalla principal muestra datos actualizados.
-* Supervisor no accede a esta pantalla.
+* La pantalla principal del paciente debe incluir un botón «Modificar datos» que abra una pantalla específica de edición de la ficha médica (historia 31).
+* Desde esa pantalla el paciente debe poder modificar su altura, grupo sanguíneo, alergias y peso (ver historia 11), guardando los cambios en el servidor.
+* Al guardar y volver, la pantalla principal debe reflejar inmediatamente los datos actualizados.
+* Los usuarios con rol supervisor no deben poder acceder a esta pantalla ni invocar sus operaciones de edición.
 
-**Tamaño:** PEQUEÑO (Mover formularios y conectar botón).
+**Tamaño:** PEQUEÑO (Su dificultad es baja: consiste en separar el formulario de edición en una plantilla dedicada, conectarlo al endpoint de actualización ya existente y restringir su acceso al propio paciente.)
  
-**Prioridad:** MEDIA (Mejora claridad).
+**Prioridad:** MEDIA (Mejora la claridad de la interfaz y previene ediciones accidentales de datos médicos, sin bloquear el registro básico.)
  
 ---
  
@@ -1043,21 +1048,21 @@ En este apartado de la Wiki se recogen las historias de usuario del proyecto. To
 **[COMPLETADA] 42. Como usuario dependiente, quiero poder desvincular a un supervisor, para decidir quién puede ver mis datos y recibir mis alertas.**
  
 **Descripción (justificación INVEST):**
-* **Independiente:** completa el control de la privacidad eliminando una relación ya existente, sin depender de otras funciones nuevas.
-* **Negociable:** exige poder desvincular, pero deja abierta la presentación de la lista y de la confirmación.
-* **Valiosa:** da al paciente control sobre quién ve sus datos y recibe sus alertas.
-* **Estimable:** consiste en eliminar la relación y verificar los permisos resultantes.
-* **Pequeña:** es una única operación sobre el vínculo.
-* **Testable:** se comprueba que el supervisor desvinculado pierde datos, alertas y pestaña, y que necesita un código nuevo para volver.
+* **Independiente:** gestiona la eliminación de un vínculo existente entre paciente y supervisor, pudiendo probarse de forma autónoma mediante la consulta de supervisores vinculados y el endpoint de desvinculación.
+* **Negociable:** exige permitir al paciente revocar el acceso de un supervisor previa confirmación, dejando abierto el diseño de la lista y del diálogo de confirmación.
+* **Valiosa:** garantiza la soberanía y privacidad del paciente sobre sus datos de salud, permitiéndole retirar permisos en cualquier momento si cambia de cuidador o ya no desea compartirlos.
+* **Estimable:** consiste en listar los supervisores vinculados, pedir confirmación en la interfaz, eliminar la relación en la base de datos y comprobar que los permisos revocados surten efecto inmediato.
+* **Pequeña:** se limita a una única operación de borrado de vínculo con confirmación previa, cabiendo fácilmente en un sprint.
+* **Testable:** se comprueba desvinculando a un supervisor y verificando que deja de ver datos de salud e historial, deja de recibir alertas SOS o Push, pierde la pestaña del paciente y necesita un código nuevo para volver a vincularse.
 
 **Criterios de aceptación:**
-* Consulta de lista de supervisores vinculados y opción de desvincular tras confirmación.
-* Supervisor desvinculado deja de ver datos (historias 15, 17 y 30), recibir alertas (historias 2 y 39) y pierde la pestaña en su panel (historia 18).
-* Para volver a vincularse, necesita un código nuevo (historia 16).
+* El paciente debe poder consultar el listado de supervisores actualmente vinculados y disponer de una opción para desvincular a cualquiera de ellos tras una confirmación explícita.
+* Al completarse la desvinculación, el supervisor pierde de inmediato el acceso a los datos e historiales del paciente (historias 15, 17 y 30), deja de recibir sus alertas (historias 2 y 39) y la pestaña correspondiente desaparece de su panel (historia 18).
+* Si el supervisor desvinculado desea volver a seguir al paciente, deberá realizar una nueva vinculación con un código válido (historia 16).
 
-**Tamaño:** PEQUEÑO (Eliminar relación y verificar permisos).
+**Tamaño:** PEQUEÑO (Su dificultad es baja: implica listar los vínculos activos, confirmar la acción en la interfaz y eliminar la fila correspondiente de la tabla relacional en base de datos, propagándose el bloqueo automáticamente.)
  
-**Prioridad:** ALTA (Derecho básico de privacidad).
+**Prioridad:** ALTA (Constituye un derecho básico de privacidad y control de acceso sobre datos médicos personales.)
  
 ---
  
@@ -1066,21 +1071,21 @@ En este apartado de la Wiki se recogen las historias de usuario del proyecto. To
 **[COMPLETADA] 43. Como supervisor, quiero vincularme con mi familiar desde mi propio móvil, para no depender de estar delante del mismo ordenador.**
  
 **Descripción (justificación INVEST):**
-* **Independiente:** se apoya en el código de vinculación ya existente y solo añade el escaneo con la cámara como vía de entrada.
-* **Negociable:** exige vincularse desde el propio móvil, y admite escanear el QR o introducir el código a mano.
-* **Valiosa:** permite vincular a distancia, sin depender de estar delante del mismo ordenador.
-* **Estimable:** se conocen sus piezas: permisos de cámara y lógica de backend.
-* **Pequeña:** se limita a la captura del código y a su envío al sistema.
-* **Testable:** se comprueba escaneando el QR del paciente entre dos móviles.
+* **Independiente:** habilita la captura del código de vinculación desde el dispositivo móvil del supervisor (mediante cámara o entrada manual) conectándose al endpoint de vinculación existente, sin alterar la lógica del paciente.
+* **Negociable:** fija la capacidad de vincularse en remoto o desde el móvil propio ofreciendo escaneo QR y entrada manual, pero deja abierta la librería de lectura QR y el diseño de la pantalla de vinculación.
+* **Valiosa:** aporta comodidad y flexibilidad real, permitiendo establecer la supervisión familiar a distancia o en cualquier lugar sin compartir un mismo ordenador.
+* **Estimable:** se conocen las piezas técnicas: gestión de permisos de cámara en navegador/móvil, decodificación de QR o envío manual del código y validación en el backend.
+* **Pequeña:** se limita a la interfaz móvil de lectura/ingreso del código y su envío al servidor, por lo que cabe en un sprint.
+* **Testable:** se comprueba entre dos dispositivos móviles escaneando el QR generado por el paciente e introduciendo el código manualmente, verificando en ambos casos que la vinculación queda guardada.
 
 **Criterios de aceptación:**
-- Paciente muestra QR/credenciales.
-- Escaneo con cámara o ingreso manual envía petición al sistema.
-- Cuentas vinculadas permanentemente en servidor central.
+- El paciente debe poder mostrar en su dispositivo el código QR y el código alfanumérico de vinculación.
+- El supervisor debe poder escanear dicho QR con la cámara de su móvil o introducir el código manualmente para enviar la solicitud de vinculación al sistema.
+- Si el código es válido, ambas cuentas quedan vinculadas de forma permanente en el servidor central hasta que se decida desvincularlas.
 
-**Tamaño:** MEDIANO (Integrar permisos de cámara y lógica backend).
+**Tamaño:** MEDIANO (Su dificultad es moderada porque requiere gestionar permisos de cámara en dispositivos móviles, integrar un lector de códigos QR fiable con alternativa manual y conectar con el flujo de validación del backend.)
  
-**Prioridad:** ALTA (Flexibilidad para usuarios).
+**Prioridad:** ALTA (Aporta una flexibilidad operativa esencial para que familiares que no conviven o usan su propio móvil puedan vincularse sin fricciones.)
  
 ---
  
@@ -1089,21 +1094,21 @@ En este apartado de la Wiki se recogen las historias de usuario del proyecto. To
 **[COMPLETADA] 44. Como supervisor, quiero que me avisen si una toma lleva 15 minutos sin confirmar, para poder llamar a mi familiar.**
  
 **Descripción (justificación INVEST):**
-* **Independiente:** es una monitorización automática que evalúa las tomas mediante una tarea periódica, sin alterar el flujo de alarmas.
-* **Negociable:** fija el aviso a los 15 minutos, pero deja abiertos el texto y la forma del aviso.
-* **Valiosa:** alerta ante posibles olvidos y permite al supervisor llamar al familiar a tiempo.
-* **Estimable:** se conocen sus piezas: tarea periódica y conexión con las notificaciones Push.
-* **Pequeña:** se limita a un único tipo de aviso con una condición temporal.
-* **Testable:** se comprueba con una toma sin confirmar a los 15 minutos y verificando que llega un único aviso.
+* **Independiente:** se ejecuta como una evaluación periódica en el backend sobre las tomas pendientes existentes y dispara la notificación Push mediante el módulo de notificaciones, pudiendo probarse invocando la tarea periódica en tests.
+* **Negociable:** fija el umbral de 15 minutos sin confirmación para avisar al supervisor una única vez por toma, pero deja abierta la frecuencia exacta del cron externo y el texto concreto del aviso.
+* **Valiosa:** ofrece una red de seguridad proactiva que alerta al supervisor ante un posible olvido de medicación para que pueda llamar y recordárselo a tiempo.
+* **Estimable:** sus piezas están definidas: endpoint periódico protegido por token, consulta de tomas pendientes con más de 15 minutos, control de idempotencia para no repetir avisos y envío Push respetando preferencias.
+* **Pequeña:** se limita a evaluar una única condición temporal sobre las tomas pendientes y emitir un aviso único, cabiendo en un sprint.
+* **Testable:** se comprueba creando una toma pendiente con más de 15 minutos de antigüedad, ejecutando el tick periódico dos veces seguidas y verificando que se envía exactamente una notificación Push a los supervisores vinculados.
 
 **Criterios de aceptación:**
-- Paciente con alarma programada cuya hora ha pasado.
-- Cronjob del servidor detecta más de 15 min sin confirmación.
-- Envío automático de alerta Push al supervisor informando del olvido.
+- Cuando un paciente tenga una toma pendiente generada por una alarma cuya hora haya pasado hace 15 minutos o más sin ser confirmada, el sistema debe detectarla en su evaluación periódica.
+- El servidor debe enviar automáticamente una única notificación Push a los supervisores vinculados informando del olvido (control de idempotencia para evitar avisos repetidos).
+- El aviso debe respetar las preferencias de notificación configuradas por cada supervisor (historia 45).
 
-**Tamaño:** MEDIANO (Cronjob y conexión a Push).
+**Tamaño:** MEDIANO (Su dificultad es moderada: requiere implementar el endpoint periódico protegido para cron externo, calcular desfases temporales en UTC, garantizar idempotencia en base de datos para no duplicar avisos y conectar con el envío Push.)
  
-**Prioridad:** MEDIA (Capa de seguridad pasiva útil).
+**Prioridad:** MEDIA (Añade una capa de seguridad preventiva muy útil sobre las tomas, complementando las alertas manuales y de emergencia.)
  
 ---
  
@@ -1112,21 +1117,21 @@ En este apartado de la Wiki se recogen las historias de usuario del proyecto. To
 **[COMPLETADA] 45. Como usuario, quiero elegir qué notificaciones recibo (menos las de SOS), para no sentirme saturado.**
  
 **Descripción (justificación INVEST):**
-* **Independiente:** es un panel de preferencias que filtra el envío sin modificar cómo se generan los avisos.
-* **Negociable:** exige poder elegir, pero deja abiertos el diseño y el tipo de controles.
-* **Valiosa:** evita la saturación del usuario y mantiene siempre activas las alertas críticas.
-* **Estimable:** consiste en unos controles en la interfaz y un filtro en el servidor.
-* **Pequeña:** se reduce a guardar preferencias y consultarlas antes de enviar.
-* **Testable:** se comprueba que las notificaciones desactivadas no se envían y que el SOS no puede apagarse.
+* **Independiente:** introduce un módulo propio de preferencias de notificación por usuario que filtra los envíos opcionales sin modificar la lógica que genera cada evento.
+* **Negociable:** fija la capacidad de activar o desactivar avisos opcionales manteniendo el SOS siempre activo, pero deja abiertos el diseño de los controles y la organización de la pantalla de perfil.
+* **Valiosa:** evita la fatiga por exceso de notificaciones y permite personalizar la experiencia, blindando al mismo tiempo la recepción obligatoria de emergencias SOS.
+* **Estimable:** consiste en guardar las preferencias booleanas por tipo de aviso en base de datos, exponer endpoints de consulta/actualización, renderizar los interruptores en el perfil y consultar la preferencia antes de enviar.
+* **Pequeña:** se reduce a almacenar y comprobar un filtro por tipo de notificación, con una regla fija de protección para el SOS.
+* **Testable:** se comprueba desactivando un tipo de notificación opcional y verificando que deja de enviarse, e intentando desactivar el SOS tanto en la interfaz como vía API para verificar que permanece siempre activo.
 
 **Criterios de aceptación:**
-- Acceso a configuración en perfil para desactivar notificaciones opcionales (se guarda en servidor).
-- Sistema deja de enviar desactivadas.
-- Notificaciones SOS siempre activas sin poder apagarse.
+- El usuario debe poder acceder a una sección de configuración en su perfil para activar o desactivar los tipos de notificaciones opcionales, guardándose los cambios en el servidor.
+- El sistema debe consultar estas preferencias antes de enviar avisos opcionales y omitir el envío si el usuario los ha desactivado.
+- Las notificaciones de emergencia SOS deben permanecer siempre activas e inmutables, sin posibilidad de desactivarse ni desde la interfaz ni mediante peticiones directas a la API.
 
-**Tamaño:** PEQUEÑO (Controles frontend y filtro backend).
+**Tamaño:** PEQUEÑO (Su dificultad es baja: requiere una tabla sencilla de preferencias por usuario y tipo, controles en la interfaz de perfil y una comprobación previa en el servicio de envío de notificaciones.)
  
-**Prioridad:** BAJA (Mejora UX sin afectar función base).
+**Prioridad:** BAJA (Mejora la comodidad y personalización de la experiencia de usuario, sin afectar al funcionamiento esencial de la aplicación.)
  
 ---
  
@@ -1135,21 +1140,21 @@ En este apartado de la Wiki se recogen las historias de usuario del proyecto. To
 **[COMPLETADA] 46. Como paciente, quiero pulsar «Estoy bien» una vez al día, para que mi familiar sepa que todo va bien sin tener que llamarme.**
  
 **Descripción (justificación INVEST):**
-* **Independiente:** el check-in diario es una función propia con su modelo de datos, que no depende de otras funcionalidades.
-* **Negociable:** fija el gesto diario de confirmar que se está bien, pero deja abiertos el diseño del botón y de la vista del supervisor.
-* **Valiosa:** aporta tranquilidad al supervisor y un registro de actividad, y es proactiva porque no exige que el paciente pulse el SOS.
-* **Estimable:** sus tres partes (interfaz del paciente, modelo de base de datos y vista del supervisor) son conocidas.
-* **Pequeña:** se limita a un botón, un registro diario y su visualización.
-* **Testable:** se comprueba que el evento se registra, que aparece en el historial de 14 días y que el supervisor lo ve sin recargar.
+* **Independiente:** constituye un flujo completo y autónomo de confirmación diaria de bienestar con su propio modelo de datos, blueprint de API y vistas en paciente y supervisor, sin depender de alarmas ni SOS.
+* **Negociable:** fija el gesto diario único («Estoy bien») y su consulta de los últimos 14 días por parte del supervisor, dejando abierta la inclusión opcional del estado de ánimo y el diseño del botón e historial.
+* **Valiosa:** aporta tranquilidad cotidiana al supervisor de forma no intrusiva y permite al paciente comunicar su estado con un solo toque, sin esperar a que ocurra una emergencia.
+* **Estimable:** el equipo conoce sus tres componentes: interfaz del paciente (con idempotencia diaria y estado de ánimo opcional), modelo de base de datos con restricción única por día y vista actualizada para el supervisor.
+* **Pequeña:** se limita a un registro diario por paciente, su botón de confirmación y la consulta de 14 días en el panel del supervisor, cabiendo en un sprint.
+* **Testable:** se comprueba pulsando «Estoy bien» (y verificando que una segunda pulsación el mismo día no duplica el registro), comprobando su aparición en el historial de 14 días y verificando la actualización en el panel del supervisor sin recargar.
 
 **Criterios de aceptación:**
-- Paciente accede al panel y pulsa botón «Estoy bien».
-- Evento registrado en historial visual (14 días).
-- Estado actualizado instantáneamente para supervisor sin recargar página.
+- El paciente debe disponer en su panel de un botón claro de «Estoy bien» para confirmar su estado una vez al día (pudiendo indicar opcionalmente su estado de ánimo), siendo la operación idempotente si se pulsa más de una vez en el mismo día.
+- El check-in diario debe quedar registrado en base de datos por fecha (zona Europe/Madrid) y mostrarse en el historial visual de los últimos 14 días.
+- El supervisor vinculado debe ver el estado actualizado del check-in del día de su familiar en su panel de forma automática sin necesidad de recargar la página.
 
-**Tamaño:** MEDIANO (Interfaz paciente, modelo BBDD y visor supervisor).
+**Tamaño:** MEDIANO (Su dificultad es moderada, ya que abarca la interfaz interactiva del paciente, un blueprint y modelo de base de datos con restricción de unicidad diaria por usuario y la actualización en el panel del supervisor.)
  
-**Prioridad:** ALTA (Funcionalidad proactiva que previene emergencias silenciosas).
+**Prioridad:** ALTA (Es una funcionalidad preventiva proactiva que ofrece tranquilidad diaria y ayuda a detectar posibles incidencias silenciosas.)
  
 ---
  
@@ -1158,19 +1163,18 @@ En este apartado de la Wiki se recogen las historias de usuario del proyecto. To
 **[COMPLETADA] 47. Como supervisor, quiero que me avisen si mi familiar no hace su check-in antes de su hora límite, para comprobar que está bien.**
  
 **Descripción (justificación INVEST):**
-* **Independiente:** es la monitorización automática del check-in, que se desarrolla sobre la tarea periódica y las notificaciones Push sin cambiar la historia 46.
-* **Negociable:** fija el aviso al superar la hora límite, pero deja abiertos el texto y el momento exacto de la comprobación.
-* **Valiosa:** detecta lo que el SOS no puede (una caída, un desmayo o no poder pulsar) avisando si hay silencio.
-* **Estimable:** consiste en una evaluación periódica y un disparo de notificación Push.
-* **Pequeña:** se limita a una comprobación diaria por paciente y a un único aviso.
-* **Testable:** se comprueba con una hora límite superada sin registro «Estoy bien» y verificando que llega el aviso.
+* **Independiente:** implementa la supervisión automática del vencimiento de la hora límite mediante la evaluación periódica del servidor y el envío Push, pudiendo probarse invocando la función de comprobación sin modificar el flujo manual del check-in.
+* **Negociable:** fija el envío de un aviso cuando se supera la hora límite sin check-in registrado, pero deja abiertos el rango horario configurable, el texto del aviso y la frecuencia exacta del cron.
+* **Valiosa:** cubre el escenario crítico en que el paciente no puede pulsar el botón SOS (por caída, desmayo o indisposición), alertando al supervisor por ausencia de señal diaria.
+* **Estimable:** el trabajo está delimitado en consultar la configuración horaria de cada paciente activo, comprobar si falta el check-in de hoy tras superar su hora límite, garantizar un único aviso diario y disparar el Push.
+* **Pequeña:** se acota a una evaluación diaria por paciente y al disparo de un único aviso idempotente, por lo que cabe en un sprint.
+* **Testable:** se comprueba configurando una hora límite ya superada sin registro «Estoy bien» en el día actual, ejecutando el tick periódico dos veces y verificando que se envía una sola notificación Push al supervisor vinculado.
 
 **Criterios de aceptación:**
-- Paciente tiene hora límite diaria para Check-in.
-- Cronjob detecta hora superada sin registro «Estoy bien».
-- Envío automático de alerta Push al supervisor.
+- El paciente debe poder tener configurada una hora límite diaria para realizar su check-in (con un valor por defecto si no la ha modificado).
+- La tarea periódica del servidor (cron) debe detectar cuando se ha superado la hora límite del día actual (hora de Madrid) sin que exista un registro «Estoy bien» del paciente.
+- El sistema debe enviar automáticamente una única notificación Push por día a los supervisores vinculados informando de que el check-in no se ha realizado, respetando sus preferencias.
 
-**Tamaño:** MEDIANO (Evaluación cronjob y disparo Push).
+**Tamaño:** MEDIANO (Su dificultad es moderada: requiere cruzar la configuración horaria de cada paciente con la hora oficial de Madrid en el tick del cron, controlar la idempotencia diaria por paciente y disparar el aviso Push.)
  
-**Prioridad:** ALTA (Cierra ciclo del Check-in dando valor preventivo automático).
- 
+**Prioridad:** ALTA (Cierra el ciclo preventivo del check-in diario aportando una detección automática ante situaciones en las que el paciente no puede pedir ayuda.)
