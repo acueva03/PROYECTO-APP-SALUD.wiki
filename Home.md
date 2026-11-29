@@ -11,9 +11,9 @@ Bienvenidos a la Wiki de nuestro proyecto. Aquí encontrarás la documentación 
 | | Sección | Qué encontrarás |
 |---|---|---|
 | 📝 | [Historias de Usuario](Historias-de-Usuario) | Product Backlog con descripción (INVEST), criterios de aceptación, tamaño y prioridad |
-| ✅ | [Definición de Terminado](Definicion-de-Terminado) | Criterios comunes que debe cumplir cualquier elemento para considerarse terminado |
+| ✅ | [Definición de Terminado](Definición-de-Terminado) | Criterios comunes que debe cumplir cualquier elemento para considerarse terminado |
 | ⚠️ | [Fase 1: Análisis y Valoración de Riesgos](Análisis-y-Valoración-de-Riesgos) | Identificación y clasificación de los riesgos del proyecto (matriz SQAS-SEI) |
-| 🛡️ | [Fase 2: Plan RSGR](Plan-RSGR-(Plan-de-Reducción,-Supervisión-y-Gestión-del-Riesgo)) | Plan de Reducción, Supervisión y Gestión de los riesgos más graves |
+| 🛡️ | [Fase 2: Plan RSGR](Plan-RSGR-\(Plan-de-Reducción,-Supervisión-y-Gestión-del-Riesgo\)) | Plan de Reducción, Supervisión y Gestión de los riesgos más graves |
 | 🧪 | [Pruebas Automáticas](Pruebas-Automáticas) | Pruebas unitarias y de integración del proyecto |
 
 ---

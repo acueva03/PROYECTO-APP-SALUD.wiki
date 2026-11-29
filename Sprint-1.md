@@ -25,13 +25,13 @@ Además, se preparó el servidor para historias de sprints posteriores: la API d
 
 **Mejora de proceso incluida (Retrospectiva del Sprint 0):** todos avanzan en todas las partes y el resto revisa los cambios.
 
-**Definición de "Terminado":** versión 1 de la [Definición de Terminado](Definicion-de-Terminado).
+**Definición de "Terminado":** versión 1 de la [Definición de Terminado](Definición-de-Terminado).
 
 ## 2. Trabajo realizado y logros del Sprint
 
 ### A. Sistema de alertas SOS (Bloque A)
 
-Se han completado las cuatro historias de usuario del bloque:
+Se han completado las cinco historias de usuario del bloque incluidas en este sprint:
 
 - **Botón SOS del paciente.** Se ha creado la pantalla del paciente (`paciente.html` y `paciente.css`) con un botón SOS grande, de alto contraste y accesible: etiqueta ARIA, indicador de foco para navegación por teclado y diseño adaptado a móviles. Al pulsarlo, `conexion.js` envía la señal al servidor mediante `POST /api/sos`.
 - **Confirmación de envío.** El paciente recibe un mensaje de confirmación cuando el aviso se ha enviado correctamente y otro de error si falla la conexión.
@@ -91,7 +91,9 @@ En general, hemos visto un gran cambio en la organización que ha sido muy posit
 
 **Historias terminadas:** 1, 2, 3, 4, 5, 15 y 24.
 
-**No terminadas, vuelven al Product Backlog:** 16 (interfaz de alarmas, solo se hizo el servidor), 11 (vinculación desde la app, solo se hizo la API) y 17 (inicio de sesión, que sustituye a los usuarios fijados en el código).
+**No terminadas (preparadas parcialmente en servidor, vuelven al Product Backlog):** 16 (interfaz de alarmas, solo se preparó la API del servidor) y 11 (vinculación desde la app, solo se preparó la API).
+
+**Nueva necesidad detectada en la Review (incorporada al Product Backlog):** 17 (inicio de sesión, para sustituir a los usuarios fijados en el código; no formaba parte del Sprint Planning inicial).
 
 **Product Backlog revisado:** el Product Owner prioriza estas historias para el Sprint Planning del Sprint 2.
 

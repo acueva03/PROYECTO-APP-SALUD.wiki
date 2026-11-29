@@ -6,7 +6,7 @@
 * [Actualización por sprints de la definición de "Terminado"](Definición-de-Terminado)
 ### Gestión de Riesgos
 * [Fase 1: Análisis y Valoración](Análisis-y-Valoración-de-Riesgos)
-* [Fase 2: Plan RSGR Oficial](Plan-RSGR-(Plan-de-Reducción,-Supervisión-y-Gestión-del-Riesgo))
+* [Fase 2: Plan RSGR Oficial](Plan-RSGR-\(Plan-de-Reducción,-Supervisión-y-Gestión-del-Riesgo\))
 ### Pruebas
 * [Pruebas Automáticas](Pruebas-Automáticas)
 ### Documentación de los Sprints

@@ -28,6 +28,48 @@ En este apartado de la Wiki se recogen las historias de usuario del proyecto. To
  
 ---
  
+## Definición del MVP y dependencias entre historias
+
+### Alcance del Producto Mínimo Viable (MVP)
+El MVP de **SaludOS** garantiza el flujo completo de seguridad y medicación básica:
+1. **Acceso y vínculo seguro:** registro/inicio de sesión por rol y vinculación autorizada paciente–supervisor (HU 13, 16, 20, 22).
+2. **Emergencias (SOS):** botón SOS accesible con confirmación de estado real y alternativa directa al 112, panel del supervisor y atención de alertas sin duplicados (HU 1, 2, 3, 4, 24).
+3. **Medicación básica:** creación/activación de alarmas, disparo a su hora y confirmación de tomas (HU 6, 7, 8, 14, 21, 26, 27).
+
+### Dependencias inherentes entre historias
+
+| Historia(s) | Depende de | Motivo funcional |
+|---|---|---|
+| HU 2, 3, 4, 24, 39 | HU 1 | El panel, la confirmación, el control de duplicados y el push requieren la emisión del SOS. |
+| HU 4, 15, 17, 18, 30, 42, 44, 47 | HU 13, 16 | El supervisor solo accede a datos, alertas o avisos tras existir un vínculo autorizado. |
+| HU 14, 29, 30, 32, 44 | HU 6, 21 | Las tomas y su seguimiento dependen de tener alarmas programadas que se disparen. |
+| HU 38, 39 | HU 36, 37 | Las alarmas nativas y las notificaciones push requieren servidor en la nube y app instalable. |
+| HU 47 | HU 46 | El aviso por ausencia de check-in depende de la funcionalidad de check-in diario. |
+
+### Equivalencia de IDs entre Sprints 1–3 y este listado
+Tras la renumeración de historias realizada al consolidar el Product Backlog, los IDs históricos de `Sprint-1.md`, `Sprint-2.md` y `Sprint-3.md` equivalen a los siguientes IDs actuales:
+
+| ID en Sprint 1–3 | Historia | ID actual en este documento |
+|---|---|---|
+| 9 (Sprint 2) | Registro de peso con gráfica | **HU 11** |
+| 10 (Sprint 2) / 28 (Sprint 3) | Alarmas repetitivas | **HU 12** |
+| 11 (Sprints 1–3) | Vinculación supervisor–dependiente | **HU 13** |
+| 12 (Sprint 2) | Confirmar toma de medicación | **HU 14** |
+| 13 (Sprint 3) | Historial y gráfica de adherencia (14 días) | **HU 15** |
+| 14 (Sprint 2) | Pantalla de inicio clara / reloj | **HU 19** |
+| 15 (Sprint 1) | Registro de perfil | **HU 20** |
+| 16 (Sprints 1–2) | Crear alarma sencilla | **HU 21** |
+| 17 (Sprints 1–2) | Inicio de sesión seguro | **HU 22** |
+| 18 (Sprint 2) | Copias de seguridad | **HU 9** |
+| 19 (Sprint 3) | Aviso de reloj desajustado | **HU 10** |
+| 20 (Sprint 3) | Código seguro o QR de un solo uso | **HU 16** |
+| 21 (Sprint 3) | Supervisor en modo lectura | **HU 17** |
+| 22 (Sprint 3) | Varios dependientes por pestañas | **HU 18** |
+| 34 (Sprint 2) | Notificaciones con pantalla bloqueada | **HU 38** |
+| 35 (Sprint 2) | Registro diario de sueño y ánimo | **HU 34** |
+
+---
+ 
 ## Índice de historias
  
 | ID | Historia | Estado | Tamaño | Prioridad |
@@ -143,7 +185,8 @@ En este apartado de la Wiki se recogen las historias de usuario del proyecto. To
 * **Testable:** se valida directamente forzando respuestas de éxito, errores del servidor, cortes de red o latencias superiores a 5 segundos.
 
 **Criterios de aceptación:**
-* Si la alerta se ha enviado correctamente, la aplicación muestra el mensaje «Aviso enviado. Tu supervisor ha sido notificado.»
+* Se distinguen tres estados del aviso: **registrado en servidor**, **notificación entregada** (al menos un dispositivo/canal ha recibido el aviso) y **atendido** (el supervisor marca la alerta).
+* Si la alerta queda registrada en servidor y existe entrega confirmada, la aplicación muestra la confirmación correspondiente al paciente; si queda registrada sin confirmación de entrega (por ejemplo, sin dispositivos activos), informa con honestidad del estado pendiente de entrega y mantiene visible el botón «Llamar al 112».
 * Si el envío falla (sin conexión, sesión caducada o error del servidor) o tarda más de 5 segundos, la aplicación muestra un mensaje de error y el botón «Llamar al 112». Los 5 segundos se cuentan desde que se envía la alerta (si hay cuenta atrás de cancelación, desde que termina; ver historia 33).
 
 **Tamaño:** PEQUEÑO (Su dificultad es baja, ya que se limita a evaluar el resultado y el tiempo de respuesta de la petición al servidor para mostrar el aviso de confirmación o la alternativa de llamada al 112 en la interfaz.)
@@ -179,7 +222,7 @@ En este apartado de la Wiki se recogen las historias de usuario del proyecto. To
  
 ### Historia 5. Persistencia de la información
  
-**[COMPLETADA] 5. Como usuario, quiero que la aplicación guarde toda mi información y configuración para no perder mis datos si el programa se reinicia.**
+**[COMPLETADA] 5. Como usuario dependiente o supervisor, quiero que la aplicación guarde toda mi información y configuración para no perder mis datos si el programa se reinicia.**
  
 **Descripción (justificación INVEST):**
 * **Independiente:** aborda la capa de almacenamiento persistente de usuarios, alarmas y preferencias de forma desacoplada de la interfaz gráfica, pudiendo verificarse mediante pruebas de base de datos y API.
@@ -316,7 +359,7 @@ En este apartado de la Wiki se recogen las historias de usuario del proyecto. To
  
 ### Historia 11. Registro de peso y estadísticas
  
-**[COMPLETADA] 11. Como usuario, quiero registrar mi peso para generar estadísticas básicas sobre mi evolución.**
+**[COMPLETADA] 11. Como usuario dependiente, quiero registrar mi peso para generar estadísticas básicas sobre mi evolución.**
  
 **Descripción (justificación INVEST):**
 * **Independiente:** se centra en una única métrica de salud (peso) con su propio flujo de guardado y consulta, sin depender de otras métricas ni funcionalidades.
@@ -414,15 +457,16 @@ En este apartado de la Wiki se recogen las historias de usuario del proyecto. To
 **Descripción (justificación INVEST):**
 * **Independiente:** es una pantalla de análisis y consulta del supervisor que lee registros de tomas existentes o de prueba, sin alterar el flujo de confirmación del paciente.
 * **Negociable:** exige mostrar el historial detallado y una gráfica de adherencia de los últimos 14 días, pero deja abiertos el tipo de gráfico, la librería visual y el formato exacto de la tabla.
-* **Valiosa:** ofrece al supervisor una visión clara y rápida del cumplimiento del tratamiento de su familiar para detectar patrones de olvido.
+* **Valiosa:** ofrece al supervisor una visión clara y rápida del cumplimiento del tratamiento de su familiar para detectar patrones de tomas sin confirmar.
 * **Estimable:** el equipo conoce las tareas implicadas: consulta filtrada a 14 días, cálculo de porcentajes diarios de adherencia, control de acceso por vínculo y renderizado gráfico.
-* **Pequeña:** aunque es de tamaño grande, acotar la ventana temporal a 14 días y centrarse en una única vista de solo lectura permite completarla en un sprint.
-* **Testable:** se comprueba verificando que cada registro muestra fecha, hora y estado, que el porcentaje diario coincide con las tomas confirmadas sobre el total y que solo se ven datos de 14 días.
+* **Pequeña:** se acota a una ventana de 14 días y a una vista de solo lectura (divisible en listado histórico y gráfica evolutiva si se amplía).
+* **Testable:** se comprueba verificando que cada registro muestra fecha, hora y estado, que el porcentaje diario coincide con la fórmula definida y que solo se ven datos de 14 días.
 
 **Criterios de aceptación:**
 * El usuario supervisor debe poder consultar el historial de medicación del familiar dependiente que tenga vinculado a su cuenta.
 * El sistema debe mostrar los registros correspondientes a los últimos 14 días.
 * Cada registro debe indicar la fecha, la hora y el estado de la toma (confirmada o sin confirmar).
+* La adherencia diaria se calcula con la fórmula: $\text{Adherencia (\%)} = \frac{\text{Tomas confirmadas en el día}}{\text{Total de tomas programadas ya disparadas ese día}} \times 100$ (excluyendo tomas futuras aún no sonadas; si el denominador es 0, no se penaliza el día).
 * La aplicación debe mostrar una gráfica que represente la evolución diaria de la adherencia a la medicación.
 
 **Tamaño:** GRANDE (Su dificultad es alta porque exige agregar y cruzar registros históricos de los últimos 14 días en el backend, calcular porcentajes diarios consistentes y representarlos en una gráfica interactiva protegida por control de vínculos.)
@@ -456,7 +500,7 @@ En este apartado de la Wiki se recogen las historias de usuario del proyecto. To
  
 ### Historia 17. Supervisor en modo lectura
  
-**[COMPLETADA] 17. Como usuario, quiero que mi supervisor solo pueda consultar mis gráficas y datos de salud en modo lectura, sin capacidad para modificarlos, para evitar que mi historial se altere por accidente.**
+**[COMPLETADA] 17. Como usuario dependiente, quiero que mi supervisor solo pueda consultar mis gráficas y datos de salud en modo lectura, sin capacidad para modificarlos, para evitar que mi historial se altere por accidente.**
  
 **Descripción (justificación INVEST):**
 * **Independiente:** define una política de autorización y una vista de solo consulta que pueden implementarse y probarse de forma autónoma mediante peticiones autenticadas con rol supervisor.
@@ -528,7 +572,7 @@ En este apartado de la Wiki se recogen las historias de usuario del proyecto. To
  
 ### Historia 20. Registro de perfil
  
-**[COMPLETADA] 20. Como usuario, quiero registrar mi perfil con datos básicos (nombre, edad, peso y tipo de cuenta) para disponer de un registro propio en el sistema.**
+**[COMPLETADA] 20. Como usuario dependiente o supervisor, quiero registrar mi perfil con datos básicos (nombre, edad, peso y tipo de cuenta) para disponer de un registro propio en el sistema.**
  
 **Descripción (justificación INVEST):**
 * **Independiente:** gestiona el alta inicial y edición básica del perfil del usuario como un flujo propio de formulario y persistencia, sin depender de otras pantallas de la app.
@@ -609,10 +653,10 @@ En este apartado de la Wiki se recogen las historias de usuario del proyecto. To
 * **Testable:** se verifica midiendo el contraste conforme a WCAG 2.2 AA, comprobando el tamaño mínimo de los botones (44x44 px), probando la persistencia tras recargar y verificando la lectura en voz alta al saltar una alarma.
 
 **Criterios de aceptación:**
-* Panel desplegable de «Ajustes de letra, contraste y voz» (letra normal, grande 125%, muy grande 150%, alto contraste, lectura de voz, desactivar animaciones).
-* Preferencias guardadas persistentemente en almacenamiento local del dispositivo.
-* Síntesis de voz para leer avisos en alto atenuando el sonido de la alarma.
-* Contraste de color satisface WCAG 2.2 AA. Botones de acción mínimos de 44x44px.
+* Panel desplegable de «Ajustes de letra, contraste y voz» con opciones de tamaño de texto (normal, grande 125 %, muy grande 150 %), alto contraste, lectura en voz alta y reducción de animaciones.
+* Las preferencias se conservan entre sesiones del usuario sin requerir reconfiguración en cada acceso.
+* La lectura en voz alta del aviso atenúa el sonido de la alarma para garantizar que el mensaje se entienda.
+* El contraste de color cumple WCAG 2.2 AA y los botones de acción tienen un tamaño táctil mínimo de 44×44 px.
 
 **Tamaño:** GRANDE (Su dificultad es alta porque exige diseñar estilos globales conformes a WCAG 2.2 AA, integrar síntesis de voz coordinada con el audio de alarma, añadir atributos ARIA, persistir preferencias y auditar toda la interfaz.)
  
@@ -635,8 +679,8 @@ En este apartado de la Wiki se recogen las historias de usuario del proyecto. To
 * **Testable:** se comprueba enviando múltiples pulsaciones SOS consecutivas antes de atender la primera y verificando que en base de datos y en el panel solo existe una alerta activa, recibiendo el paciente confirmación.
 
 **Criterios de aceptación:**
-* Mientras una alerta SOS siga sin atender para un paciente, las pulsaciones adicionales del botón SOS no deben generar nuevos registros de alerta.
-* El paciente debe recibir igualmente confirmación visual de que su aviso sigue activo y ha sido enviado.
+* Mientras una alerta SOS siga sin atender para un paciente, las pulsaciones adicionales del botón SOS no deben generar nuevos registros de alerta (el estado se mantiene **registrado en servidor** / pendiente de atención).
+* El paciente debe recibir igualmente confirmación honesta del estado del aviso (registrado / entrega confirmada o pendiente de entrega, sin duplicar alertas) y mantener acceso al botón «Llamar al 112» si no hay confirmación de entrega o escalado.
 * Una vez atendida la alerta activa, una nueva pulsación del botón SOS sí debe poder generar una nueva alerta.
 
 **Tamaño:** PEQUEÑO (Su dificultad es baja, ya que consiste únicamente en comprobar en el backend si existe una alerta activa sin atender para ese paciente antes de crear un nuevo registro.)
@@ -706,7 +750,7 @@ En este apartado de la Wiki se recogen las historias de usuario del proyecto. To
 * El sistema debe rechazar fechas inexistentes en el calendario o anteriores al día permitido (se admite el día anterior por margen de zona horaria).
 * El sistema debe rechazar alarmas sin descripción o compuestas únicamente por espacios en blanco, sin guardar el registro en la base de datos.
 
-**Tamaño:** PEQUEÑO (Su dificultad es baja, pues se limita a implementar funciones puras de validación de fecha, hora y texto en el backend y mostrar los errores devueltos en el formulario.)
+**Tamaño:** PEQUEÑO (Su dificultad es baja, pues se limita a validar los datos de fecha, hora y texto en el formulario y el servidor, mostrando errores claros al usuario.)
  
 **Prioridad:** MEDIA (Previene errores humanos al configurar recordatorios y mejora la fiabilidad de los datos introducidos, sin bloquear el flujo principal cuando los datos son válidos.)
  
@@ -742,7 +786,7 @@ En este apartado de la Wiki se recogen las historias de usuario del proyecto. To
 **Descripción (justificación INVEST):**
 * **Independiente:** es una consulta filtrada temporalmente sobre las tomas pendientes del paciente que se muestra al abrir su pantalla principal, sin depender de otras vistas.
 * **Negociable:** exige mostrar las tomas sin confirmar dentro de la ventana de 6 horas y permitir confirmarlas desde ahí, pero deja abierta la presentación visual del bloque.
-* **Valiosa:** resuelve el escenario habitual en que el paciente no tenía el móvil delante al sonar la alarma, dándole la oportunidad de recuperar y registrar la toma olvidada.
+* **Valiosa:** resuelve el escenario habitual en que el paciente no tenía el móvil delante al sonar la alarma, dándole la oportunidad de consultar y confirmar una toma pendiente reciente (sin inducir a confusión).
 * **Estimable:** el trabajo se resume en una consulta SQL/ORM filtrada por ventana de 6 horas y estado pendiente, más la lista interactiva en la interfaz del paciente.
 * **Pequeña:** el filtro temporal de 6 horas acota perfectamente el alcance a un único endpoint de consulta y su bloque visual.
 * **Testable:** se comprueba creando tomas sin confirmar dentro y fuera de la ventana de 6 horas, así como tomas ya confirmadas, verificando que solo aparecen las pendientes recientes.
@@ -760,12 +804,12 @@ En este apartado de la Wiki se recogen las historias de usuario del proyecto. To
  
 ### Historia 30. Supervisor: tomas sin confirmar de 24 horas
  
-**[COMPLETADA] 30. Como usuario supervisor, quiero ver los recordatorios de medicación que mi familiar ha dejado sin confirmar en las últimas 24 horas, para poder llamarle si se le ha olvidado una toma.**
+**[COMPLETADA] 30. Como usuario supervisor, quiero ver los recordatorios de medicación que mi familiar ha dejado sin confirmar en las últimas 24 horas, para poder llamarle y comprobar si ha realizado la toma.**
  
 **Descripción (justificación INVEST):**
 * **Independiente:** es una consulta de solo lectura sobre los registros de toma de los dependientes vinculados al supervisor, separada de la lógica de alertas SOS y modificable sin afectar al paciente.
 * **Negociable:** fija la ventana de 24 horas para detectar tomas sin confirmar de familiares vinculados, pero deja abierto el diseño del listado dentro del panel del supervisor.
-* **Valiosa:** amplía la capacidad preventiva del supervisor para detectar olvidos prolongados de medicación y contactar con su familiar a tiempo.
+* **Valiosa:** amplía la capacidad preventiva del supervisor para detectar tomas sin confirmar prolongadas y contactar con su familiar a tiempo.
 * **Estimable:** consiste en una consulta filtrada por vínculo y ventana temporal de 24 horas en el backend y su representación en el panel del supervisor.
 * **Pequeña:** se limita a recuperar y mostrar los registros pendientes de las últimas 24 horas, cabiendo holgadamente en un sprint.
 * **Testable:** se verifica con tomas pendientes de menos de 24 horas, de más de 24 horas y tomas confirmadas, además de comprobar que no se muestran datos de pacientes no vinculados.
@@ -777,7 +821,7 @@ En este apartado de la Wiki se recogen las historias de usuario del proyecto. To
 
 **Tamaño:** PEQUEÑO (Su dificultad es baja, ya que consiste en una consulta filtrada por vínculo y ventana de 24 horas en el servidor junto con su listado en el panel del supervisor.)
  
-**Prioridad:** ALTA (Permite al supervisor reaccionar a tiempo ante olvidos de medicación antes de que afecten al tratamiento del familiar.)
+**Prioridad:** ALTA (Permite al supervisor reaccionar a tiempo ante tomas sin confirmar antes de que afecten al tratamiento del familiar.)
  
 ---
  
@@ -864,7 +908,7 @@ En este apartado de la Wiki se recogen las historias de usuario del proyecto. To
 * **Negociable:** fija los datos diarios a registrar (horas de sueño y ánimo), la ventana de 14 días en gráfica y el recordatorio diario, pero deja abiertos el diseño del formulario, las escalas visuales y el formato de la gráfica.
 * **Valiosa:** amplía el seguimiento integral del bienestar del paciente permitiendo detectar cambios de descanso o ánimo relevantes tanto para él como para su supervisor.
 * **Estimable:** se conocen todas las piezas implicadas: validación de rangos y edición en el mismo día, almacenamiento diario en base de datos, gráfica de 14 días, vista de solo lectura para el supervisor y recordatorio diario configurable.
-* **Pequeña:** se acota a dos métricas diarias concretas y una visualización de 14 días, resultando asumible en un sprint.
+* **Pequeña:** se acota a dos métricas diarias concretas y una visualización de 14 días (divisible en dos entregas: registro + gráfica, y recordatorio diario si se requiere).
 * **Testable:** se comprueba validando los rangos permitidos (0–24 h de sueño y ánimo 1–5), la actualización en el mismo día, la gráfica de 14 días y el acceso de solo lectura del supervisor.
 
 **Criterios de aceptación:**
@@ -919,7 +963,7 @@ En este apartado de la Wiki se recogen las historias de usuario del proyecto. To
 - El servicio está accesible sin encendido manual, se recupera tras reinicio del servidor y la comunicación viaja cifrada (HTTPS).
 - Al crear, editar o eliminar una alarma o dato, el cambio se procesa y persiste en el servidor central.
 
-**Tamaño:** GRANDE (Su dificultad es alta porque implica configurar base de datos en producción, asegurar migraciones de esquema sin pérdida de datos, desplegar el servidor con WSGI y garantizar tráfico cifrado HTTPS y disponibilidad continua.)
+**Tamaño:** GRANDE (Su dificultad es alta porque implica migrar el almacenamiento a producción, asegurar cambios de esquema sin pérdida de datos, desplegar el servicio web y garantizar tráfico cifrado HTTPS y disponibilidad continua.)
  
 **Prioridad:** MUY ALTA (Es la base estructural imprescindible para que la aplicación sea utilizable en movilidad real y soporte notificaciones y acceso multiusuario.)
  
@@ -933,18 +977,18 @@ En este apartado de la Wiki se recogen las historias de usuario del proyecto. To
 * **Independiente:** empaqueta la aplicación web existente como aplicación instalable (PWA y contenedor móvil) sin reescribir la lógica de negocio del backend ni de las pantallas.
 * **Negociable:** exige poder instalarla en el móvil y abrirla a pantalla completa con icono propio y manejo offline seguro, dejando abiertas las tecnologías concretas de empaquetado (PWA, Capacitor o ambas).
 * **Valiosa:** mejora de forma decisiva la accesibilidad cotidiana en el móvil, evita que el paciente dependa del navegador y sienta la base para integraciones nativas.
-* **Estimable:** el equipo conoce las piezas implicadas: manifiesto web, Service Worker con política de caché segura para salud, página `/offline` con acceso al 112, adaptación móvil y proyecto Capacitor Android.
-* **Pequeña:** aunque es de tamaño grande por abarcar PWA y empaquetado Android, se limita a adaptar y empaquetar la aplicación existente, cabiendo en un sprint.
-* **Testable:** se comprueba instalando la app en un dispositivo móvil, abriéndola en modo independiente, verificando la sesión persistente, probando la pantalla sin conexión y comprobando que `/api/*` no se cachea.
+* **Estimable:** el equipo conoce las piezas implicadas: manifiesto instalable, política de caché segura para salud, página sin conexión con acceso al 112, adaptación móvil y empaquetado para Android.
+* **Pequeña:** se limita a adaptar y empaquetar la aplicación existente como app instalable (divisible en variante instalable web y paquete nativo), cabiendo en un sprint.
+* **Testable:** se comprueba instalando la app en un dispositivo móvil, abriéndola en modo independiente, verificando la sesión persistente, probando la pantalla sin conexión y comprobando que los datos médicos no se sirven desde caché obsoleta.
 
 **Criterios de aceptación:**
-- La aplicación se puede instalar en móviles mediante APK o guardando la PWA instalable y se abre desde un icono propio.
-- El icono abre la aplicación a pantalla completa en modo independiente (*standalone*), manteniendo sesión iniciada (cookies persistentes de 30 días).
-- Se conservan funciones (SOS, alarmas, panel) y accesibilidad de historia 23, adaptado a interfaz móvil.
-- Si falla la conexión a internet al navegar, el Service Worker sirve la pantalla de contingencia `/offline` con botón de reintento y acceso telefónico directo al 112.
-- Las llamadas a `/api/*` (datos de salud, SOS) se excluyen de la caché para garantizar información médica en vivo.
+- La aplicación se puede instalar en móviles y abrirse desde un icono propio en la pantalla de inicio.
+- El icono abre la aplicación a pantalla completa en modo independiente (*standalone*), manteniendo la sesión iniciada entre accesos.
+- Se conservan las funciones principales (SOS, alarmas, panel) y la accesibilidad de la historia 23, adaptadas a interfaz móvil.
+- Si falla la conexión a internet al navegar, se muestra una pantalla de contingencia sin conexión con botón de reintento y acceso telefónico directo al 112.
+- Los datos de salud y emergencias (SOS) nunca se sirven desde caché obsoleta para garantizar información médica en vivo.
 
-**Tamaño:** GRANDE (Su dificultad es alta porque requiere adaptar la interfaz a móvil, implementar Service Worker con reglas estrictas de no-caché para APIs médicas, crear la vista offline y configurar la compilación nativa con Capacitor.)
+**Tamaño:** GRANDE (Su dificultad es alta porque requiere adaptar la interfaz a móvil, definir reglas estrictas de no-caché para datos médicos, crear la vista sin conexión y preparar el empaquetado instalable.)
  
 **Prioridad:** MUY ALTA (Ofrece una experiencia móvil accesible e inmediata y habilita el soporte posterior para notificaciones y capacidades nativas.)
  
@@ -981,16 +1025,16 @@ En este apartado de la Wiki se recogen las historias de usuario del proyecto. To
 * **Independiente:** implementa el servicio de mensajería Push y el registro de tokens de dispositivo como un módulo desacoplado que se invoca al emitir una alerta SOS, pudiendo probarse con envíos simulados o credenciales de prueba.
 * **Negociable:** fija el envío inmediato en segundo plano únicamente a supervisores vinculados y respetando la privacidad en pantalla bloqueada, dejando abierta la estructura interna del payload y la plataforma de envío.
 * **Valiosa:** garantiza que el supervisor reciba el aviso de emergencia aunque no tenga el panel abierto ni el móvil desbloqueado, reduciendo drásticamente el tiempo de reacción.
-* **Estimable:** el equipo conoce todas las piezas implicadas: registro y limpieza de tokens por dispositivo, integración con Firebase Cloud Messaging (FCM), envío asíncrono desde el backend y apertura directa del panel.
+* **Estimable:** el equipo conoce todas las piezas implicadas: registro y limpieza de tokens por dispositivo, integración con un servicio de mensajería push, envío asíncrono desde el backend y apertura directa del panel.
 * **Pequeña:** aunque es de tamaño grande por integrar infraestructura externa de mensajería móvil, se acota al envío Push de alertas SOS y la gestión de tokens, cabiendo en un sprint.
 * **Testable:** se comprueba midiendo que la notificación llega en menos de 10 segundos a un dispositivo vinculado con la app cerrada, una sola vez por alerta y sin mostrar datos clínicos sensibles en bloqueo.
 
 **Criterios de aceptación:**
-- Cuando el paciente pulsa SOS, el servidor reenvía la alerta vía Firebase y el móvil del supervisor recibe la notificación Push en menos de 10 segundos, con app cerrada o bloqueada.
-- Notificación con sonido de prioridad alta que abre el panel al tocarla, mostrando solo el nombre (por privacidad en bloqueo).
-- Solo recibe notificación el supervisor vinculado (y solo 1 vez por alerta, historia 24).
+- Se distinguen los estados **registrado en servidor**, **notificación entregada** y **atendido**; cuando el paciente pulsa SOS, el servidor envía el aviso push y el móvil del supervisor vinculado recibe la notificación en menos de 10 segundos, con la app cerrada o bloqueada.
+- Notificación con sonido de prioridad alta que abre el panel al tocarla, mostrando solo el nombre del paciente (por privacidad en pantalla bloqueada).
+- Solo recibe notificación el supervisor vinculado (y solo 1 vez por alerta, historia 24); si no hay dispositivos válidos o falla la entrega, el estado no se da por entregado y se mantiene visible el recurso de llamada al 112.
 
-**Tamaño:** GRANDE (Su dificultad es alta porque involucra configurar Firebase Cloud Messaging, gestionar el ciclo de vida y reasignación de tokens de dispositivo en base de datos, envío asíncrono tolerante a fallos y canales de prioridad alta en móvil.)
+**Tamaño:** GRANDE (Su dificultad es alta porque involucra integrar un servicio externo de mensajería push, gestionar el ciclo de vida y reasignación de tokens de dispositivo, envío asíncrono tolerante a fallos y canales de prioridad alta en móvil.)
  
 **Prioridad:** MUY ALTA (Resuelve la mayor vulnerabilidad del sistema original en emergencias, asegurando que el supervisor sea avisado esté donde esté.)
  
@@ -1095,18 +1139,18 @@ En este apartado de la Wiki se recogen las historias de usuario del proyecto. To
  
 **Descripción (justificación INVEST):**
 * **Independiente:** se ejecuta como una evaluación periódica en el backend sobre las tomas pendientes existentes y dispara la notificación Push mediante el módulo de notificaciones, pudiendo probarse invocando la tarea periódica en tests.
-* **Negociable:** fija el umbral de 15 minutos sin confirmación para avisar al supervisor una única vez por toma, pero deja abierta la frecuencia exacta del cron externo y el texto concreto del aviso.
-* **Valiosa:** ofrece una red de seguridad proactiva que alerta al supervisor ante un posible olvido de medicación para que pueda llamar y recordárselo a tiempo.
-* **Estimable:** sus piezas están definidas: endpoint periódico protegido por token, consulta de tomas pendientes con más de 15 minutos, control de idempotencia para no repetir avisos y envío Push respetando preferencias.
+* **Negociable:** fija el umbral de 15 minutos sin confirmación para avisar al supervisor una única vez por toma, pero deja abierta la frecuencia exacta de la comprobación periódica y el texto concreto del aviso.
+* **Valiosa:** ofrece una red de seguridad proactiva que alerta al supervisor ante una toma sin confirmar prolongada para que pueda llamar y comprobar si el familiar necesita ayuda.
+* **Estimable:** sus piezas están definidas: evaluación periódica protegida, consulta de tomas pendientes con más de 15 minutos, control de idempotencia para no repetir avisos y envío Push respetando preferencias.
 * **Pequeña:** se limita a evaluar una única condición temporal sobre las tomas pendientes y emitir un aviso único, cabiendo en un sprint.
-* **Testable:** se comprueba creando una toma pendiente con más de 15 minutos de antigüedad, ejecutando el tick periódico dos veces seguidas y verificando que se envía exactamente una notificación Push a los supervisores vinculados.
+* **Testable:** se comprueba creando una toma pendiente con más de 15 minutos de antigüedad, ejecutando la evaluación periódica dos veces seguidas y verificando que se envía exactamente una notificación Push a los supervisores vinculados.
 
 **Criterios de aceptación:**
 - Cuando un paciente tenga una toma pendiente generada por una alarma cuya hora haya pasado hace 15 minutos o más sin ser confirmada, el sistema debe detectarla en su evaluación periódica.
-- El servidor debe enviar automáticamente una única notificación Push a los supervisores vinculados informando del olvido (control de idempotencia para evitar avisos repetidos).
+- El servidor debe enviar automáticamente una única notificación Push a los supervisores vinculados informando de la toma sin confirmar (control de idempotencia para evitar avisos repetidos).
 - El aviso debe respetar las preferencias de notificación configuradas por cada supervisor (historia 45).
 
-**Tamaño:** MEDIANO (Su dificultad es moderada: requiere implementar el endpoint periódico protegido para cron externo, calcular desfases temporales en UTC, garantizar idempotencia en base de datos para no duplicar avisos y conectar con el envío Push.)
+**Tamaño:** MEDIANO (Su dificultad es moderada: requiere implementar la evaluación periódica protegida en el servidor, calcular desfases temporales en UTC, garantizar idempotencia para no duplicar avisos y conectar con el envío Push.)
  
 **Prioridad:** MEDIA (Añade una capa de seguridad preventiva muy útil sobre las tomas, complementando las alertas manuales y de emergencia.)
  
@@ -1114,7 +1158,7 @@ En este apartado de la Wiki se recogen las historias de usuario del proyecto. To
  
 ### Historia 45. Elegir qué notificaciones recibo
  
-**[COMPLETADA] 45. Como usuario, quiero elegir qué notificaciones recibo (menos las de SOS), para no sentirme saturado.**
+**[COMPLETADA] 45. Como usuario dependiente o supervisor, quiero elegir qué notificaciones recibo (menos las de SOS), para no sentirme saturado.**
  
 **Descripción (justificación INVEST):**
 * **Independiente:** introduce un módulo propio de preferencias de notificación por usuario que filtra los envíos opcionales sin modificar la lógica que genera cada evento.
@@ -1164,17 +1208,17 @@ En este apartado de la Wiki se recogen las historias de usuario del proyecto. To
  
 **Descripción (justificación INVEST):**
 * **Independiente:** implementa la supervisión automática del vencimiento de la hora límite mediante la evaluación periódica del servidor y el envío Push, pudiendo probarse invocando la función de comprobación sin modificar el flujo manual del check-in.
-* **Negociable:** fija el envío de un aviso cuando se supera la hora límite sin check-in registrado, pero deja abiertos el rango horario configurable, el texto del aviso y la frecuencia exacta del cron.
+* **Negociable:** fija el envío de un aviso cuando se supera la hora límite sin check-in registrado, pero deja abiertos el rango horario configurable, el texto del aviso y la frecuencia exacta de la evaluación periódica.
 * **Valiosa:** cubre el escenario crítico en que el paciente no puede pulsar el botón SOS (por caída, desmayo o indisposición), alertando al supervisor por ausencia de señal diaria.
 * **Estimable:** el trabajo está delimitado en consultar la configuración horaria de cada paciente activo, comprobar si falta el check-in de hoy tras superar su hora límite, garantizar un único aviso diario y disparar el Push.
 * **Pequeña:** se acota a una evaluación diaria por paciente y al disparo de un único aviso idempotente, por lo que cabe en un sprint.
-* **Testable:** se comprueba configurando una hora límite ya superada sin registro «Estoy bien» en el día actual, ejecutando el tick periódico dos veces y verificando que se envía una sola notificación Push al supervisor vinculado.
+* **Testable:** se comprueba configurando una hora límite ya superada sin registro «Estoy bien» en el día actual, ejecutando la comprobación periódica dos veces y verificando que se envía una sola notificación Push al supervisor vinculado.
 
 **Criterios de aceptación:**
 - El paciente debe poder tener configurada una hora límite diaria para realizar su check-in (con un valor por defecto si no la ha modificado).
-- La tarea periódica del servidor (cron) debe detectar cuando se ha superado la hora límite del día actual (hora de Madrid) sin que exista un registro «Estoy bien» del paciente.
+- La evaluación periódica del servidor debe detectar cuando se ha superado la hora límite del día actual (hora de Madrid) sin que exista un registro «Estoy bien» del paciente.
 - El sistema debe enviar automáticamente una única notificación Push por día a los supervisores vinculados informando de que el check-in no se ha realizado, respetando sus preferencias.
 
-**Tamaño:** MEDIANO (Su dificultad es moderada: requiere cruzar la configuración horaria de cada paciente con la hora oficial de Madrid en el tick del cron, controlar la idempotencia diaria por paciente y disparar el aviso Push.)
+**Tamaño:** MEDIANO (Su dificultad es moderada: requiere cruzar la configuración horaria de cada paciente con la hora oficial de Madrid en la evaluación periódica, controlar la idempotencia diaria por paciente y disparar el aviso Push.)
  
 **Prioridad:** ALTA (Cierra el ciclo preventivo del check-in diario aportando una detección automática ante situaciones en las que el paciente no puede pedir ayuda.)

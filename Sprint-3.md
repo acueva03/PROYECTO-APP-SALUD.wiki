@@ -40,7 +40,7 @@ Además: cierre de los riesgos del Plan RSGR (3.12 a 3.20) y aislamiento de las 
 
 **Mejoras de proceso incluidas (Retrospectiva del Sprint 2):** pruebas a la vez que cada funcionalidad, Wiki actualizada al cambiar el código y aviso en el Daily antes de tocar un archivo compartido.
 
-**Definición de "Terminado":** versión 3 de la [Definición de Terminado](Definicion-de-Terminado).
+**Definición de "Terminado":** versión 3 de la [Definición de Terminado](Definición-de-Terminado).
 
 ## 2. Trabajo realizado y logros del Sprint
 

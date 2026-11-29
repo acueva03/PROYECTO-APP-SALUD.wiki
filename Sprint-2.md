@@ -37,7 +37,7 @@ Además: gestión de riesgos (Plan RSGR), pruebas unitarias y mejora de la docum
 
 **Mejoras de proceso incluidas (Retrospectiva del Sprint 1):** mantener el Daily Scrum para comentar avances y riesgos, y revisión cruzada de los cambios.
 
-**Definición de "Terminado":** versión 2 de la [Definición de Terminado](Definicion-de-Terminado).
+**Definición de "Terminado":** versión 2 de la [Definición de Terminado](Definición-de-Terminado).
 
 ## 2. Trabajo realizado y logros del Sprint
 
