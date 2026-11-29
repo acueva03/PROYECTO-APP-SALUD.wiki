@@ -638,6 +638,83 @@ Este archivo contiene las pruebas del check-in diario «Estoy bien». Comprueba 
   - **Justificación:** Garantiza que la evaluación de vencimientos horarios funciona de manera autónoma dentro del planificador global de tareas en segundo plano sin requerir intervención manual.
   - **Salida esperada (éxito):** La ejecución del `tick` finaliza correctamente y contabiliza los avisos de *check-in* generados.
 
+
+***
+
+### 14. Archivo: `backend/tests/test_alarmas_nativas.py`
+Pruebas unitarias y de integración para `frontend/static/alarmas_nativas.js` ejecutadas en un entorno aislado con Node.js que simula `LocalNotifications` (Capacitor), la red (`fetch`), el DOM y `conexion.js` (se omiten si Node.js no está instalado).
+
+#### 14.1: Funciones Puras (Caja Blanca)
+
+- **`test_dia_de_la_semana_de_python_a_capacitor` y `test_el_id_de_la_notificacion_guarda_alarma_y_slot`:**
+  - **Objetivo:** Comprobar la conversión de días de Python (`0`–`6`) a Capacitor (`1`–`7`) y la codificación reversible de `alarmaId` y *slot* en el ID de notificación.
+  - **Justificación:** Evita desfases de calendario entre backend y Android y permite identificar cada ocurrencia al cancelarla o posponerla.
+  - **Salida esperada (éxito):** Devuelve `[2, 3, 4, 5, 6, 7, 1]` para los días y `{'id': 1237, 'alarma': 123, 'slot': 7}` para `(123, 7)`.
+
+- **`test_alarma_de_una_vez_futura` y `test_sin_dosis_el_cuerpo_es_generico`:**
+  - **Objetivo:** Verificar la construcción de notificaciones puntuales futuras con dosis o con mensaje genérico si la dosis está vacía.
+  - **Justificación:** Asegura que las notificaciones incluyen canal, hora local exacta, `allowWhileIdle` y un texto legible aunque falte la dosis.
+  - **Salida esperada (éxito):** Genera `id=30`, `channelId='alarmas'`, `schedule.at='2026-11-27T10:30'` y `body` igual a `'Dosis: 500 mg'` o `'Es la hora de tu recordatorio'`.
+
+- **`test_no_se_programa_si_esta_pasada_desactivada_eliminada_o_rara`:**
+  - **Objetivo:** Comprobar que se descartan alarmas pasadas, desactivadas, eliminadas, sin fecha o con hora mal formada (`'9:5'`).
+  - **Justificación:** Impide programar avisos obsoletos, borrados o con datos corruptos en el planificador del dispositivo.
+  - **Salida esperada (fallo forzado):** Devuelve una lista vacía `[]` en todos los casos.
+
+- **`test_diaria_ya_empezada_se_repite_cada_dia`, `test_lunes_a_viernes_una_por_dia`, `test_sabado_y_domingo_el_domingo_es_el_dia_1`, `test_siete_dias_equivale_a_diaria_y_los_repetidos_no_duplican`, `test_repetitiva_que_aun_no_ha_empezado_solo_programa_la_primera` y `test_la_huella_cambia_si_cambia_algo_y_no_si_no`:**
+  - **Objetivo:** Validar la programación repetitiva (diaria, lunes a viernes, fin de semana, deduplicación e inicio futuro) y el cálculo de la huella (`firma`).
+  - **Justificación:** Garantiza repeticiones exactas por *slot* sin avisos prematuros ni duplicados, y permite detectar cambios reales al sincronizar.
+  - **Salida esperada (éxito):** Usa `schedule.on` según los días (domingo=`1`), `schedule.at` si aún no ha empezado, simplifica 7 días a 1 diaria y cambia la huella solo si varía hora o dosis.
+
+#### 14.2: Arranque, Permisos y Sincronización (Caja Negra e Integración)
+
+- **`test_al_arrancar_prepara_el_canal_y_los_botones`:**
+  - **Objetivo:** Comprobar la inicialización del módulo (`iniciar()`) con su canal, botones de acción y *listeners*.
+  - **Justificación:** Prepara sonido, vibración y acciones interactivas en Android antes de recibir notificaciones.
+  - **Salida esperada (éxito):** Crea el canal `'alarmas'`, registra `['ya-lo-hice', 'posponer']`, suscribe ambos *listeners* y deja `activo=True`.
+
+- **`test_programa_las_alarmas_nuevas`, `test_sincronizar_dos_veces_lo_mismo_no_toca_nada`, `test_al_cambiar_la_hora_solo_se_reprograma_esa_alarma`, `test_al_desactivar_una_alarma_se_cancela_su_notificacion` y `test_el_recordatorio_pospuesto_se_respeta_mientras_la_alarma_sigue_activa`:**
+  - **Objetivo:** Verificar la sincronización diferencial e idempotente (altas, cambios de hora, desactivación y respeto de notificaciones pospuestas).
+  - **Justificación:** Evita reprogramar alarmas sin cambios, actualiza solo la modificada y protege aplazamientos en curso mientras la alarma siga activa.
+  - **Salida esperada (éxito):** Programa nuevas (`[30]`), omite llamadas sin cambios, reprograma solo `[20]` al editarla, cancela al desactivar y mantiene `id=39` hasta eliminar la alarma.
+
+- **`test_sin_permiso_no_programa_nada_y_enseña_el_aviso_con_su_boton` y `test_con_permiso_pero_sin_alarmas_exactas_lleva_a_los_ajustes`:**
+  - **Objetivo:** Comprobar el bloqueo de programación y los avisos en pantalla cuando faltan permisos de notificaciones o de alarmas exactas.
+  - **Justificación:** Evita fallos silenciosos y guía al usuario directamente a los ajustes del sistema mediante el botón del banner.
+  - **Salida esperada (fallo forzado):** `pendientes=[]`, banner visible con texto de `'notificaciones'` o `'Alarmas y recordatorios'` y llamada a `changeExactNotificationSetting` al pulsar.
+
+- **`test_con_todo_concedido_no_molesta_con_ningun_aviso`, `test_sin_alarmas_tampoco_molesta_aunque_falte_el_permiso`, `test_al_crear_una_alarma_pide_el_permiso_y_si_se_concede_programa` y `test_si_el_paciente_rechaza_el_permiso_se_le_indica_como_activarlo`:**
+  - **Objetivo:** Validar cuándo ocultar el banner y el flujo de solicitud de permisos al crear una alarma (`alCrearAlarma`).
+  - **Justificación:** No interrumpe si todo está correcto o no hay alarmas, y pide el permiso en contexto o indica ir a `'Ajustes del móvil'` si se rechaza.
+  - **Salida esperada (éxito / fallo forzado):** Banner oculto sin alarmas o con permisos; tras `requestPermissions`, pasa a `1` pendiente si se concede o muestra instrucciones si se deniega.
+
+- **`test_en_un_navegador_normal_todo_es_inofensivo`:**
+  - **Objetivo:** Comprobar que las funciones públicas no realizan operaciones fuera del entorno nativo de Capacitor.
+  - **Justificación:** Permite reutilizar el mismo código frontend en navegadores convencionales sin errores.
+  - **Salida esperada (éxito):** `activo=False` y `llamadas=[]`.
+
+#### 14.3: Interacción y Botones de la Notificación (Caja Negra e Integración)
+
+- **`test_ya_lo_hice_con_la_alarma_vencida_registra_y_confirma`, `test_ya_lo_hice_si_la_app_ya_registro_la_toma_confirma_las_pendientes` y `test_ya_lo_hice_limpia_la_bandeja_y_cancela_la_pospuesta`:**
+  - **Objetivo:** Comprobar el flujo completo del botón `'ya-lo-hice'` (registrar/confirmar toma, limpiar la bandeja y cancelar pospuestas).
+  - **Justificación:** Permite confirmar tomas desde la notificación sin duplicar registros y elimina avisos ya resueltos sin tocar otras alarmas.
+  - **Salida esperada (éxito):** Llama a `/api/alarmas/3/sonada` y `/api/tomas/77/confirmar` (o `/api/mis-tomas-pendientes` y `/api/tomas/5/confirmar`), retira `30`, cancela `39` y ejecuta `cerrarAviso` y `recargar`.
+
+- **`test_si_la_red_falla_no_se_rompe_nada_ni_se_avisa_de_algo_que_no_ocurrio`:**
+  - **Objetivo:** Verificar la tolerancia a fallos cuando las rutas de la API devuelven errores `404`.
+  - **Justificación:** Impide cerrar el aviso o simular una confirmación exitosa si falló la comunicación con el servidor.
+  - **Salida esperada (fallo forzado):** No lanza excepciones y `registro` queda vacío (`[]`).
+
+- **`test_posponer_programa_una_notificacion_nueva_dentro_de_10_minutos`, `test_tocar_la_notificacion_sin_boton_no_hace_nada_aqui` y `test_las_notificaciones_que_no_son_nuestras_se_ignoran`:**
+  - **Objetivo:** Comprobar el aplazamiento de 10 minutos (`'posponer'`) y que toques simples (`'tap'`) o notificaciones ajenas se ignoran.
+  - **Justificación:** Ofrece un aplazamiento rápido respetando las responsabilidades de `conexion.js` y evitando procesar avisos externos.
+  - **Salida esperada (éxito / fallo forzado):** `'posponer'` programa `id=39` a ~10 min (`pospuesta=True`) y actualiza `conexion.js`; `'tap'` y notificaciones sin `extra` no realizan llamadas.
+
+- **`test_con_la_app_abierta_la_notificacion_recibida_se_quita_de_la_bandeja`, `test_una_pospuesta_con_la_app_abierta_reabre_el_aviso_y_no_se_quita_de_la_bandeja` y `test_al_confirmar_un_aviso_en_pantalla_se_limpia_la_notificacion_de_esa_alarma`:**
+  - **Objetivo:** Validar la recepción en primer plano (`_alRecibir`) y la limpieza de notificaciones al confirmar desde la web (`alConfirmar`).
+  - **Justificación:** Mantiene sincronizada la bandeja del móvil con la pantalla de la app, evitando duplicados pero conservando respaldo en pospuestas.
+  - **Salida esperada (éxito):** Las normales en primer plano y las confirmadas en web retiran `30` (y cancelan `39` al confirmar); las pospuestas llaman a `reabrir(3)` sin retirarse.
+
 ---
 
 ## 3. Ejecución y comprobación automática
