@@ -32,7 +32,33 @@ El desarrollo se apoyará en una base de datos PostgreSQL gestionada y un servid
 Versión 4 de la [Definición de Terminado](Definición-de-Terminado) (planificada para este sprint: comprobación en móviles reales —notificaciones Push al cerrar app, alarmas locales bloqueadas, check-in diario alertando al supervisor— y validación INVEST).
 
 ## 2. Trabajo realizado y logros del Sprint
-*(En curso — pendiente de completar al cierre del Sprint 4)*
+
+### A. Base de datos universal y despliegue
+- *Migración a la nube.* Se ha desplegado el servidor Flask en internet mediante HTTPS conectado a una base de datos PostgreSQL. Se crearon las migraciones correspondientes con Alembic para que cualquier cambio en las tablas sea replicable.
+- *Seguridad en producción.* Se ha configurado el servidor con Gunicorn, restringido el modo debug y resguardado los secretos (credenciales y SECRET_KEY) en variables de entorno. 
+
+### B. Identidad visual y PWA
+- *Marca y accesibilidad.* Se ha definido un nombre definitivo y un logo en formato SVG, integrándolo en toda la aplicación respetando los niveles de alto contraste (WCAG AA). 
+- *Aplicación web instalable (PWA).* Se implementó un manifest y un Service Worker para cachear elementos estáticos. Ahora la web puede instalarse directamente desde el navegador, sirviendo como plan B para dispositivos donde no funcione el APK nativo.
+
+### C. Aplicación móvil Android con Capacitor
+- *Integración con WebView.* Se generó el proyecto móvil con Capacitor, el cual carga directamente la URL HTTPS de producción. Esto mantiene la sesión por cookies (30 días de persistencia) y centraliza el código en un único repositorio web.
+- *Funciones nativas.* Se integraron permisos de cámara para escanear el código QR de vinculación, gestión del botón "atrás" de Android, mantenimiento de pantalla encendida y un APK firmado listo para distribución.
+
+### D. Notificaciones Push (Supervisor)
+- *Firebase Cloud Messaging (FCM).* Se configuró el backend para enviar notificaciones Push a los dispositivos de los supervisores.
+- *Avisos críticos en segundo plano.* El supervisor ahora recibe un aviso inmediato (menos de 10 segundos) cuando su paciente pulsa el botón SOS, incluso si la app está cerrada.
+- *Cronjob de alertas.* Se configuró un endpoint /interno/tick llamado cada minuto para evaluar y notificar sobre tomas sin confirmar (más de 15 min) y check-ins perdidos.
+
+### E. Alarmas nativas y Check-in diario (Paciente)
+- *Alarmas con pantalla bloqueada.* Usando notificaciones locales del sistema operativo, las alarmas de medicación suenan y vibran aunque la app esté cerrada o el dispositivo bloqueado, superando el mayor riesgo de diseño previo (riesgo 3.12).
+- *Funcionalidad "Estoy bien".* Una función preventiva que complementa al botón SOS al detectar situaciones en las que el paciente no puede pedir ayuda. Se añadió una tarjeta en el panel del paciente para realizar un check-in diario antes de una hora límite configurable, pulsando un botón grande en su pantalla principal. El supervisor ve en su panel el estado de hoy y el historial de los últimos 14 días de cada paciente, y recibe una notificación push si el check-in no se realiza a tiempo.
+
+### F. Historias de usuario y Documentación
+- *Criterio INVEST.* Se revisó todo el Product Backlog. Las nuevas funcionalidades se redactaron asegurando que sean Independientes, Negociables, Valiosas, Estimables, Pequeñas y Testables, incorporando criterios de aceptación medibles en formato Dado/Cuando/Entonces.
+
+### G. Incremento del sprint
+El incremento añade al producto: un sistema desplegado en internet accesible globalmente, empaquetado como aplicación nativa Android y PWA, identidad visual completa, notificaciones push (para emergencias SOS y check-ins fallidos) y alarmas locales que solucionan la dependencia de tener la pantalla abierta. La app es completamente usable y lista para ser probada por usuarios reales en sus propios dispositivos móviles.
 
 ## 3. Retrospectiva
 *(Pendiente de realizar al cierre del Sprint 4)*
