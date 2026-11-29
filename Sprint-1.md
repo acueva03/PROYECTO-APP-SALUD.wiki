@@ -17,9 +17,9 @@ Propósito principal: Desarrollar la interfaz inicial de la aplicación y las fu
 | 4 | Marcar alerta como atendida | Pequeño | Alta |
 | 24 | Alerta SOS única ante pulsaciones repetidas | Pequeño | Alta |
 | 5 | Persistencia de la información | Mediano | Muy alta |
-| 15 | Registro de perfil con datos básicos | Pequeño | Muy alta |
+| 20 | Registro de perfil con datos básicos | Pequeño | Muy alta |
 
-Además, se preparó el servidor para historias de sprints posteriores: la API de alarmas (historia 16) y la de vinculación (historia 11).
+Además, se preparó el servidor para historias de sprints posteriores: la API de alarmas (historia 21) y la de vinculación (historia 13).
 
 **¿Cómo se hará el trabajo?** Con interfaz (HTML/CSS), lógica del cliente (JavaScript) y servidor (Flask + SQLAlchemy) separados, para trabajar en paralelo. Las historias se asignaron en GitHub Projects (In Progress, In Review, Done).
 
@@ -89,11 +89,11 @@ En general, hemos visto un gran cambio en la organización que ha sido muy posit
 
 **Demostración:** flujo completo de SOS (paciente → servidor → panel del supervisor → alerta atendida).
 
-**Historias terminadas:** 1, 2, 3, 4, 5, 15 y 24.
+**Historias terminadas:** 1, 2, 3, 4, 5, 20 y 24.
 
-**No terminadas (preparadas parcialmente en servidor, vuelven al Product Backlog):** 16 (interfaz de alarmas, solo se preparó la API del servidor) y 11 (vinculación desde la app, solo se preparó la API).
+**No terminadas (preparadas parcialmente en servidor, vuelven al Product Backlog):** 21 (interfaz de alarmas, solo se preparó la API del servidor) y 13 (vinculación desde la app, solo se preparó la API).
 
-**Nueva necesidad detectada en la Review (incorporada al Product Backlog):** 17 (inicio de sesión, para sustituir a los usuarios fijados en el código; no formaba parte del Sprint Planning inicial).
+**Nueva necesidad detectada en la Review (incorporada al Product Backlog):** 22 (inicio de sesión, para sustituir a los usuarios fijados en el código; no formaba parte del Sprint Planning inicial).
 
 **Product Backlog revisado:** el Product Owner prioriza estas historias para el Sprint Planning del Sprint 2.
 

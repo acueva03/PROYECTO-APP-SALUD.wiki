@@ -13,23 +13,23 @@ Las modificaciones se basan en los comentarios de mejora recibidos al exponer el
 
 | ID | Historia | Tamaño | Prioridad |
 |---|---|---|---|
-| 17 | Inicio de sesión seguro | Grande | Muy alta |
+| 22 | Inicio de sesión seguro | Grande | Muy alta |
 | 25 | Solo supervisores vinculados atienden alertas | Pequeño | Muy alta |
 | 26 | Nadie más modifica mis alarmas | Pequeño | Alta |
-| 16 | Crear alarma sencilla | Pequeño | Muy alta |
+| 21 | Crear alarma sencilla | Pequeño | Muy alta |
 | 6 | Alarma a la hora programada | Grande | Muy alta |
 | 7 | Activar y desactivar alarmas | Mediano | Media |
 | 8 | Consultar alarmas programadas | Pequeño | Media |
-| 10 | Alarmas repetitivas | Mediano | Alta |
+| 12 | Alarmas repetitivas | Mediano | Alta |
 | 27 | Validación de hora, fecha y descripción | Pequeño | Media |
-| 12 | Confirmar la toma de medicación | Mediano | Muy alta |
+| 14 | Confirmar la toma de medicación | Mediano | Muy alta |
 | 29 | Ver tomas sin confirmar de las últimas 6 h | Pequeño | Alta |
 | 30 | Supervisor: tomas sin confirmar de 24 h | Pequeño | Alta |
 | 31 | Consultar mis datos de salud | Pequeño | Media |
 | 32 | Registro de mis tomas | Pequeño | Media |
-| 9 | Registrar peso con gráfica (parte del paciente) | Mediano | Media |
-| 14 | Pantalla de inicio clara | Pequeño | Media |
-| 18 | Copias de seguridad | Pequeño | Alta |
+| 11 | Registrar peso con gráfica (parte del paciente) | Mediano | Media |
+| 19 | Pantalla de inicio clara | Pequeño | Media |
+| 9 | Copias de seguridad | Pequeño | Alta |
 
 Además: gestión de riesgos (Plan RSGR), pruebas unitarias y mejora de la documentación de la Wiki (historias con INVEST, Reviews y Retrospectivas).
 
@@ -111,9 +111,9 @@ El incremento añade a la aplicación del Sprint 1: usuarios reales con inicio d
 
 **Demostración:** inicio de sesión por rol, ciclo completo de una alarma (crear, sonar, confirmar o posponer), tomas sin confirmar en el panel del supervisor y gráficas de "Mi salud".
 
-**Historias terminadas:** 5, 6, 7, 8, 9, 10, 12, 14, 16, 17, 18, 25, 26, 27, 29, 30, 31 y 32.
+**Historias terminadas:** 5, 6, 7, 8, 9, 11, 12, 14, 19, 21, 22, 25, 26, 27, 29, 30, 31 y 32.
 
-**No terminadas, vuelven al Product Backlog:** registro y vinculación desde la app (11), registro diario de sueño y ánimo (35) y notificaciones con la pantalla bloqueada (34). También quedan avisos en tiempo real, actividad reciente real y seguridad de despliegue.
+**No terminadas, vuelven al Product Backlog:** registro y vinculación desde la app (13), registro diario de sueño y ánimo (34) y notificaciones con la pantalla bloqueada (38). También quedan avisos en tiempo real, actividad reciente real y seguridad de despliegue.
 
 **Product Backlog revisado:** el Product Owner las prioriza para el Sprint Planning del Sprint 3.
 

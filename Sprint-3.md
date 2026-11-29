@@ -13,14 +13,14 @@ Las modificaciones se basan en los puntos a mejorar y en los objetivos para el s
 
 | ID | Historia | Tamaño | Prioridad |
 |---|---|---|---|
-| 11 | Vincular supervisor con familiar dependiente | Mediano | Alta |
-| 20 | Código seguro o QR de un solo uso | Mediano | Muy alta |
+| 13 | Vincular supervisor con familiar dependiente | Mediano | Alta |
+| 16 | Código seguro o QR de un solo uso | Mediano | Muy alta |
 | 42 | Desvincular a un supervisor | Pequeño | Alta |
-| 22 | Supervisor con varios pacientes por pestañas | Grande | Media |
-| 21 | Supervisor ve la salud en solo lectura | Mediano | Alta |
-| 13 | Historial y gráfica de adherencia (14 días) | Grande | Alta |
+| 18 | Supervisor con varios pacientes por pestañas | Grande | Media |
+| 17 | Supervisor ve la salud en solo lectura | Mediano | Alta |
+| 15 | Historial y gráfica de adherencia (14 días) | Grande | Alta |
 | 23 | Accesibilidad: voz, alto contraste y tamaño de letra | Grande | Muy alta |
-| 19 | Aviso de reloj desajustado | Pequeño | Alta |
+| 10 | Aviso de reloj desajustado | Pequeño | Alta |
 | 28 | Días de repetición correctos de las alarmas | Mediano | Alta |
 | 41 | Editar la ficha médica en una pantalla específica | Pequeño | Media |
 
@@ -137,7 +137,7 @@ El incremento añade al producto del Sprint 2: registro de usuarios y vinculaci�
 
 **Demostración:** registro y vinculación por código/QR, supervisión de varios pacientes con alertas simultáneas, ajustes de accesibilidad y gráficas de salud en el panel del supervisor.
 
-**Historias terminadas:** 11, 13, 19, 20, 21, 22, 23, 28, 41 y 42.
+**Historias terminadas:** 10, 13, 15, 16, 17, 18, 23, 28, 41 y 42.
 
 **Product Backlog revisado, pendientes para el Sprint Planning del Sprint 4:** 34, 36, 38, 39, 33, 35, 37, 40
 

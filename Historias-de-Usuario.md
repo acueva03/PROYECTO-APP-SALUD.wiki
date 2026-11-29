@@ -46,28 +46,6 @@ El MVP de **SaludOS** garantiza el flujo completo de seguridad y medicación bá
 | HU 38, 39 | HU 36, 37 | Las alarmas nativas y las notificaciones push requieren servidor en la nube y app instalable. |
 | HU 47 | HU 46 | El aviso por ausencia de check-in depende de la funcionalidad de check-in diario. |
 
-### Equivalencia de IDs entre Sprints 1–3 y este listado
-Tras la renumeración de historias realizada al consolidar el Product Backlog, los IDs históricos de `Sprint-1.md`, `Sprint-2.md` y `Sprint-3.md` equivalen a los siguientes IDs actuales:
-
-| ID en Sprint 1–3 | Historia | ID actual en este documento |
-|---|---|---|
-| 9 (Sprint 2) | Registro de peso con gráfica | **HU 11** |
-| 10 (Sprint 2) / 28 (Sprint 3) | Alarmas repetitivas | **HU 12** |
-| 11 (Sprints 1–3) | Vinculación supervisor–dependiente | **HU 13** |
-| 12 (Sprint 2) | Confirmar toma de medicación | **HU 14** |
-| 13 (Sprint 3) | Historial y gráfica de adherencia (14 días) | **HU 15** |
-| 14 (Sprint 2) | Pantalla de inicio clara / reloj | **HU 19** |
-| 15 (Sprint 1) | Registro de perfil | **HU 20** |
-| 16 (Sprints 1–2) | Crear alarma sencilla | **HU 21** |
-| 17 (Sprints 1–2) | Inicio de sesión seguro | **HU 22** |
-| 18 (Sprint 2) | Copias de seguridad | **HU 9** |
-| 19 (Sprint 3) | Aviso de reloj desajustado | **HU 10** |
-| 20 (Sprint 3) | Código seguro o QR de un solo uso | **HU 16** |
-| 21 (Sprint 3) | Supervisor en modo lectura | **HU 17** |
-| 22 (Sprint 3) | Varios dependientes por pestañas | **HU 18** |
-| 34 (Sprint 2) | Notificaciones con pantalla bloqueada | **HU 38** |
-| 35 (Sprint 2) | Registro diario de sueño y ánimo | **HU 34** |
-
 ---
  
 ## Índice de historias
