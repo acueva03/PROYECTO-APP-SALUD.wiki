@@ -16,3 +16,14 @@ Todo el equipo comparte esta definición. Un elemento del Product Backlog solo s
 - Las pruebas y ESLint pasan en la integración continua, sin tocar la base de datos real.
 - Respeta la accesibilidad (historia 23).
 - El documento de riesgos refleja su estado.
+
+Versión 4 (Sprint 4), añade
+
+* La historia está bien redactada (criterios INVEST) y tiene al menos 2 criterios de aceptación.
+* Lo que depende del móvil (avisos con la app cerrada, alarmas con la pantalla bloqueada, cámara/QR y check-in) se ha probado en móviles Android reales, no solo en emulador.
+* Funciona con el servidor en la nube y las pruebas pasan en la integración continua, tanto con SQLite como con PostgreSQL.
+* Si cambia la base de datos, el cambio se hace con una migración.
+* Las contraseñas y claves (SECRET_KEY, Firebase, base de datos) nunca se suben al repositorio.
+* Las notificaciones no muestran datos médicos detallados, porque se ven con el móvil bloqueado.
+* Si el usuario no da un permiso (notificaciones, alarmas, cámara), la app se lo explica y le ofrece otra opción.
+* Si algo falla, el usuario ve un mensaje claro.
