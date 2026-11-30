@@ -1,5 +1,3 @@
-> **Estado del Sprint:** **En curso.** Todo el contenido recogido en esta página corresponde al **Sprint Planning (planificado / en curso)**. Ninguna historia ni funcionalidad se considera **entregada** hasta superar la Definición de Terminado y la Sprint Review al cierre del sprint.
-
 ## 1. Sprint Planning
 
 **Objetivos del sprint (Sprint Goal):**
