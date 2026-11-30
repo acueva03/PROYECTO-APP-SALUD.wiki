@@ -61,9 +61,43 @@ Versión 4 de la [Definición de Terminado](Definición-de-Terminado) (planifica
 El incremento añade al producto: un sistema desplegado en internet accesible globalmente, empaquetado como aplicación nativa Android y PWA, identidad visual completa, notificaciones push (para emergencias SOS y check-ins fallidos) y alarmas locales que solucionan la dependencia de tener la pantalla abierta. La app es completamente usable y lista para ser probada por usuarios reales en sus propios dispositivos móviles.
 
 ## 3. Retrospectiva
-*(Pendiente de realizar al cierre del Sprint 4)*
+
+**Cómo hemos trabajado.** En este Sprint el esfuerzo requería mucha sincronización, ya que múltiples elementos (app Android, notificaciones y alarmas) dependían críticamente del despliegue en la nube HTTPS. Se aplicó la mejora continua de trabajar directamente en `main` integrando en pasos muy pequeños, lo que redujo los conflictos de código que sufrimos en el Sprint 3.
+
+**Qué ha funcionado bien.**
+- **Reutilización del código web.** Usar Capacitor fue un éxito; permitió tener una app Android funcional sin tener que reescribir las pantallas de paciente y supervisor.
+- **Trabajo secuencial planificado.** Contar con hitos claros (entregar la URL en el día 3, base de Capacitor el día 3, iconos el día 5) evitó que los miembros del equipo se quedaran bloqueados esperando dependencias de infraestructura.
+- **Claridad de las Historias INVEST.** Redactar los criterios de aceptación de forma explícita facilitó enormemente diseñar las pruebas técnicas de validación final.
+
+**Qué problemas hemos tenido.**
+- **Pruebas en móviles físicos.** Probar las notificaciones Push y las alarmas locales consumió más tiempo del esperado por las diferencias entre sistemas operativos y restricciones de ahorro de batería de los fabricantes de Android.
+- **Permisos y Android 13+.** La gestión estricta de permisos para alarmas exactas y envío de notificaciones en versiones modernas de Android requirió añadir pantallas extras para guiar al usuario.
+
+**Acciones de mejora para el Sprint 5.**
+1. Testear las funcionalidades dependientes del hardware (cámara, push) directamente en dispositivos reales desde el día 1, minimizando el uso de emuladores.
+2. Refinar el manejo de errores si el usuario deniega los permisos críticos de notificaciones nativas, ofreciendo alternativas claras en la interfaz.
 
 ## 4. Review
-*(Pendiente de realizar al cierre del Sprint 4)*
 
+**Asistentes:** Equipo Scrum y cliente.
 
+**Demostración:** Descarga e instalación del APK, inicio de sesión mediante la URL de producción, creación de una alarma y comprobación de sonido en segundo plano. Escaneo del QR con la cámara del teléfono y activación de un SOS notificando vía Push al móvil del supervisor cerrado. 
+
+**Historias terminadas:** HU-A1, HU-A2, HU-B1, HU-C1, HU-C2, HU-C3, HU-C4, HU-D1 y HU-D2.
+
+**Product Backlog revisado:** El Product Owner valida las historias INVEST terminadas y prioriza los refinamientos técnicos pendientes.
+
+**Qué ha ido bien**
+- **Liberación de la dependencia del PC local.** Ya no es necesario que paciente y supervisor compartan la misma red WiFi o equipo; la base de datos PostgreSQL en internet permite supervisión a kilómetros de distancia.
+- **El riesgo 3.12 está mitigado.** Las alarmas de los pacientes por fin suenan de manera confiable con la pantalla bloqueada, dándole verdadero valor a la aplicación.
+- **La funcionalidad Check-in aporta tranquilidad extra.** El sistema proactivo ha gustado mucho porque avisa al supervisor de una posible caída o problema grave aunque el paciente no haya podido pulsar el SOS.
+
+**Qué hay que mejorar**
+- **Soporte para usuarios de iPhone (iOS).** Aunque la PWA salva la situación, la integración nativa y notificaciones Push se han construido optimizadas para Android mediante Capacitor/FCM.
+- **Experiencia sin conexión.** La aplicación móvil muestra una pantalla de carga propia si no hay internet, pero no es capaz de guardar datos complejos offline para sincronizarlos después.
+
+**Objetivos para el siguiente sprint**
+- Mejorar el soporte offline de la aplicación móvil.
+- Refinar los flujos si los usuarios rechazan los permisos nativos en Android.
+- Generación de reportes semanales descargables para llevar al médico (peso, tomas, etc.).
+- Preparar los manuales de usuario finales y pulir detalles estéticos de la interfaz.
