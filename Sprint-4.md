@@ -91,6 +91,7 @@ El incremento añade al producto: un sistema desplegado en internet accesible gl
 - **La funcionalidad Check-in aporta tranquilidad extra.** El sistema proactivo ha gustado mucho porque avisa al supervisor de una posible caída o problema grave aunque el paciente no haya podido pulsar el SOS.
 
 **Qué hay que mejorar**
+- **Servidor remoto**. Tiene un límite de horas mensuales/semanales, por lo que tenemos que decidir si apagarlo en algún momento o hacer que si no hay interacciones se apague de manera automática cierto tiempo. Es un tema a solucionar antes de presentar el proyecto final.
 - **Soporte para usuarios de iPhone (iOS).** Aunque la PWA salva la situación, la integración nativa y notificaciones Push se han construido optimizadas para Android mediante Capacitor/FCM.
 - **Experiencia sin conexión.** La aplicación móvil muestra una pantalla de carga propia si no hay internet, pero no es capaz de guardar datos complejos offline para sincronizarlos después.
 
