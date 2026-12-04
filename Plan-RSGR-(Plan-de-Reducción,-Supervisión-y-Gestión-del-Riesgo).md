@@ -103,7 +103,7 @@ Extrayendo los datos de la Matriz SQAS-SEI de la Fase 1, los riesgos más inmine
 
 ### Riesgo 3.10: Falta de pruebas con usuarios reales
 * **3.10.1 Reducción:** El equipo agendará sesiones de prueba de la interfaz con usuarios que representen a la tercera edad para garantizar que el tamaño, contraste y flujo del botón SOS y las alarmas son adecuados.
-* **3.10.2 Supervisión:** **Señal:** resultados de las sesiones de prueba con usuarios mayores (tasa de éxito sin ayuda, tiempo por tarea y número de errores) más cuestionario breve de usabilidad. **Umbral:** ≥ 80 % de éxito sin ayuda en pulsar SOS y confirmar toma, y 0 errores bloqueantes en SOS. **Responsable:** Equipo de Desarrollo (sesión al final del sprint).
+* **3.10.2 Supervisión:** **Señal:** resultados de las sesiones de prueba con usuarios mayores (tasa de éxito sin ayuda, tiempo por tarea y número de errores) más cuestionario breve de usabilidad. **Umbral:** ≥ 80 % de éxito sin ayuda en pulsar SOS y confirmar toma, y 0 errores bloqueantes en SOS. **Responsable:** Equipo de Desarrollo (sesión programada para el **05/12/2026**, cierre de validación del Sprint 4).
 * **3.10.3 Gestión:** Si algún usuario no logra completar el flujo crítico (SOS o confirmación de toma), se corrige el diseño en el mismo sprint ajustando las variables CSS centrales y simplificando los textos antes de la entrega.
 
 ### Riesgo 3.11: Fallo de persistencia de alarmas

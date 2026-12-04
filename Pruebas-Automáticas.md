@@ -22,7 +22,7 @@ Además, todos los tests se ejecutan automáticamente en **GitHub Actions** en c
 
 ## 2. Casos de Prueba (Test Cases)
 
-### 1. Archivo: `backend/test_app.py`
+### 1. Archivo: `backend/tests/test_app.py`
 
 Este archivo concentra las pruebas relativas al núcleo de la aplicación: seguridad de sesión, autorización por roles, validación de métricas y el ciclo de vida de las alarmas.
 
@@ -79,7 +79,7 @@ Este archivo concentra las pruebas relativas al núcleo de la aplicación: segur
 
 ---
 
-### 2. Archivo: `backend/test_registro.py`
+### 2. Archivo: `backend/tests/test_registro.py`
 
 Este archivo contiene las suites dedicadas exclusivamente a blindar la creación de nuevas cuentas, validando la seguridad de las contraseñas, los formatos de usuario y el aislamiento de las sesiones médicas.
 
@@ -104,7 +104,7 @@ Utilizan una base de datos en memoria y simulan el uso de la aplicación a trav�
 
 ---
 
-### 3. Archivo: `backend/test_vinculos.py`
+### 3. Archivo: `backend/tests/test_vinculos.py`
 
 Este archivo contiene las suites dedicadas a blindar la generación de vínculos mediante códigos seguros y su posterior revocación, asegurando que el acceso a datos médicos solo existe mediante un vínculo autorizado por el paciente y que no puede ser vulnerado por fuerza bruta o suplantación.
 
@@ -168,7 +168,7 @@ Pruebas para comprobar la protección y renderizado de las vistas HTML relaciona
 
 ---
 
-### 4. Archivo: `backend/test_p5.py`
+### 4. Archivo: `backend/tests/test_p5.py`
 
 Este archivo completa la cobertura de las rutas y funciones que no estaban probadas: permisos sobre recursos ajenos, la API de salud, las ventanas de tomas pendientes, el cálculo de fechas de las alarmas repetitivas y los casos límite del SOS y de las alarmas. Todas sus clases heredan de `BaseTest`, por lo que usan la base de datos en memoria y los usuarios `maria` (dependiente) y `alberto` (supervisor vinculado a ella).
 
@@ -229,7 +229,7 @@ Funciones puras, sin base de datos ni rutas. Cubren el Riesgo 3.13.2. Los casos 
 
 ---
 
-### 5. Archivo: `backend/test_esquema.py`
+### 5. Archivo: `backend/tests/test_esquema.py`
 
 Prueba la función `comprobar_esquema()` (`backend/esquema.py`), que se ejecuta al arrancar la aplicación y compara las tablas y columnas de `models.py` con las de la base de datos real (Riesgos 3.19 y 3.27).
 
@@ -243,7 +243,7 @@ Prueba la función `comprobar_esquema()` (`backend/esquema.py`), que se ejecuta 
 
 ---
 
-### 6. Archivo: `backend/test_sesion.py`
+### 6. Archivo: `backend/tests/test_sesion.py`
 
 Este archivo contiene las suites dedicadas exclusivamente a blindar el sistema de autenticación contra ataques de fuerza bruta (Riesgo 3.15) y a garantizar la persistencia prolongada de las sesiones para mejorar la accesibilidad y evitar cortes abruptos (Riesgo 3.17). Se apoya en una base de datos en memoria para simular múltiples intentos de acceso consecutivos.
 
@@ -286,7 +286,7 @@ Pruebas que aseguran que la sesión del usuario no expirará al cerrar el navega
 
 ---
 
-### 7. Archivo: `backend/test_paciente_riesgos.py`
+### 7. Archivo: `backend/tests/test_paciente_riesgos.py`
 
 Este archivo contiene la batería de pruebas (16 tests automatizados) desarrollada para verificar de forma rigurosa las medidas de reducción y supervisión de los riesgos críticos en la pantalla del paciente: el borrado accidental de alarmas (Riesgo 3.14), la confirmación en bloque de tomas (Riesgo 3.16) y la detección de alarmas no sonadas por inactividad de la pantalla (Riesgo 3.12.3). Se apoya en `BaseTest` con base de datos SQLite en memoria.
 
@@ -352,7 +352,7 @@ Pruebas del mecanismo de vigilancia proactiva para alertar al supervisor ante al
 
 ---
 
-### 8. Archivo: `backend/test_reloj.py`
+### 8. Archivo: `backend/tests/test_reloj.py`
 
 Este archivo contiene la suite `TestRelojRiesgo313`, dedicada al Riesgo 3.13: el servidor debe mandar con la hora de Madrid y no fiarse del reloj del móvil, que puede estar adelantado, atrasado o en otra zona horaria. Usa su propio *Test Fixture* (base de datos en memoria y la paciente `maria`, con sesión iniciada) y, en algunas pruebas, sustituye la función `hoy_madrid` mediante `unittest.mock.patch` para fijar «el día de hoy» y poder probar límites de fecha de forma determinista.
 
@@ -387,7 +387,7 @@ Este archivo contiene la suite `TestRelojRiesgo313`, dedicada al Riesgo 3.13: el
 
 ---
 
-### 9. Archivo: `backend/test_ficha.py`
+### 9. Archivo: `backend/tests/test_ficha.py`
 
 Este archivo contiene las pruebas de la ficha médica del paciente (alergias, enfermedades crónicas, medicación, grupo sanguíneo, contacto de emergencia, etc.), tanto de la función de validación como de la API y de las pantallas que la utilizan. Los datos de ficha son datos de salud, por lo que se comprueba especialmente que nunca se guarden valores corruptos y que ningún otro perfil pueda modificarlos.
 
@@ -440,7 +440,7 @@ Requieren base de datos en memoria y heredan de `BaseTest`; todas las pruebas pa
 
 ---
 
-### 10. Archivo: `backend/test_supervisor_multi.py`
+### 10. Archivo: `backend/tests/test_supervisor_multi.py`
 
 Este archivo verifica el soporte de **varios pacientes por supervisor**: la lista de pacientes, el aislamiento entre ellos y el correcto funcionamiento de las alertas y tomas cuando un supervisor atiende a más de una persona. Se apoya en una clase `BaseMulti`, que hereda de `BaseTest` (María, paciente de Alberto) y añade a **Pedro** (segundo paciente de Alberto), **Rosa** (paciente sin supervisor) y **Lucía** (supervisora sin pacientes). Incluye métodos auxiliares para crear usuarios, abrir una sesión independiente por usuario (`cli()`) y crear alertas SOS.
 
@@ -490,7 +490,7 @@ Refuerzan la privacidad de los datos médicos: un supervisor solo accede a los d
 
 ---
 
-### 11. Archivo: `backend/test_supervisor_salud.py`
+### 11. Archivo: `backend/tests/test_supervisor_salud.py`
 
 Este archivo comprueba que el supervisor puede **consultar** (nunca modificar) los datos de salud de sus pacientes (peso, tomas de medicación y ficha) y que las pantallas del paciente y del supervisor muestran lo que corresponde a cada perfil tras la refactorización de la interfaz. Se apoya en una clase `BaseSalud`, que hereda de `BaseTest` y añade a **Pedro** (paciente sin supervisor) y **Lucía** (supervisora sin pacientes), además de datos de salud: María con 78 años, 160 cm, dos registros de peso (64 kg y 62 kg), la alergia «Penicilina» y dos tomas de «Pastilla» (una `CONFIRMADA` y otra `PENDIENTE`), y un registro de peso para Pedro.
 
@@ -533,7 +533,7 @@ Este archivo comprueba que el supervisor puede **consultar** (nunca modificar) l
 
 ---
 
-### 12. Archivo: `backend/test_pwa.py`
+### 12. Archivo: `backend/tests/test_pwa.py`
 
 Este archivo contiene la suite `TestPWA`, dedicada a validar la infraestructura de la Progressive Web App (PWA) instalable (tarea 2.6): la validez del manifiesto web estándar, el ciclo de vida y cabeceras de red del Service Worker, la pantalla de contingencia sin conexión (*offline*) y la integración de los metadatos en las vistas HTML compartidas. Se apoya en `BaseTest` con la base de datos SQLite en memoria.
 
@@ -542,7 +542,7 @@ Este archivo contiene la suite `TestPWA`, dedicada a validar la infraestructura 
 - **`test_manifest_accesible_y_campos_obligatorios`:**
   - **Objetivo:** Verificar que el archivo `manifest.webmanifest` se sirve correctamente, es un JSON sintácticamente válido y contiene todas las claves requeridas para que los navegadores lo consideren una aplicación instalable.
   - **Justificación:** Los navegadores (Chrome, Safari, Edge) exigen un conjunto estricto de campos para habilitar «Añadir a pantalla de inicio» e iniciar en modo independiente (*standalone*).
-  - **Salida esperada (éxito):** `GET /static/manifest.webmanifest` devuelve 200 OK y un JSON que contiene: `name` y `short_name` (`"App Salud"`), `start_url` (`"/"`), `display` (`"standalone"`), `theme_color` (`"#0F2C59"`), `background_color` (`"#F4F6F9"`) y una colección de iconos que incluye las resoluciones obligatorias `192x192` y `512x512`, así como una variante con propósito `maskable` (icono adaptativo para Android).
+  - **Salida esperada (éxito):** `GET /static/manifest.webmanifest` devuelve 200 OK y un JSON que contiene: `name` (`"SaludOS"`), `short_name` (`"SOS"`), `start_url` (`"/"`), `display` (`"standalone"`), `theme_color` (`"#0F2C59"`), `background_color` (`"#F4F6F9"`) y una colección de iconos que incluye las resoluciones obligatorias `192x192` y `512x512`, así como una variante con propósito `maskable` (icono adaptativo para Android).
 
 #### 12.2: Servicio y Seguridad del Service Worker (Caja Negra e Integración)
 
@@ -568,7 +568,7 @@ Este archivo contiene la suite `TestPWA`, dedicada a validar la infraestructura 
 
 ***
 
-### 13. Archivo: `backend/test_checkin.py`
+### 13. Archivo: `backend/tests/test_checkin.py`
 
 Este archivo contiene las pruebas del check-in diario «Estoy bien». Comprueba la creación y validación del check-in, su configuración por parte del paciente, la información que recibe el supervisor, el sistema de avisos cuando el check-in no se realiza y los casos límite relacionados con fechas, horas y aislamiento entre pacientes. Todas las pruebas utilizan una base de datos SQLite en memoria mediante BaseTest.
 
@@ -717,8 +717,36 @@ Pruebas unitarias y de integración para `frontend/static/alarmas_nativas.js` ej
 
 ---
 
+### 15. Archivo: `backend/tests/test_notificaciones.py` (30 tests)
+Cubre el ciclo completo de notificaciones push (FCM), preferencias por usuario y el endpoint periódico `/interno/tick` (riesgos 3.30 y 3.33).
+* **Registro y limpieza de dispositivos:** `test_registro_dispositivo_sin_sesion_da_401`, `test_registro_dispositivo_token_invalido_da_400`, `test_registro_dispositivo_exitoso`, `test_registro_dispositivo_reasigna_token_existente`, `test_desregistro_dispositivo_por_token`, `test_desregistro_todos_dispositivos_usuario`, `test_limpieza_token_invalido_fcm`.
+* **Envío SOS y alertas:** `test_enviar_a_usuario_sin_dispositivos_devuelve_cero`, `test_enviar_a_usuario_con_dispositivo_registrado`, `test_enviar_a_supervisores_de_paciente_vinculado`, `test_enviar_a_supervisores_paciente_sin_supervisores`, `test_sos_dispara_push_a_supervisores`, `test_sos_repetido_no_duplica_push`, `test_sos_devuelve_dispositivos_notificados_cero`, `test_atender_alerta_envia_push_al_paciente`.
+* **Tick periódico, idempotencia y privacidad:** `test_tick_sin_token_da_403`, `test_tick_token_incorrecto_da_403`, `test_tick_token_correcto_devuelve_200`, `test_idempotencia_helpers_ya_avisado`, `test_toma_sin_confirmar_15_minutos_aviso_unico`, `test_toma_sin_confirmar_con_cero_dispositivos_no_marca_avisado`, `test_toma_sin_confirmar_cuerpo_generico_sin_datos_medicos`.
+* **Preferencias de notificación (HU 45):** `test_obtener_preferencias_sin_sesion_da_401`, `test_obtener_preferencias_por_defecto_todo_true`, `test_actualizar_preferencias_sin_sesion_da_401`, `test_actualizar_preferencias_cuerpo_invalido_da_400`, `test_actualizar_preferencias_exitoso`, `test_actualizar_preferencias_sos_no_se_desactiva_nunca`, `test_envio_respeta_preferencias_desactivadas`, `test_envio_con_dos_supervisores_respeta_preferencias_individuales`.
+
+### 16. Archivo: `backend/tests/test_backup_pg.py` (22 tests)
+Valida el script `backend/backup_pg.py` de copias de seguridad y restauración para PostgreSQL (HU 9 y riesgo 3.44): formato de nombre con fecha, ejecución de `pg_dump --format=custom`, generación y comprobación de recuentos `.recuentos.json`, verificación con `pg_restore --list`, rotación con `--conservar`, rechazo de restauración sobre producción sin `--forzar`, y prueba de ida y vuelta contra PostgreSQL real cuando `TEST_DATABASE_URL` y `PG_BIN` están disponibles.
+
+### 17. Archivo: `backend/tests/test_config_bd.py` (21 tests)
+Comprueba `backend/config_bd.py`: normalización de URLs de PostgreSQL (`postgres://` → `postgresql://`), selección de opciones de pool del motor, enmascaramiento de contraseñas en logs (`describir_url`) y detección de bases en memoria (`es_memoria`).
+
+### 18. Archivo: `backend/tests/test_entorno_tests.py` (8 tests)
+Valida `backend/tests/entorno_tests.py`: uso por defecto de SQLite en memoria, aceptación de PostgreSQL local de pruebas, rechazo de bases remotas o de producción sin exponer contraseñas, y configuración de zona UTC en PostgreSQL (riesgo 3.27).
+
+### 19. Archivo: `backend/tests/test_migraciones.py` (7 tests)
+Comprueba `backend/migraciones.py` y las migraciones Alembic: creación de esquema desde cero, coherencia con `models.py`, idempotencia al aplicar dos veces, marcado de base existente sin perder datos y relleno de `username` para registros previos.
+
+### 20. Archivo: `backend/tests/test_migrar_sqlite_a_postgres.py` (17 tests)
+Valida `backend/migrar_sqlite_a_postgres.py`: copia íntegra de tablas conservando booleanos y fechas, apertura del origen en solo lectura, rechazo de destinos no vacíos, reversión transaccional si fallan recuentos o hay errores, modo simulacro, seguridad ante credenciales y ajuste de secuencias en PostgreSQL.
+
+---
+
 ## 3. Ejecución y comprobación automática
 
-*   **En local:** desde la carpeta `backend`, con `python -m unittest -v`. Antes conviene hacer una copia con `python backup_bd.py`. En Windows hace falta tener instalado el paquete `tzdata` (`pip install -r backend/requirements.txt`).
-*   **En GitHub Actions:** el flujo `.github/workflows/ci.yml` ejecuta todos los tests con `unittest discover` y mide la cobertura, que debe ser como mínimo del 60 %. El resultado se consulta en la pestaña *Actions* del repositorio.
-*   **Pruebas de JavaScript:** el código del navegador no tiene tests automáticos. Se revisa con ESLint (regla `no-undef` como error, ejecutada también en el CI) y con la lista de pruebas manuales de `doc/PRUEBAS_MANUALES.md`, que se repite antes de cada entrega.
+*   **Batería completa (321 pruebas automáticas en `backend/tests/`):** desde la carpeta `backend`, con `python -m unittest discover -v`. Antes conviene hacer una copia con `python backup_bd.py`. En Windows hace falta tener instalado el paquete `tzdata` (`pip install -r backend/requirements.txt`).
+*   **En GitHub Actions (CI):** el flujo `.github/workflows/ci.yml` ejecuta toda la batería en dos trabajos:
+    1. `tests-python`: SQLite en memoria con cobertura mínima del 60 %.
+    2. `tests-postgres`: servicio PostgreSQL 16 real, comprobando `flask --app app db upgrade`, `flask --app app db check` y la batería completa de tests (incluida la concurrencia básica sobre PostgreSQL).
+*   **Latencia, concurrencia y JavaScript:**
+    - *JavaScript:* la lógica del navegador se valida estáticamente en CI con ESLint (`no-undef` como error) y la lógica de `alarmas_nativas.js` cuenta además con 34 pruebas unitarias automatizadas en `test_alarmas_nativas.py`.
+    - *Concurrencia y latencia:* la concurrencia de escritura en base de datos se valida en `tests-postgres` sobre PostgreSQL 16 (y en `test_p5.py` para SQLite), mientras que la latencia en dispositivo real, red móvil y UI se verifica mediante la lista de comprobaciones de [doc/PRUEBAS_MANUALES.md](https://github.com/acueva03/PROYECTO-APP-SALUD/blob/main/doc/PRUEBAS_MANUALES.md) antes de cada entrega.

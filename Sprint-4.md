@@ -49,7 +49,7 @@ Versión 4 de la [Definición de Terminado](Definición-de-Terminado).
 - *Cronjob de alertas.* Se configuró un endpoint /interno/tick llamado cada minuto para evaluar y notificar sobre tomas sin confirmar (más de 15 min) y check-ins perdidos.
 
 ### E. Alarmas nativas y Check-in diario (Paciente)
-- *Alarmas con pantalla bloqueada.* Usando notificaciones locales del sistema operativo, las alarmas de medicación suenan y vibran aunque la app esté cerrada o el dispositivo bloqueado, superando el mayor riesgo de diseño previo (riesgo 3.12).
+- *Alarmas con pantalla bloqueada (en curso / pendiente de validación final en móvil real, HU 38).* Se ha preparado la integración de notificaciones locales del sistema operativo (`alarmas_nativas.js` y proyecto Capacitor Android) para que las alarmas puedan sonar y vibrar con la app cerrada o la pantalla bloqueada. Queda pendiente la validación final en dispositivo Android físico para dar por mitigado por completo el riesgo 3.12, por lo que la HU 38 permanece en estado `[PENDIENTE]` en el backlog.
 - *Funcionalidad "Estoy bien".* Una función preventiva que complementa al botón SOS al detectar situaciones en las que el paciente no puede pedir ayuda. Se añadió una tarjeta en el panel del paciente para realizar un check-in diario antes de una hora límite configurable, pulsando un botón grande en su pantalla principal. El supervisor ve en su panel el estado de hoy y el historial de los últimos 14 días de cada paciente, y recibe una notificación push si el check-in no se realiza a tiempo.
 
 ### F. Historias de usuario y Documentación
@@ -87,7 +87,7 @@ El incremento añade al producto: un sistema desplegado en internet accesible gl
 
 **Qué ha ido bien**
 - **Liberación de la dependencia del PC local.** Ya no es necesario que paciente y supervisor compartan la misma red WiFi o equipo; la base de datos PostgreSQL en internet permite supervisión a kilómetros de distancia.
-- **El riesgo 3.12 está mitigado.** Las alarmas de los pacientes por fin suenan de manera confiable con la pantalla bloqueada, dándole verdadero valor a la aplicación.
+- **Base preparada para mitigar el riesgo 3.12.** Se ha integrado el módulo de alarmas nativas locales (`alarmas_nativas.js` y sus 34 pruebas unitarias), dejando lista la infraestructura para que suenen con la pantalla bloqueada a falta de completar la validación final en dispositivo Android real (HU 38 `[PENDIENTE]`).
 - **La funcionalidad Check-in aporta tranquilidad extra.** El sistema proactivo ha gustado mucho porque avisa al supervisor de una posible caída o problema grave aunque el paciente no haya podido pulsar el SOS.
 
 **Qué hay que mejorar**

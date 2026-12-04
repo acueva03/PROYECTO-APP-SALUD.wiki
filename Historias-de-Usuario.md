@@ -47,6 +47,20 @@ El MVP de **SaludOS** garantiza el flujo completo de seguridad y medicación bá
 | HU 38, 39 | HU 36, 37 | Las alarmas nativas y las notificaciones push requieren servidor en la nube y app instalable. |
 | HU 47 | HU 46 | El aviso por ausencia de check-in depende de la funcionalidad de check-in diario. |
 
+### Tabla de equivalencia de IDs (Sprints 0–4 y bloques)
+
+Para mantener la trazabilidad entre los documentos de Sprint, las revisiones RTF y el Product Backlog unificado (`1`–`47`):
+
+| Nomenclatura anterior / bloque | IDs en `Historias-de-Usuario.md` | Alcance |
+|---|---|---|
+| Bloque A (Sistema de Alertas) | HU 1 – HU 4, HU 24 – HU 25, HU 33, HU 35 | SOS, panel en tiempo real, atención y duplicados |
+| Bloque B (Persistencia y Alarmas) | HU 5 – HU 10, HU 21, HU 26 – HU 28 | BD, copias de seguridad, motor de alarmas y reloj |
+| Bloque C (Salud y Vínculos) | HU 11 – HU 18, HU 29 – HU 32, HU 41 – HU 42 | Peso, tomas, adherencia, ficha médica y vinculación |
+| Bloque D (Interfaz y Cuentas) | HU 19 – HU 20, HU 22 – HU 23, HU 34 | Pantalla inicial, registro, login y accesibilidad |
+| Bloque FG / Sprint 4 (`HU-A1..D2`) | HU 36 – HU 40, HU 43 – HU 47 | Nube, app instalable, alarmas nativas, push, preferencias y check-in |
+
+> **Nota sobre tareas técnicas de infraestructura (`36`, `37`, `40`):** Las historias 36 (Base de datos en la nube), 37 (Aplicación instalable) y 40 (Nombre y logo) corresponden a tareas técnicas/arquitectónicas habilitadoras del Sprint 4 y se mantienen numeradas en el índice para conservar las referencias cruzadas con `Sprint-4.md` y el Plan RSGR.
+
 ---
  
 ## Índice de historias
@@ -362,21 +376,21 @@ El MVP de **SaludOS** garantiza el flujo completo de seguridad y medicación bá
  
 ### Historia 12. Alarmas que se repiten solas
  
-**[COMPLETADA] 12. Como usuario, quiero configurar alarmas que se repitan solas (como recordar beber agua cada 2 horas) para recibir avisos periódicos.**
+**[COMPLETADA] 12. Como usuario dependiente, quiero configurar alarmas que se repitan automáticamente de forma diaria o en días concretos de la semana para recibir avisos periódicos sin recrearlos.**
  
 **Descripción (justificación INVEST):**
-* **Independiente:** amplía el modelo de alarmas como un flujo propio de periodicidad por intervalo o frecuencia, pudiendo probarse de forma autónoma sobre el motor de avisos.
-* **Negociable:** fija la capacidad de programar avisos repetitivos sin recrearlos manualmente, pero deja abiertos los intervalos disponibles y la forma de configurarlos en el formulario.
-* **Valiosa:** facilita la constancia en hábitos saludables y pautas médicas frecuentes sin obligar al usuario a programar una alarma nueva tras cada aviso.
-* **Estimable:** el esfuerzo se concentra en los campos de repetición del formulario, el almacenamiento del intervalo y el cálculo de los siguientes disparos mientras la alarma siga activa.
-* **Pequeña:** se limita a gestionar la repetición automática de alarmas activas dentro de la lógica ya conocida de recordatorios.
-* **Testable:** se verifica creando una alarma periódica, comprobando que aparece listada, que dispara sucesivos avisos al cumplirse el intervalo y que deja de sonar al desactivarla.
+* **Independiente:** amplía el modelo de alarmas con un patrón de repetición diaria o por días de la semana, pudiendo probarse de forma autónoma sobre el motor de avisos.
+* **Negociable:** fija la capacidad de programar avisos repetitivos por días sin recrearlos manualmente (los intervalos arbitrarios por horas, como «cada 2 horas», quedan fuera del alcance actual como mejora futura).
+* **Valiosa:** facilita la constancia en pautas médicas diarias o semanales sin obligar al usuario a programar una alarma nueva tras cada aviso.
+* **Estimable:** el esfuerzo se concentra en los selectores de repetición del formulario, el almacenamiento de los días (`dias_semana`) y el cálculo del siguiente disparo mientras la alarma siga activa.
+* **Pequeña:** se limita a gestionar la repetición automática (una sola vez, diaria o días concretos de la semana) dentro de la lógica ya conocida de recordatorios.
+* **Testable:** se verifica creando una alarma diaria o por días de la semana, comprobando que aparece listada, que se reprograma tras sonar y que deja de dispararse al desactivarla.
 
 **Criterios de aceptación:**
-* El usuario debe poder crear una alarma indicando su descripción y el intervalo de tiempo con el que desea que se repita.
-* La aplicación debe generar automáticamente un aviso cada vez que se cumpla el intervalo configurado.
-* El usuario debe poder consultar las alarmas periódicas que ha creado.
-* El usuario debe poder activar y desactivar estas alarmas para controlar cuándo desea recibir los avisos.
+* El usuario debe poder crear una alarma indicando su descripción, hora y patrón de repetición (una vez, todos los días o días concretos de la semana).
+* La aplicación debe reprogramar automáticamente el siguiente aviso conforme al patrón configurado mientras la alarma siga activa.
+* El usuario debe poder consultar, activar y desactivar estas alarmas para controlar cuándo desea recibir los avisos.
+* *(Alcance acordado tras RTF)*: la repetición por intervalos arbitrarios de horas dentro del mismo día no forma parte de esta versión y se contempla como mejora futura.
 
 **Tamaño:** MEDIANO (Su dificultad es moderada: además del formulario y la persistencia del patrón de repetición, requiere calcular y controlar los sucesivos disparos sin solapamientos mientras la alarma permanezca activa.)
  
@@ -447,7 +461,7 @@ El MVP de **SaludOS** garantiza el flujo completo de seguridad y medicación bá
 * El usuario supervisor debe poder consultar el historial de medicación del familiar dependiente que tenga vinculado a su cuenta.
 * El sistema debe mostrar los registros correspondientes a los últimos 14 días.
 * Cada registro debe indicar la fecha, la hora y el estado de la toma (confirmada o sin confirmar).
-* La adherencia diaria se calcula con la fórmula: $\text{Adherencia (\%)} = \frac{\text{Tomas confirmadas en el día}}{\text{Total de tomas programadas ya disparadas ese día}} \times 100$ (excluyendo tomas futuras aún no sonadas; si el denominador es 0, no se penaliza el día).
+* La adherencia diaria se calcula con la fórmula: $\text{Adherencia (\%)} = \frac{\text{Tomas confirmadas en el día}}{\text{Total de tomas programadas cuya hora ya venció ese día}} \times 100$ (incluyendo como no confirmadas las tomas pendientes e incidencias de alarma no sonada `ALARMA_NO_SONO`, y excluyendo tomas futuras cuya hora aún no ha llegado; si el denominador es 0, no se penaliza el día).
 * La aplicación debe mostrar una gráfica que represente la evolución diaria de la adherencia a la medicación.
 
 **Tamaño:** GRANDE (Su dificultad es alta porque exige agregar y cruzar registros históricos de los últimos 14 días en el backend, calcular porcentajes diarios consistentes y representarlos en una gráfica interactiva protegida por control de vínculos.)
@@ -928,9 +942,9 @@ El MVP de **SaludOS** garantiza el flujo completo de seguridad y medicación bá
  
 ---
  
-### Historia 36. Base de datos en la nube
+### Historia 36. Base de datos en la nube *(Tarea técnica / infraestructura)*
  
-**[COMPLETADA] 36. Como usuario/paciente, quiero que mis alarmas, alertas y datos estén guardados en una base de datos en un servidor en la nube siempre disponible, para no perderlos si cambio de dispositivo y asegurar que mis avisos lleguen siempre.**
+**[COMPLETADA] 36. Como usuario dependiente o supervisor, quiero que mis alarmas, alertas y datos estén guardados en una base de datos en un servidor en la nube siempre disponible, para no perderlos si cambio de dispositivo y asegurar que mis avisos lleguen siempre.**
  
 **Descripción (justificación INVEST):**
 * **Independiente:** migra el despliegue y la capa de almacenamiento hacia un entorno en la nube siempre disponible sin depender de cambios en las pantallas funcionales, pudiendo validarse con pruebas de conexión y despliegue.
@@ -951,9 +965,9 @@ El MVP de **SaludOS** garantiza el flujo completo de seguridad y medicación bá
  
 ---
  
-### Historia 37. Aplicación instalable
+### Historia 37. Aplicación instalable *(Tarea técnica / infraestructura)*
  
-**[COMPLETADA] 37. Como usuario/paciente, quiero instalar la aplicación en mi móvil y abrirla desde un icono a pantalla completa como una app más, para tenerla siempre a mano y usarla sin depender del navegador.**
+**[COMPLETADA] 37. Como usuario dependiente o supervisor, quiero instalar la aplicación en mi móvil y abrirla desde un icono a pantalla completa como una app más, para tenerla siempre a mano y usarla sin depender del navegador.**
  
 **Descripción (justificación INVEST):**
 * **Independiente:** empaqueta la aplicación web existente como aplicación instalable (PWA y contenedor móvil) sin reescribir la lógica de negocio del backend ni de las pantallas.
@@ -1022,9 +1036,9 @@ El MVP de **SaludOS** garantiza el flujo completo de seguridad y medicación bá
  
 ---
  
-### Historia 40. Nombre y logo de la aplicación
+### Historia 40. Nombre y logo de la aplicación *(Tarea técnica / identidad visual)*
  
-**[COMPLETADA] 40. Como usuario, quiero ver el nombre y el logo de la aplicación en sus pantallas y en su icono, para reconocerla fácilmente y confiar en ella.**
+**[COMPLETADA] 40. Como usuario dependiente o supervisor, quiero ver el nombre y el logo de la aplicación en sus pantallas y en su icono, para reconocerla fácilmente y confiar en ella.**
  
 **Descripción (justificación INVEST):**
 * **Independiente:** aplica la identidad visual y los recursos gráficos de marca sobre las plantillas y el manifiesto de la aplicación sin depender ni alterar ninguna lógica de negocio.
