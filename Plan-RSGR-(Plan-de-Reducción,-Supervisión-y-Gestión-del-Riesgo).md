@@ -49,7 +49,7 @@ Extrayendo los datos de la Matriz SQAS-SEI de la Fase 1, los riesgos más inmine
 | **3.41** | (R59) Aplicación móvil en blanco o con el SOS inutilizable. | **H** | Implementado parcialmente (pantalla `/offline` servida por Service Worker con llamada directa al 112; pendiente APK Capacitor de P3) |
 | **3.42** | (R60) Usuarios de iPhone sin cobertura completa. | **H** | Parcialmente implementado (PWA instalable completada para iOS con manifest y metaetiquetas; soporte offline activo; push con app cerrada reservado a Android) |
 | **3.43** | (R61) Datos de salud alojados fuera de la UE o sin garantías. | **H** | Pendiente (Sprint 4) |
-| **3.44** | (R62) Copias de seguridad que dejan de funcionar con PostgreSQL. | **H** | Pendiente (Sprint 4) |
+| **3.44** | (R62) Copias de seguridad que dejan de funcionar con PostgreSQL. | **H** | Parcialmente implementado (`backend/backup_pg.py` y 21 tests unitarios en `test_backup_pg.py`; pendiente ensayo real contra PostgreSQL) |
 | **3.45** | (R63) Caché de la PWA con datos antiguos. | **H** | Implementado (Service Worker con `CACHE_VERSION`, exclusión de `/api/*`, página `/offline` y tests en `test_pwa.py`) |
  
 ---
@@ -124,7 +124,7 @@ Extrayendo los datos de la Matriz SQAS-SEI de la Fase 1, los riesgos más inmine
 ### Riesgo 3.14: Borrado accidental de una alarma de medicación
 * **3.14.1 Reducción:** El `confirm()` del navegador se sustituirá por un diálogo propio con botones grandes y el nombre y la dosis en el texto («Vas a eliminar la alarma de Paracetamol 500 mg»). Para alarmas con dosis, «Desactivar» será la acción destacada y «Eliminar» quedará en segundo plano. En el servidor se pasará a **borrado lógico** (columna `eliminada`), de modo que se pueda recuperar. La columna se añadirá en `models.py` y en `actualizar_columnas()` en el mismo cambio (ver 3.19).
 * **3.14.2 Supervisión:** Prueba con usuarios de la tercera edad (ligada al riesgo 3.10) pidiéndoles eliminar y recuperar una alarma. Un test comprobará que un usuario no puede borrar la alarma de otro (debe dar 403); ya existe en `test_p5.py` (`test_alarma_ajena_403`).
-* **3.14.3 Gestión:** Cuando el paciente elimine una alarma de medicación, el supervisor verá en su panel «Alarma X eliminada por el paciente» y podrá restaurarla desde la papelera.
+* **3.14.3 Gestión:** Cuando el paciente elimine una alarma de medicación, el supervisor verá en su panel «Alarma X eliminada por el paciente» y, como excepción explícita recogida en la historia 26, podrá restaurarla desde la papelera; al hacerlo, se notificará al paciente de que la alarma ha sido restaurada por su supervisor.
 
 ### Riesgo 3.15: Secretos y credenciales débiles en el código
 * **3.15.1 Reducción:** `SECRET_KEY` se leerá de una variable de entorno (`os.environ`) y el fichero `.env` irá en `.gitignore` (ya incluido). Se activarán `SESSION_COOKIE_SAMESITE = 'Lax'` y, en producción, `SESSION_COOKIE_SECURE`. El login limitará los intentos (por ejemplo, 5 fallos y espera de 1 minuto). La contraseña `1234` quedará documentada como solo para pruebas (`seed.py`) y se cambiará antes de cualquier despliegue.
@@ -272,8 +272,8 @@ Extrayendo los datos de la Matriz SQAS-SEI de la Fase 1, los riesgos más inmine
 * **3.43.3 Gestión:** Si se descubre que los datos están alojados fuera de la UE o sin garantías, se migran a una región de la UE y, si hubo exposición de datos, se aplica el protocolo del riesgo 3.23.3.
 
 ### Riesgo 3.44: Copias de seguridad que dejan de funcionar con PostgreSQL
-* **3.44.1 Reducción:** `backup_bd.py` copia el archivo SQLite, así que se reescribirá (o se añadirá `backup_pg.py`) para usar `pg_dump --format=custom` hacia una carpeta fuera del repositorio. Se documentará cómo restaurar con `pg_restore` y qué retención de copias automáticas ofrece el proveedor.
-* **3.44.2 Supervisión:** Se probará una restauración en una base de pruebas y se comprobarán el tamaño y la fecha de cada copia nueva (igual que en 3.9.2).
+* **3.44.1 Reducción:** Implementado `backend/backup_pg.py`, que realiza copias con `pg_dump --format=custom`, guarda recuentos en `.recuentos.json`, verifica la legibilidad con `pg_restore --list`, aplica rotación (`--conservar`) y permite restaurar en transacción única (`--restaurar` / `--forzar`) comprobando el recuento de filas por tabla (documentado en `Despliegue.md` y `README.md`).
+* **3.44.2 Supervisión:** **Señal:** ejecución de `backend/tests/test_backup_pg.py` (21 tests unitarios simulados en verde) y prueba manual de copia y restauración en `PRUEBAS_MANUALES.md`. **Umbral:** 0 fallos en tests unitarios y ensayo real de ida y vuelta sobre PostgreSQL ejecutado con éxito (actualmente `TestIdaYVueltaConPostgreSQL` pendiente de ejecución contra instancia PostgreSQL real). **Responsable:** Equipo de Desarrollo.
 * **3.44.3 Gestión:** Si una copia está vacía o dañada, se usa la anterior o la copia automática del proveedor y se restaura con `pg_restore`. Después se pide a los supervisores que verifiquen el estado de sus dependientes (como en 3.9.3).
 
 ### Riesgo 3.45: Caché de la PWA con datos antiguos

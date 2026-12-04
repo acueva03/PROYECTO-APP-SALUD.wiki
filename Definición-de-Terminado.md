@@ -17,6 +17,11 @@ Todo el equipo comparte esta definición. Un elemento del Product Backlog solo s
 - Respeta la accesibilidad (historia 23).
 - El documento de riesgos refleja su estado.
 
+## Versión 4 (Sprint 4), añade
+- Comprobado en móviles reales (notificaciones push con la app cerrada, alarmas locales con pantalla bloqueada cuando aplique, y check-in diario alertando al supervisor).
+- Todas las historias del sprint cumplen y están documentadas bajo el criterio INVEST.
+- Las pruebas automáticas y la integración continua pasan sin errores tras los cambios.
+
 Versión 4 (Sprint 4), añade
 
 * La historia está bien redactada (criterios INVEST) y tiene al menos 2 criterios de aceptación.

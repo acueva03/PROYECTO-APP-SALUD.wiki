@@ -231,7 +231,7 @@ Funciones puras, sin base de datos ni rutas. Cubren el Riesgo 3.13.2. Los casos 
 
 ### 5. Archivo: `backend/test_esquema.py`
 
-Prueba la función `comprobar_esquema()` (`backend/esquema.py`), que se ejecuta al arrancar la aplicación y compara las tablas y columnas de `models.py` con las de la base de datos real (Riesgos 3.19 y 3.26).
+Prueba la función `comprobar_esquema()` (`backend/esquema.py`), que se ejecuta al arrancar la aplicación y compara las tablas y columnas de `models.py` con las de la base de datos real (Riesgos 3.19 y 3.27).
 
 - **`test_esquema_correcto`:**
   - **Objetivo:** Verificar que no hay falsos positivos.

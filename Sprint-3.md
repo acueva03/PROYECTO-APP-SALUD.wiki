@@ -70,7 +70,7 @@ Además: cierre de los riesgos del Plan RSGR (3.12 a 3.20) y aislamiento de las 
 
 * **Panel "Ajustes de visualización".** El paciente puede cambiar el tamaño de letra (A− / A / A+), activar el modo de alto contraste y el modo oscuro, y reducir las animaciones mediante un interruptor propio. Los ajustes se guardan en el navegador y en el usuario, para que viajen entre dispositivos.
 * **Voz y lectores de pantalla.** Las alarmas se leen en voz alta (por ejemplo, "Es hora de tomar Paracetamol 500 mg"). Se han añadido `aria-live`, gestión del foco al abrir el aviso, etiquetas en los campos y estados que no dependen solo del color (icono y texto).
-* **Elementos táctiles y SOS accidental.** Los botones pequeños tienen un tamaño mínimo de 44×44 px y el SOS incorpora una cuenta atrás con opción de cancelar, sin retrasar el envío si nadie cancela.
+* **Elementos táctiles.** Los botones pequeños tienen un tamaño mínimo de 44×44 px para facilitar la pulsación a personas mayores (la cancelación con cuenta atrás del SOS —HU 33— queda pendiente para un sprint posterior).
 
 ### E. Gráficos y funcionalidades nuevas
 
@@ -145,7 +145,7 @@ El incremento añade al producto del Sprint 2: registro de usuarios y vinculaci�
 
 * **Los usuarios se registran y se vinculan desde la aplicación.** Ya no hacen falta datos de prueba (`seed.py`): cada persona crea su cuenta y el paciente decide quién puede supervisarlo mediante un código o un QR de un solo uso. Además, aunque se cierre la aplicación los datos quedan registrados.
 * **El supervisor puede atender a varios pacientes.** El panel muestra un resumen por paciente y una vista detallada con alertas, medicación, salud y ficha médica, y ninguna alerta se pierde aunque haya varios SOS a la vez.
-* **La aplicación es más accesible y mejor organizada.** Letra ajustable, alto contraste, modo oscuro, lectura en voz alta de las alarmas, botones táctiles más grandes y protección frente a SOS accidentales. Además, se ha modificado la vista previa de la aplicación para que esté mejor organizada.
+* **La aplicación es más accesible y mejor organizada.** Letra ajustable, alto contraste, modo oscuro, lectura en voz alta de las alarmas y botones táctiles más grandes. Además, se ha modificado la vista previa de la aplicación para que esté mejor organizada.
 * **Aplicación más segura y fiable.** Clave secreta fuera del código, límite de intentos, sesiones de 30 días con aviso al caducar, borrado lógico de alarmas y pruebas que ya no ponen en riesgo la base de datos real.
 * **El supervisor puede consultar la evolución de salud de sus pacientes** (peso y adherencia a la medicación) en modo solo lectura.
 * **Mayor control de calidad.** Hay integración continua con pruebas y ESLint, una guía de pruebas manuales y un documento de riesgos actualizado y revisado.

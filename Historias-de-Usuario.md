@@ -11,6 +11,7 @@ En este apartado de la Wiki se recogen las historias de usuario del proyecto. To
 | Elemento | Significado |
 |---|---|
 | **[COMPLETADA]** | La historia cumple todos sus criterios de aceptación. |
+| **[PARCIAL]** | La implementación principal y sus pruebas unitarias están listas, pero falta una validación o ensayo final en entorno real. |
 | **[PENDIENTE]** | La historia aún no está desarrollada (Product Backlog). |
 | **Prioridad** | MUY ALTA, ALTA, MEDIA y BAJA. |
 | **Tamaño** | PEQUEÑO, MEDIANO y GRANDE. |
@@ -60,7 +61,7 @@ El MVP de **SaludOS** garantiza el flujo completo de seguridad y medicación bá
 | 6 | Alarma a la hora programada | Completada | Grande | Muy alta |
 | 7 | Activar y desactivar alarmas | Completada | Mediano | Media |
 | 8 | Consultar alarmas programadas | Completada | Pequeño | Media |
-| 9 | Copias de seguridad periódicas | Completada | Pequeño | Alta |
+| 9 | Copias de seguridad periódicas | Parcial | Pequeño | Alta |
 | 10 | Advertencia de reloj desajustado | Completada | Pequeño | Alta |
 | 11 | Registro de peso y estadísticas | Completada | Mediano | Media |
 | 12 | Alarmas que se repiten solas | Completada | Mediano | Alta |
@@ -95,7 +96,7 @@ El MVP de **SaludOS** garantiza el flujo completo de seguridad y medicación bá
 | 41 | Modificar la ficha médica | Completada | Pequeño | Media |
 | 42 | Desvincular a un supervisor | Completada | Pequeño | Alta |
 | 43 | Vincularse desde el móvil | Completada | Mediano | Alta |
-| 44 | Aviso de toma sin confirmar (15 min) | Completada | Mediano | Media |
+| 44 | Aviso de toma sin confirmar (15 min) | Completada | Mediano | Alta |
 | 45 | Elegir qué notificaciones recibo | Completada | Pequeño | Baja |
 | 46 | Check-in diario «Estoy bien» | Completada | Mediano | Alta |
 | 47 | Aviso de check-in no realizado | Completada | Mediano | Alta |
@@ -289,7 +290,9 @@ El MVP de **SaludOS** garantiza el flujo completo de seguridad y medicación bá
  
 ### Historia 9. Copias de seguridad periódicas
  
-**[COMPLETADA] 9. Como usuario, quiero que mis datos de salud, alarmas y configuración estén respaldados periódicamente para no perder mi historial médico ni mis rutinas en caso de un fallo crítico del sistema.**
+**[PARCIAL] 9. Como usuario, quiero que mis datos de salud, alarmas y configuración estén respaldados periódicamente para no perder mi historial médico ni mis rutinas en caso de un fallo crítico del sistema.**
+ 
+> **Nota de estado (`[PARCIAL]`):** El script `backend/backup_pg.py` (`pg_dump --format=custom`, recuentos `.recuentos.json`, `pg_restore --list`, rotación `--conservar` y restauración en transacción única) y sus 21 pruebas unitarias (`backend/tests/test_backup_pg.py`) ya están implementados. Únicamente queda pendiente ejecutar el ensayo real de copia y restauración contra una base de datos PostgreSQL.
  
 **Descripción (justificación INVEST):**
 * **Independiente:** es un proceso interno de respaldo sobre la base de datos que opera al margen de la interfaz de usuario y se ejecuta y prueba de forma autónoma.
@@ -695,15 +698,16 @@ El MVP de **SaludOS** garantiza el flujo completo de seguridad y medicación bá
  
 **Descripción (justificación INVEST):**
 * **Independiente:** aplica una comprobación de propiedad en las operaciones de modificación, activación y borrado de alarmas, pudiendo probarse de forma autónoma con dos cuentas distintas en los tests.
-* **Negociable:** fija el principio de que solo el propietario puede alterar sus alarmas, pero deja abierto cómo se estructuran los decoradores o comprobaciones de autorización en el backend.
-* **Valiosa:** protege la continuidad del tratamiento médico del paciente frente a cambios accidentales o no autorizados por parte de terceros, incluidos otros usuarios registrados.
-* **Estimable:** consiste en verificar que el identificador del usuario autenticado coincide con el propietario de la alarma en cada ruta de edición, conmutación o eliminación.
+* **Negociable:** fija el principio de que solo el propietario puede alterar sus alarmas (con la única excepción explícita de que un supervisor vinculado pueda restaurar una alarma eliminada por error, notificando al paciente), pero deja abierto cómo se estructuran los decoradores o comprobaciones de autorización en el backend.
+* **Valiosa:** protege la continuidad del tratamiento médico del paciente frente a cambios accidentales o no autorizados por parte de terceros, permitiendo a la vez recuperar alarmas borradas por descuido.
+* **Estimable:** consiste en verificar que el identificador del usuario autenticado coincide con el propietario de la alarma en cada ruta de edición, conmutación o eliminación, y restringir la restauración al propietario o a un supervisor vinculado con aviso al paciente.
 * **Pequeña:** es una regla de autorización uniforme aplicada a un conjunto acotado de endpoints de alarmas.
-* **Testable:** se comprueba intentando editar, activar/desactivar o eliminar la alarma de un usuario desde la sesión de otro usuario (incluso un supervisor vinculado) y verificando el rechazo y la integridad del registro.
+* **Testable:** se comprueba intentando editar, activar/desactivar o eliminar la alarma de un usuario desde la sesión de otro usuario (incluso un supervisor vinculado) y verificando el rechazo, así como comprobando que un supervisor vinculado puede restaurar una alarma eliminada lógicamente generando aviso al paciente.
 
 **Criterios de aceptación:**
 * Únicamente el usuario propietario de la alarma puede modificarla, activarla, desactivarla o eliminarla.
-* Cualquier intento de modificación o borrado por parte de otro usuario (incluido un supervisor vinculado) o sin sesión debe ser rechazado sin alterar la alarma.
+* Cualquier intento de edición, activación, desactivación o borrado por parte de otro usuario (incluido un supervisor vinculado) o sin sesión debe ser rechazado sin alterar la alarma.
+* **Excepción explícita de seguridad clínica (RSGR 3.14):** un supervisor vinculado puede **restaurar** una alarma de medicación que el paciente haya eliminado (borrado lógico), quedando registrado el cambio y mostrando un aviso visible al paciente de que la alarma ha sido restaurada por su supervisor.
 
 **Tamaño:** PEQUEÑO (Su dificultad es baja, ya que consiste en validar la propiedad de la alarma frente al usuario de la sesión en los endpoints de modificación y borrado.)
  
@@ -1079,7 +1083,7 @@ El MVP de **SaludOS** garantiza el flujo completo de seguridad y medicación bá
 
 **Criterios de aceptación:**
 * El paciente debe poder consultar el listado de supervisores actualmente vinculados y disponer de una opción para desvincular a cualquiera de ellos tras una confirmación explícita.
-* Al completarse la desvinculación, el supervisor pierde de inmediato el acceso a los datos e historiales del paciente (historias 15, 17 y 30), deja de recibir sus alertas (historias 2 y 39) y la pestaña correspondiente desaparece de su panel (historia 18).
+* Al completarse la desvinculación, el supervisor pierde de inmediato el acceso a los datos e historiales del paciente (historias 15, 17 y 30), deja de recibir sus alertas (historias 2 y 39), pierde la capacidad de restaurar alarmas eliminadas (historia 26) y la pestaña correspondiente desaparece de su panel (historia 18).
 * Si el supervisor desvinculado desea volver a seguir al paciente, deberá realizar una nueva vinculación con un código válido (historia 16).
 
 **Tamaño:** PEQUEÑO (Su dificultad es baja: implica listar los vínculos activos, confirmar la acción en la interfaz y eliminar la fila correspondiente de la tabla relacional en base de datos, propagándose el bloqueo automáticamente.)
@@ -1130,7 +1134,7 @@ El MVP de **SaludOS** garantiza el flujo completo de seguridad y medicación bá
 
 **Tamaño:** MEDIANO (Su dificultad es moderada: requiere implementar la evaluación periódica protegida en el servidor, calcular desfases temporales en UTC, garantizar idempotencia para no duplicar avisos y conectar con el envío Push.)
  
-**Prioridad:** MEDIA (Añade una capa de seguridad preventiva muy útil sobre las tomas, complementando las alertas manuales y de emergencia.)
+**Prioridad:** ALTA (Detectar a los 15 minutos que una toma crítica sigue sin confirmar protege directamente la salud del paciente, por lo que tiene la misma prioridad que el check-in diario de las historias 46 y 47.)
  
 ---
  

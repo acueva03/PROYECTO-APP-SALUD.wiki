@@ -14,7 +14,7 @@ Las modificaciones se basan en los puntos a mejorar del Sprint 3 (dependencia de
 | ID | Historia | Tamaño | Prioridad |
 |---|---|---|---|
 | 43 | Como supervisor, quiero vincularme con mi familiar desde mi propio móvil, para no depender de estar delante del mismo ordenador. | Mediano | Alta |
-| 44 | Como supervisor, quiero que me avisen si una toma lleva 15 minutos sin confirmar, para poder llamar a mi familiar. | Mediano | Media |
+| 44 | Como supervisor, quiero que me avisen si una toma lleva 15 minutos sin confirmar, para poder llamar a mi familiar. | Mediano | Alta |
 | 45 | Como usuario, quiero elegir qué notificaciones recibo (menos las de SOS), para no sentirme saturado. | Pequeño | Baja |
 | 46 | Como paciente, quiero pulsar «Estoy bien» una vez al día, para que mi familiar sepa que todo va bien sin tener que llamarme. | Mediano | Alta |
 | 47 | Como supervisor, quiero que me avisen si mi familiar no hace su check-in antes de su hora límite, para comprobar que está bien. | Mediano | Alta |
@@ -81,7 +81,7 @@ El incremento añade al producto: un sistema desplegado en internet accesible gl
 
 **Demostración:** Descarga e instalación del APK, inicio de sesión mediante la URL de producción, creación de una alarma y comprobación de sonido en segundo plano. Escaneo del QR con la cámara del teléfono y activación de un SOS notificando vía Push al móvil del supervisor cerrado. 
 
-**Historias terminadas:** HU-A1, HU-A2, HU-B1, HU-C1, HU-C2, HU-C3, HU-C4, HU-D1 y HU-D2.
+**Historias terminadas:** 36, 37, 39, 40, 43, 44, 45, 46 y 47 (correspondientes a los bloques anteriores HU-A1 a HU-D2; queda pendiente de validación final en dispositivo real la HU 38).
 
 **Product Backlog revisado:** El Product Owner valida las historias INVEST terminadas y prioriza los refinamientos técnicos pendientes.
 
