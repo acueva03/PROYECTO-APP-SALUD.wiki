@@ -109,7 +109,7 @@ El incremento añade a la aplicación del Sprint 1: usuarios reales con inicio d
 
 **Demostración:** inicio de sesión por rol, ciclo completo de una alarma (crear, sonar, confirmar o posponer), tomas sin confirmar en el panel del supervisor y gráficas de "Mi salud".
 
-**Historias terminadas:** 5, 6, 7, 8, 9, 11, 12, 14, 19, 21, 22, 25, 26, 27, 29, 30, 31 y 32.
+**Historias terminadas:** 6, 7, 8, 9, 11, 12, 14, 19, 21, 22, 25, 26, 27, 29, 30, 31 y 32.
 
 **No terminadas, vuelven al Product Backlog:** registro y vinculación desde la app (13), registro diario de sueño y ánimo (34) y notificaciones con la pantalla bloqueada (38). También quedan avisos en tiempo real, actividad reciente real y seguridad de despliegue.
 
