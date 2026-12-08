@@ -59,8 +59,6 @@ En general, el Sprint 0 nos ha servido para establecer las bases del proyecto y,
 3. Mantener el Daily Scrum para comunicar avances y dudas.
 
 ## 4. Review
-**Asistentes:** Equipo Scrum.
-
 **Elementos terminados:** al ser un sprint de preparación, ninguna historia de usuario.
 
 **Product Backlog revisado:** historias iniciales redactadas, pendientes de concretar y de hacer medibles sus criterios de aceptación. El Product Owner las prioriza para el Sprint Planning del Sprint 1.

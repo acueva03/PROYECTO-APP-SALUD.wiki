@@ -77,8 +77,6 @@ El incremento añade al producto: un sistema desplegado en internet accesible gl
 
 ## 4. Review
 
-**Asistentes:** Equipo Scrum y cliente.
-
 **Demostración:** Descarga e instalación del APK, inicio de sesión mediante la URL de producción, creación de una alarma y comprobación de sonido en segundo plano. Escaneo del QR con la cámara del teléfono y activación de un SOS notificando vía Push al móvil del supervisor cerrado. 
 
 **Historias terminadas:** 36, 37, 39, 40, 43, 44, 45, 46 y 47 (correspondientes a los bloques anteriores HU-A1 a HU-D2; queda pendiente de validación final en dispositivo real la HU 38).

@@ -133,8 +133,6 @@ El incremento añade al producto del Sprint 2: registro de usuarios y vinculaci�
 
 ## 4. Review
 
-**Asistentes:** Equipo Scrum y cliente.
-
 **Demostración:** registro y vinculación por código/QR, supervisión de varios pacientes con alertas simultáneas, ajustes de accesibilidad y gráficas de salud en el panel del supervisor.
 
 **Historias terminadas:** 10, 13, 15, 16, 17, 18, 23, 28, 41 y 42.

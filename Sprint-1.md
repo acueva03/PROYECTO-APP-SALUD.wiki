@@ -85,8 +85,6 @@ En general, hemos visto un gran cambio en la organización que ha sido muy posit
 3. Dedicar tiempo del sprint a corregir los puntos débiles detectados en la Review.
 
 ## 4. Review
-**Asistentes:** Equipo Scrum y cliente.
-
 **Demostración:** flujo completo de SOS (paciente → servidor → panel del supervisor → alerta atendida).
 
 **Historias terminadas:** 1, 2, 3, 4, 5, 20 y 24.
