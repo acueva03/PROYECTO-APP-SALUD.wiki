@@ -6,51 +6,51 @@ Extrayendo los datos de la Matriz SQAS-SEI de la Fase 1, los riesgos más inmine
  
 | ID | Riesgo Priorizado | Nivel | Estado |
 |---|---|---|---|
-| **3.1** | (R01) Corte de red móvil al emitir el SOS. | **IN** | Implementado (incluye pantalla offline con enlace directo a llamada 112) |
-| **3.2** | (R02) Bloqueo de concurrencia en la BBDD (SQLite). | **IN** | Implementado |
-| **3.3** | (R15) Error de zona horaria en la medicación. | **IN** | Implementado (UTC en `models.py`) |
-| **3.4** | (R17) El supervisor no se entera de la alerta visual. | **IN** | Implementado, salvo 3.4.3 (correo) |
-| **3.5** | (R04) Fuga de datos médicos cruzados. | **IN** | Implementado (3.5.3 corregido) |
-| **3.6** | (R14) Subestimación del tiempo del Sprint. | **H** | Continuo (proceso del equipo) |
-| **3.7** | (R03) Caída del hilo de alarmas. | **H** | Implementado |
-| **3.8** | (R09) Cierre accidental del panel del supervisor. | **H** | Implementado |
-| **3.9** | (R12) Pérdida de datos al reiniciar. | **H** | Implementado |
-| **3.10** | (R16) Falta de pruebas con usuarios reales. | **H** | Pendiente (sesión al final del Sprint) |
-| **3.11** | (R23) Fallo de persistencia de alarmas. | **H** | Implementado |
-| **3.12** | (R24) Alarmas que solo suenan con la pestaña abierta. | **IN** | Implementado (prueba 3.12.2 en móvil real completada) |
-| **3.13** | (R28) Reloj del dispositivo y fechas de alarmas repetitivas. | **IN** | Implementado |
-| **3.14** | (R29) Borrado accidental de una alarma de medicación. | **IN** | Implementado (incluida la interfaz 3.14.3 en el panel del supervisor) |
-| **3.15** | (R30) Secretos y credenciales débiles en el código. | **IN** | Implementado |
-| **3.16** | (R32) Confirmación en bloque de tomas. | **IN** | Implementado |
-| **3.17** | (R25) Sesión caducada tratada como «sin conexión». | **H** | Implementado |
-| **3.18** | (R26) Errores de JavaScript ocultos por `catch` genéricos. | **H** | Implementado |
-| **3.19** | (R27) Desajuste entre modelo y base de datos. | **H** | Implementado |
-| **3.20** | (R31) Datos médicos en GitHub. | **H** | Implementado |
-| **3.21** | (R36) Fuerza bruta del código de vinculación. | **IN** | En curso |
-| **3.22** | (R37) Supervisor no autorizado accede a datos de un paciente. | **IN** | Implementado |
-| **3.23** | (R39) Incumplimiento del RGPD (datos de salud). | **IN** | En curso |
-| **3.24** | (R40) Accesibilidad insuficiente para personas mayores. | **H** | Implementado en la pantalla del paciente (3.24.2: Lighthouse/axe hecho con axe-core; faltan las sesiones con usuarios, ligadas a 3.10) |
-| **3.25** | (R41) Pérdida de datos al migrar el esquema. | **H** | Implementado |
-| **3.26** | (R42) Tests que destruyen la base de datos real. | **IN** | Implementado |
-| **3.27** | (R43) Fallo al migrar de SQLite a PostgreSQL. | **IN** | Pendiente (Sprint 4) |
-| **3.28** | (R44) El servidor gratuito se «duerme». | **IN** | Pendiente (Sprint 4) |
-| **3.29** | (R45) Dependencia de servicios de terceros. | **H** | Pendiente (Sprint 4) |
-| **3.30** | (R46) Notificaciones push que no llegan o llegan tarde. | **IN** | Pendiente (Sprint 4) |
-| **3.31** | (R47) Alarmas nativas que no suenan o se retrasan. | **IN** | Pendiente (Sprint 4; continúa 3.12) |
-| **3.32** | (R48) Alarmas nativas mal programadas. | **IN** | Pendiente (Sprint 4) |
-| **3.33** | (R49) Datos médicos visibles en la pantalla de bloqueo. | **H** | Pendiente (Sprint 4) |
-| **3.34** | (R50) Avisos o datos para quien ya no debería recibirlos. | **H** | Pendiente (Sprint 4) |
-| **3.35** | (R51) Avisos duplicados o repetidos. | **H** | Pendiente (Sprint 4) |
-| **3.36** | (R52) La tarea periódica del servidor no se ejecuta. | **H** | Pendiente (Sprint 4) |
-| **3.37** | (R55) Falsa sensación de seguridad con el check-in. | **H** | Pendiente (Sprint 4) |
-| **3.38** | (R56) La cuenta atrás del SOS retrasa una emergencia real. | **H** | Pendiente (Sprint 4) |
-| **3.39** | (R57) Bloqueos entre paquetes de trabajo del sprint. | **H** | Continuo (proceso del equipo) |
-| **3.40** | (R58) Curva de aprendizaje de tecnologías nuevas. | **H** | Continuo (proceso del equipo) |
-| **3.41** | (R59) Aplicación móvil en blanco o con el SOS inutilizable. | **H** | Implementado parcialmente (pantalla `/offline` servida por Service Worker con llamada directa al 112; pendiente APK Capacitor de P3) |
-| **3.42** | (R60) Usuarios de iPhone sin cobertura completa. | **H** | Parcialmente implementado (PWA instalable completada para iOS con manifest y metaetiquetas; soporte offline activo; push con app cerrada reservado a Android) |
-| **3.43** | (R61) Datos de salud alojados fuera de la UE o sin garantías. | **H** | Pendiente (Sprint 4) |
-| **3.44** | (R62) Copias de seguridad que dejan de funcionar con PostgreSQL. | **H** | Parcialmente implementado (`backend/backup_pg.py` y 21 tests unitarios en `test_backup_pg.py`; pendiente ensayo real contra PostgreSQL) |
-| **3.45** | (R63) Caché de la PWA con datos antiguos. | **H** | Implementado (Service Worker con `CACHE_VERSION`, exclusión de `/api/*`, página `/offline` y tests en `test_pwa.py`) |
+| **3.1** | (R01) Corte de red móvil al emitir el SOS. | IN | Implementado (pantalla `/offline` con llamada directa al 112) |
+| **3.2** | (R02) Bloqueo de concurrencia en la BBDD (SQLite). | IN | Implementado (migrado a PostgreSQL en producción) |
+| **3.3** | (R15) Error de zona horaria en la medicación. | IN | Implementado (UTC en `models.py`) |
+| **3.4** | (R17) El supervisor no se entera de la alerta visual. | IN | Implementado (push FCM en `<10s` + aviso sonoro; pendiente 3.4.3 correo) |
+| **3.5** | (R04) Fuga de datos médicos cruzados. | IN | Implementado (3.5.3 corregido) |
+| **3.6** | (R14) Subestimación del tiempo del Sprint. | H | Continuo (proceso del equipo) |
+| **3.7** | (R03) Caída del hilo de alarmas. | H | Implementado |
+| **3.8** | (R09) Cierre accidental del panel del supervisor. | H | Implementado |
+| **3.9** | (R12) Pérdida de datos al reiniciar. | H | Implementado |
+| **3.10** | (R16) Falta de pruebas con usuarios reales. | H | Pendiente (sesión al final) |
+| **3.11** | (R23) Fallo de persistencia de alarmas. | H | Implementado |
+| **3.12** | (R24) Alarmas que solo suenan con la pestaña abierta. | IN | Implementado |
+| **3.13** | (R28) Reloj del dispositivo y fechas de alarmas repetitivas. | IN | Implementado |
+| **3.14** | (R29) Borrado accidental de una alarma de medicación. | IN | Implementado (incluida interfaz 3.14.3) |
+| **3.15** | (R30) Secretos y credenciales débiles en el código. | IN | Implementado (variables de entorno y Gunicorn) |
+| **3.16** | (R32) Confirmación en bloque de tomas. | IN | Implementado |
+| **3.17** | (R25) Sesión caducada tratada como «sin conexión». | H | Implementado (cookies de 30 días) |
+| **3.18** | (R26) Errores de JavaScript ocultos por catch genéricos. | H | Implementado |
+| **3.19** | (R27) Desajuste entre modelo y base de datos. | H | Implementado (migraciones con Alembic) |
+| **3.20** | (R31) Datos médicos en GitHub. | H | Implementado |
+| **3.21** | (R36) Fuerza bruta del código de vinculación. | IN | Implementado (vinculación remota por QR) |
+| **3.22** | (R37) Supervisor no autorizado accede a datos de un paciente. | IN | Implementado |
+| **3.23** | (R39) Incumplimiento del RGPD (datos de salud). | IN | En curso |
+| **3.24** | (R40) Accesibilidad insuficiente para personas mayores. | H | Implementado en pantalla del paciente (contraste WCAG AA; faltan pruebas de 3.10) |
+| **3.25** | (R41) Pérdida de datos al migrar el esquema. | H | Implementado (migraciones con Alembic) |
+| **3.26** | (R42) Tests que destruyen la base de datos real. | IN | Implementado |
+| **3.27** | (R43) Fallo al migrar de SQLite a PostgreSQL. | IN | Implementado (Flask en HTTPS con PostgreSQL y Alembic) |
+| **3.28** | (R44) El servidor gratuito se «duerme». | IN | Parcialmente implementado (cron `/interno/tick` cada minuto; falta gestionar límite de horas) |
+| **3.29** | (R45) Dependencia de servicios de terceros. | H | Implementado (soporte SQLite en local + PWA de respaldo) |
+| **3.30** | (R46) Notificaciones push que no llegan o llegan tarde. | IN | Implementado (FCM operativo en `<10s` en segundo plano) |
+| **3.31** | (R47) Alarmas nativas que no suenan o se retrasan. | IN | En curso (integrado en Capacitor; pendiente validación en móvil físico, HU 38) |
+| **3.32** | (R48) Alarmas nativas mal programadas. | IN | Implementado (`alarmas_nativas.js` con 34 tests unitarios) |
+| **3.33** | (R49) Datos médicos visibles en la pantalla de bloqueo. | H | Implementado (avisos push sin datos médicos) |
+| **3.34** | (R50) Avisos o datos para quien ya no debería recibirlos. | H | Implementado (tokens FCM ligados a sesión y vínculos) |
+| **3.35** | (R51) Avisos duplicados o repetidos. | H | Implementado (control de envíos en `/interno/tick`) |
+| **3.36** | (R52) La tarea periódica del servidor no se ejecuta. | H | Implementado (cronjob `/interno/tick` cada minuto) |
+| **3.37** | (R55) Falsa sensación de seguridad con el check-in. | H | Implementado (botón «Estoy bien» + historial 14 días como complemento al SOS) |
+| **3.38** | (R56) La cuenta atrás del SOS retrasa una emergencia real. | H | Implementado (envío inmediato en `<10s`; HU 33 aplazada) |
+| **3.39** | (R57) Bloqueos entre paquetes de trabajo del sprint. | H | Continuo (trabajo directo en `main` con pasos pequeños) |
+| **3.40** | (R58) Curva de aprendizaje de tecnologías nuevas. | H | Continuo (proceso del equipo) |
+| **3.41** | (R59) Aplicación móvil en blanco o con el SOS inutilizable. | H | Implementado (APK firmado con Capacitor + pantalla `/offline` con llamada al 112) |
+| **3.42** | (R60) Usuarios de iPhone sin cobertura completa. | H | Parcialmente implementado (PWA instalable en iOS; push en segundo plano solo en Android) |
+| **3.43** | (R61) Datos de salud alojados fuera de la UE o sin garantías. | H | Implementado (servidor y BD en la nube por HTTPS con secretos protegidos) |
+| **3.44** | (R62) Copias de seguridad que dejan de funcionar con PostgreSQL. | H | Parcialmente implementado (`backend/backup_pg.py` y 21 tests; falta ensayo real contra PostgreSQL) |
+| **3.45** | (R63) Caché de la PWA con datos antiguos. | H | Implementado (Service Worker con `CACHE_VERSION`, exclusión de `/api/*` y tests) |
  
 ---
  
