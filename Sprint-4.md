@@ -93,7 +93,7 @@ El incremento añade al producto: un sistema desplegado en internet accesible gl
 - **Soporte para usuarios de iPhone (iOS).** Aunque la PWA salva la situación, la integración nativa y notificaciones Push se han construido optimizadas para Android mediante Capacitor/FCM.
 - **Experiencia sin conexión.** La aplicación móvil muestra una pantalla de carga propia si no hay internet, pero no es capaz de guardar datos complejos offline para sincronizarlos después.
 
-**Objetivos para el siguiente sprint**
+**Posibles mejoras adicionales en el futuro**
 - Mejorar el soporte offline de la aplicación móvil.
 - Refinar los flujos si los usuarios rechazan los permisos nativos en Android.
 - Generación de reportes semanales descargables para llevar al médico (peso, tomas, etc.).
