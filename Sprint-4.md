@@ -71,7 +71,7 @@ El incremento añade al producto: un sistema desplegado en internet accesible gl
 - **Pruebas en móviles físicos.** Probar las notificaciones Push y las alarmas locales consumió más tiempo del esperado por las diferencias entre sistemas operativos y restricciones de ahorro de batería de los fabricantes de Android.
 - **Permisos y Android 13+.** La gestión estricta de permisos para alarmas exactas y envío de notificaciones en versiones modernas de Android requirió añadir pantallas extras para guiar al usuario.
 
-**Acciones de mejora para el Sprint 5.**
+**Posibles mejoras en el futuro.**
 1. Testear las funcionalidades dependientes del hardware (cámara, push) directamente en dispositivos reales desde el día 1, minimizando el uso de emuladores.
 2. Refinar el manejo de errores si el usuario deniega los permisos críticos de notificaciones nativas, ofreciendo alternativas claras en la interfaz.
 
