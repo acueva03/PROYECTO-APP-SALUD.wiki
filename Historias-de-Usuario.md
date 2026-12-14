@@ -104,7 +104,7 @@ Para mantener la trazabilidad entre los documentos de Sprint, las revisiones RTF
 | 35 | Historial de quién atendió cada SOS | Pendiente | Pequeño | Media |
 | 36 | Base de datos en la nube | Completada | Grande | Muy alta |
 | 37 | Aplicación instalable | Completada | Grande | Muy alta |
-| 38 | Alarmas con pantalla bloqueada | Pendiente | Grande | Muy alta |
+| 38 | Alarmas con pantalla bloqueada | Completada | Grande | Muy alta |
 | 39 | Notificación Push del SOS | Completada | Grande | Muy alta |
 | 40 | Nombre y logo de la aplicación | Completada | Pequeño | Baja |
 | 41 | Modificar la ficha médica | Completada | Pequeño | Media |
